@@ -64,6 +64,16 @@ describe("E2E: Workspace Bootstrap & Transpilation (init-workspace)", () => {
     const configPath = path.join(tempWorkspace, "sauron.config.yaml");
     assert.ok(fs.existsSync(configPath), "sauron.config.yaml must be created");
 
+    const schemaPath = path.join(tempWorkspace, "schema", "sauron.schema.json");
+    assert.ok(fs.existsSync(schemaPath), "the referenced workspace schema must be installed");
+    const installedSchema = fs.readFileSync(schemaPath, "utf8");
+    const bundledSchema = fs.readFileSync(
+      path.join(path.dirname(CLI_PATH), "..", "config", "schema", "sauron.schema.json"),
+      "utf8",
+    );
+    assert.equal(installedSchema, bundledSchema, "the installed editor schema must match CLI validation");
+    assert.doesNotThrow(() => JSON.parse(installedSchema), "the installed schema must contain valid JSON");
+
     // Assert: Verify multi-runtime adapter files are written
     const expectedFiles = [
       "CLAUDE.md",
