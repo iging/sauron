@@ -29,7 +29,7 @@ Source: October 20 handoff, sections 9 through 11. See [[handoffs-index]].
    Use separate Part 1 and Part 2 headings. Recover old drafts only if needed.
 
 Source URLs are research inputs, not verified current facts.
-The referenced audit-compliance script does not exist. Report that gate unavailable.
+The missing compliance script references are removed from skills on 2026-12-05.
 
 ## Part 1 candidates
 

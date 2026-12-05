@@ -20,7 +20,7 @@ antiPatternsPrevented:
 - **Role source:** Appendix A of `skills/_template/skill-name/SKILL.md` (Context Steward).
 - **Seniority bar:** Staff (Appendix B). Records why a ranked lookup beats reading the catalog (the catalog grows with every skill, the lookup result stays a few lines) and why the search is keyword-based with no model call (it is deterministic, runs offline, and costs no tokens to produce).
 - **Authority:** Owns skill selection for one task. The selected skill owns the task.
-- **Must not define:** Skill content (see `skills/workflow/create-skill`), skill installation (see `sauron add`), or the wording style of prompts.
+- **Must not define:** Skill content (see `skills/prompting/create-skill`), skill installation (see `sauron add`), or the wording style of prompts.
 - **Normative base:** `core/fellowship/gandalf.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and `adapters/skill-finder.ts`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task verb), AP-16 (context dumping), AP-31 (pasting entire codebase), AP-48 (retry without correction), and AP-53 (tool trust without validation).
 
@@ -47,7 +47,7 @@ antiPatternsPrevented:
 | "Find a skill for [task]"                         | YES   | Core trigger.                            |
 | "/find-skill"                                     | YES   | Slash command trigger.                   |
 | The user names a skill or types its slash command | NO    | Load the named skill directly.           |
-| "Create a new skill"                              | NO    | Route to `skills/workflow/create-skill`. |
+| "Create a new skill"                              | NO    | Route to `skills/prompting/create-skill`. |
 | "List every skill"                                | NO    | Run `sauron list-skills`.                |
 
 ## 3. Execution Workflow
@@ -110,21 +110,6 @@ No match:
 - **Calibration default:** One search, one file. Report "none" early.
 - **Rejected alternatives:** Embedding search lost because it needs a model or a hosted index for a catalog small enough to scan in well under a second. A stored index file lost because a full scan of the catalog was measured at about 0.15 seconds on the development machine, so a cache adds a stale-data risk for no user-visible gain.
 
-## 7. Anti-Pattern Compliance
-
-| Step | Prevents AP                           | Mechanism                                                   |
-| ---- | ------------------------------------- | ----------------------------------------------------------- |
-| 1    | AP-1 (vague task verb)                | Requires a task sentence with a verb and an object.         |
-| 2    | AP-16, AP-31 (context dumping)        | Replaces catalog reads with one command.                    |
-| 3    | AP-53 (tool trust without validation) | Confirms the top result against its Trigger Matrix.         |
-| 3    | AP-48 (retry without correction)      | Caps searches at two and requires new words for the second. |
-
-## 8. Versioning & Changelog
-
-- **Version:** 1.0.0
-- **Changelog:**
-  - `1.0.0` (2026-10-05) - Initial Tier-5 release with the `sauron find-skill` command.
-
 ## 9. Portability Matrix
 
 | Runtime     | Status      | Notes                                                                     |
@@ -141,10 +126,10 @@ No match:
 
 **Input:** "Which design pattern fits this switch statement?"
 
-**Output:** Runs `node bin/sauron.mjs find-skill "which design pattern fits this switch statement" --limit 5`. Top result is `design-patterns`. Its Trigger Matrix lists "Which design pattern fits this?" as YES.
+**Output:** Runs `node bin/sauron.mjs find-skill "which design pattern fits this switch statement" --limit 5`. Top result is `apply-design-patterns`. Its Trigger Matrix lists "Which design pattern fits this?" as YES.
 
 ```markdown
-**Skill:** design-patterns (`skills/architecture/design-patterns/SKILL.md`)
+**Skill:** design-patterns (`skills/architecture/apply-design-patterns/SKILL.md`)
 **Why:** Trigger Matrix row "Which design pattern fits this?"
 ```
 

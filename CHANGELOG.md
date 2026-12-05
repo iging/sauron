@@ -4,6 +4,51 @@ Notable changes to Sauron. Versions follow [Semantic Versioning](https://semver.
 
 ## [Unreleased]
 
+### Added
+
+- A `data` department with `check-data-analysis`.
+- Skills: `verify-library-usage`, `review-test-changes`, `connect-database-safely`,
+  `remediate-leaked-secret`, `vet-agent-extensions`, `handle-webhooks`,
+  `capture-agent-corrections`, `verify-report-citations`, `draft-work-email`, and
+  `check-job-offer`.
+- Skills: `sync-api-types`, `integrate-payments`, `review-infrastructure-plan`,
+  `prompt-injection-guide`, `design-agent-tools`, and `migrate-llm-model`.
+- `fix-stale-docs` also checks instruction files for bloat, conflicts, and misplaced rules.
+- Skills no longer require a compliance script that did not exist, and image prompt skills no
+  longer pin a model version.
+
+### Changed
+
+- **Breaking:** every instruction file, including the runtime rule files, belongs to you. They have no managed
+  block and are never changed after you edit them. Older marker lines are removed with a backup.
+- Generated files no longer include writing rules, TDD rules, an anti-pattern list, or assumed npm
+  commands. Commands come from `package.json` scripts. `CLAUDE.md` imports `AGENTS.md`.
+- **Breaking:** rename skills to plain names. Actions read as verb and object, guides end in
+  `-guide`, brand presets in `-style`, and routed suites in `-suite`. See
+  `docs/skill-rename-guide.md`.
+- **Breaking:** add the business, career, content, prompting, and research departments, and
+  flatten prompt, research, and business collections into standalone skills.
+- **Breaking:** no aliases for old skill IDs. `init` stops on a saved old ID. `add` reports
+  NOT FOUND and adds nothing, with exit code 0.
+- Installed command names change: `sauron-agent-observability` becomes `agent-observability`, `sauron-chunking-evaluator` becomes `chunking-evaluator`, `sauron-context-engineering` becomes `context-engineering`, `sauron-handoff` becomes `handoff`, `sauron-langgraph-orchestrator` becomes `langgraph-orchestrator`, `sauron-llamaindex-retrieval` becomes `llamaindex-retrieval`, `sauron-promptfoo-eval-runner` becomes `promptfoo-eval-runner`, `sauron-rag-pipeline-builder` becomes `rag-pipeline-builder`, `sauron-reranker-optimizer` becomes `reranker-optimizer`, `sauron-vector-db-selector` becomes `vector-db-selector`.
+- Let knowledge skills build and fix on request. They still ask before deleting, adding
+  dependencies, changing schemas, publishing, or applying infrastructure changes.
+- Remove changelog, anti-pattern table, and unverified portability sections from skill bodies.
+  Skill bodies no longer require sections 7 and 8.
+- Widen skill descriptions with their trigger phrases.
+
+### Removed
+
+- Four duplicate prompt skills. The guide lists their replacements.
+
+### Fixed
+
+- The skill picker starts a newly opened department with nothing checked. Saved choices stay
+  checked.
+- Skill search matches plural verbs such as "crashes", reads router tables, and skips
+  reference folders.
+- Broken router example paths and references to files that do not exist.
+
 ## [4.0.0] - 2026-11-14
 
 ### Changed

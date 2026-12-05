@@ -1,6 +1,6 @@
 ---
 name: caveman
-description: Output token compression suite engineered for AI coding agents, reducing conversational padding while preserving code and technical precision.
+description: "Output token compression suite engineered for AI coding agents, reducing conversational padding while preserving code and technical precision. Use when: Contributor requests token conservation or terse communication / Contributor requests concise commit message / Contributor requests dense PR review."
 department: workflow
 ownerAgent: legolas
 triggerCommand: /caveman
@@ -46,10 +46,10 @@ antiPatternsPrevented:
 | Scenario                                                       | Decision | Action                                      |
 | :------------------------------------------------------------- | :------- | :------------------------------------------ |
 | Contributor requests token conservation or terse communication | YES      | Activate Caveman conversational compression |
-| Contributor requests concise commit message                    | YES      | Route to `commit/SKILL.md`                  |
-| Contributor requests dense PR review                           | YES      | Route to `review/SKILL.md`                  |
-| Contributor requests document compression                      | YES      | Route to `compress/SKILL.md`                |
-| Contributor requests help or command syntax                    | YES      | Route to `help/SKILL.md`                    |
+| Contributor requests concise commit message                    | YES      | Route to `write-short-commit/SKILL.md`                  |
+| Contributor requests dense PR review                           | YES      | Route to `write-short-review/SKILL.md`                  |
+| Contributor requests document compression                      | YES      | Route to `compress-docs/SKILL.md`                |
+| Contributor requests help or command syntax                    | YES      | Route to `show-caveman-help/SKILL.md`                    |
 | Contributor requests deactivation                              | NO       | Restore normal conversational mode          |
 
 ---
@@ -96,21 +96,6 @@ Deliverable format:
 - Do not compress code blocks, configuration files, or shell syntax.
 - Do not alter error traces or status codes.
 - Do not drop negative logic qualifiers.
-
----
-
-## 7. Anti-Pattern Compliance
-
-| Anti-Pattern            | Prevention Mechanism                              |
-| :---------------------- | :------------------------------------------------ |
-| Conversational Bloat    | Strip pleasantries and conversational filler      |
-| Tool Narration Overhead | Execute tools directly without prior announcement |
-
----
-
-## 8. Versioning
-
-- **v1.0.0** (2026-09-13): Initial Caveman token optimization suite specification.
 
 ---
 

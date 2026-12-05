@@ -27,7 +27,7 @@ describe("Skill picker", () => {
     assert.deepEqual(listSkillChoices(root, ["backend"])[0], { value: "backend/read", label: "Display read", hint: "Help with read when needed." });
   }));
 
-  it("checks every fresh department skill and remembers subsets when picking another department", () => fixture(async (root) => {
+  it("starts fresh departments unchecked and remembers subsets when picking another department", () => fixture(async (root) => {
     let round = 0;
     const result = await pickSkills(root, ["backend", "frontend"], "none", {
       async departments(available, initial) {
@@ -37,10 +37,10 @@ describe("Skill picker", () => {
       },
       async skills(department, options, initial) {
         if (department === "backend") {
-          assert.deepEqual(initial, round ? ["backend/read"] : ["backend/read", "backend/write"]);
+          assert.deepEqual(initial, round ? ["backend/read"] : []);
           return ["backend/read"];
         }
-        assert.deepEqual(initial, options.map((option) => option.value));
+        assert.deepEqual(initial, []);
         return [];
       },
       async action() { return round++ === 0 ? "another" : "done"; },
@@ -84,17 +84,34 @@ describe("Skill picker", () => {
     let round = 0;
     const result = await pickSkills(root, ["backend"], "all", {
       async departments(_available, selected) { assert.deepEqual(selected, round ? ["backend"] : []); return ["backend"]; },
-      async skills(_department, _options, initial) { assert.deepEqual(initial, round ? [] : ["backend/read", "backend/write"]); return []; },
+      async skills(_department, _options, initial) { assert.deepEqual(initial, []); return []; },
       async action() { return round++ === 0 ? "back" : "done"; },
     });
     assert.equal(result, "none");
+  }));
+
+  it("starts a newly opened department with nothing checked", () => fixture(async (root) => {
+    const result = await pickSkills(root, ["backend"], "none", {
+      async departments() { return ["backend"]; },
+      async skills(_department, _options, initial) { assert.deepEqual(initial, []); return ["backend/write"]; },
+      async action() { return "done"; },
+    });
+    assert.deepEqual(result, ["backend/write"]);
+  }));
+
+  it("checks every skill of a department saved as a whole", () => fixture(async (root) => {
+    await pickSkills(root, ["backend"], ["backend"], {
+      async departments(_available, selected) { assert.deepEqual(selected, ["backend"]); return ["backend"]; },
+      async skills(_department, _options, initial) { assert.deepEqual(initial, ["backend/read", "backend/write"]); return [...initial]; },
+      async action() { return "done"; },
+    });
   }));
 
   it("reads metadata only for opened departments and fails closed for invalid opened metadata", () => fixture(async (root) => {
     fs.writeFileSync(path.join(root, "skills/frontend/ui/SKILL.md"), "# Missing metadata");
     const ui = {
       async departments() { return ["backend"]; },
-      async skills(_department, _options, initial) { return [...initial]; },
+      async skills(_department, options) { return options.map((option) => option.value); },
       async action() { return "done"; },
     };
     assert.deepEqual(await pickSkills(root, ["backend", "frontend"], "none", ui), ["backend/read", "backend/write"]);

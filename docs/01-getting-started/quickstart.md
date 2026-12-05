@@ -35,7 +35,7 @@ sauron init
 ```
 
 The interactive flow selects runtimes, agents and skills, previews the plan, then asks before
-writing. Recommended selects Claude Code, all 248 installable skills and Fellowship agents.
+writing. Recommended selects Claude Code, all 296 installable skills and Fellowship agents.
 The shared `AGENTS.md` core installs with every plan. Other runtimes install only when selected.
 
 Existing config v1 projects must [migrate to config v2](config-v2.md) before init or sync:
@@ -56,7 +56,7 @@ sauron doctor
 sauron list-skills
 ```
 
-Status reports the 20 available adapters and 248 installable skills across nine departments.
+Status reports the 20 available adapters and 296 installable skills across 15 departments.
 Availability does not mean every runtime is installed or verified in its real tool.
 Read the [support tiers](../04-runtime-adapters/runtime-tiers.md).
 

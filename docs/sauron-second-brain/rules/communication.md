@@ -15,7 +15,7 @@ How to talk to Miguel and how to write documents. See [[claude]].
 
 ## Writing rules for files on disk
 
-Full rules: `skills/workflow/writing-rules/SKILL.md`.
+Full rules: `skills/content/writing-guide/SKILL.md`.
 
 - No em dashes.
 - No banned words: craft, seamless, robust, elevate, leverage, empower, streamline.

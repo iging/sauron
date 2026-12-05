@@ -1,10 +1,10 @@
 # Skills Catalog Overview
 
-Sauron equips AI coding agents with a structured library of 248 installable modular skills organized across 9 functional domains. Each skill adheres to the Everything Claude Code (ECC) specification and Linux Foundation Agentic AI standards.
+Sauron equips AI coding agents with a structured library of 296 installable modular skills organized across 15 functional domains. Each skill adheres to the Everything Claude Code (ECC) specification and Linux Foundation Agentic AI standards.
 
 ---
 
-## The 9 Functional Domains
+## The 15 Functional Domains
 
 Sauron divides engineering capabilities into these dedicated domains:
 
@@ -17,6 +17,12 @@ Sauron divides engineering capabilities into these dedicated domains:
 7. **DevOps**: CI/CD pipelines, Docker containerization, performance tuning, and cross-platform shell scripting.
 8. **Architecture**: Clean architecture enforcement, API design, and architecture decision records.
 9. **AI Engineering**: Agent orchestration, retrieval pipelines, context engineering, and evaluations.
+10. **Business**: Business lifecycle, meetings, negotiation, client briefs, and spreadsheets.
+11. **Career**: Resumes, job applications, interviews, offers, and cover letters.
+12. **Content**: Writing rules, voice, social posts, blog drafts, and editing.
+13. **Prompting**: Prompt writing, prompt audits, and skill authoring.
+14. **Research**: Fact checks, synthesis, multi-site research, project wikis, and investment research.
+15. **Data**: Checking analyses and the numbers they report.
 
 ---
 
@@ -68,6 +74,6 @@ antiPatternsPrevented:
 
 You can trigger skills in three ways:
 
-1. **Slash Commands**: Type the registered slash command (for example `/engineering-loop`, `/database-migration`, `/caveman`).
+1. **Slash Commands**: Type the registered slash command (for example `/engineering-loop-suite`, `/migrate-database-schema`, `/caveman`).
 2. **Agent Persona Delegation**: Ask a Fellowship agent to handle the task (for example "@gandalf create a PRD for user authentication").
 3. **Natural Language Triggers**: Provide a prompt matching the intent defined in the skill's Trigger Matrix.

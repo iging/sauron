@@ -5,7 +5,7 @@ fallback, enter `pick` at the Skills prompt.
 
 ## Flow
 
-1. Select departments. Each newly opened department starts with every skill checked.
+1. Select departments. Each newly opened department starts with nothing checked.
 2. Select the skills inside each chosen department. Labels and hints come from frontmatter.
 3. Choose Pick another department, Done, or Back to departments.
 4. Review the install plan and confirm before any config or runtime files change.
@@ -21,7 +21,7 @@ preset starts with no departments selected, so you choose which departments to n
 
 ## Arrow controls
 
-- Up and Down move the cursor. Space toggles an entry. Enter confirms the list.
+- Up and Down move the cursor. Space toggles an entry. `a` toggles the whole list. Enter confirms.
 - Backspace in a skill list returns to departments and discards that list's pending changes.
 - The navigation menu also offers Back to departments and Pick another department.
 - Escape or Ctrl+C cancels setup. No selection or installation state is saved.

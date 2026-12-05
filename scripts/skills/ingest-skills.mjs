@@ -708,6 +708,10 @@ function ingestEngineeringLoop() {
  * @returns {void}
  */
 function main() {
+  // Superseded: the folder layout changed. Running this would recreate old names.
+  console.error("ingest-skills is superseded. Edit skills/ directly.");
+  process.exit(1);
+
   console.log(
     "===================================================================",
   );

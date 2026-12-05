@@ -1,0 +1,2309 @@
+{
+  "remove": [
+    "workflow/prompt-engineering",
+    "workflow/research-and-productivity",
+    "workflow/research-and-productivity/learning",
+    "workflow/research-and-productivity/productivity",
+    "workflow/research-and-productivity/research"
+  ],
+  "skills": [
+    {
+      "from": "workflow/trace-analyst",
+      "to": "ai-engineering/analyze-agent-traces",
+      "oldName": "trace-analyst",
+      "newName": "analyze-agent-traces"
+    },
+    {
+      "from": "ai-engineering/langgraph-orchestrator",
+      "to": "ai-engineering/build-langgraph-agents",
+      "oldName": "langgraph-orchestrator",
+      "newName": "build-langgraph-agents"
+    },
+    {
+      "from": "ai-engineering/rag-pipeline-builder",
+      "to": "ai-engineering/build-rag-pipeline",
+      "oldName": "rag-pipeline-builder",
+      "newName": "build-rag-pipeline"
+    },
+    {
+      "from": "ai-engineering/vector-db-selector",
+      "to": "ai-engineering/choose-vector-database",
+      "oldName": "vector-db-selector",
+      "newName": "choose-vector-database"
+    },
+    {
+      "from": "ai-engineering/chunking-evaluator",
+      "to": "ai-engineering/compare-chunking-strategies",
+      "oldName": "chunking-evaluator",
+      "newName": "compare-chunking-strategies"
+    },
+    {
+      "from": "ai-engineering/llamaindex-retrieval",
+      "to": "ai-engineering/connect-data-with-llamaindex",
+      "oldName": "llamaindex-retrieval",
+      "newName": "connect-data-with-llamaindex"
+    },
+    {
+      "from": "ai-engineering/context-engineering",
+      "to": "ai-engineering/context-window-guide",
+      "oldName": "context-engineering",
+      "newName": "context-window-guide"
+    },
+    {
+      "from": "ai-engineering/embedding-drift-monitor",
+      "to": "ai-engineering/detect-embedding-drift",
+      "oldName": "embedding-drift-monitor",
+      "newName": "detect-embedding-drift"
+    },
+    {
+      "from": "ai-engineering/promptfoo-eval-runner",
+      "to": "ai-engineering/evaluate-rag-with-promptfoo",
+      "oldName": "promptfoo-eval-runner",
+      "newName": "evaluate-rag-with-promptfoo"
+    },
+    {
+      "from": "ai-engineering/fine-tuning-lora-guide",
+      "to": "ai-engineering/lora-fine-tuning-guide",
+      "oldName": "fine-tuning-lora-guide",
+      "newName": "lora-fine-tuning-guide"
+    },
+    {
+      "from": "workflow/unified-memory-vault",
+      "to": "ai-engineering/share-agent-memory",
+      "oldName": "unified-memory-vault",
+      "newName": "share-agent-memory"
+    },
+    {
+      "from": "ai-engineering/structured-outputs-and-tool-calling",
+      "to": "ai-engineering/structured-output-guide",
+      "oldName": "structured-outputs-and-tool-calling",
+      "newName": "structured-output-guide"
+    },
+    {
+      "from": "ai-engineering/agent-observability",
+      "to": "ai-engineering/trace-agent-runs",
+      "oldName": "agent-observability",
+      "newName": "trace-agent-runs"
+    },
+    {
+      "from": "ai-engineering/reranker-optimizer",
+      "to": "ai-engineering/tune-search-reranking",
+      "oldName": "reranker-optimizer",
+      "newName": "tune-search-reranking"
+    },
+    {
+      "from": "architecture/design-patterns",
+      "to": "architecture/apply-design-patterns",
+      "oldName": "design-patterns",
+      "newName": "apply-design-patterns"
+    },
+    {
+      "from": "architecture/architecture-documentation",
+      "to": "architecture/architecture-docs-guide",
+      "oldName": "architecture-documentation",
+      "newName": "architecture-docs-guide"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompts-by-category/dev-workflow/architecture-audit-and-readme-generator",
+      "to": "architecture/audit-architecture-for-readme",
+      "oldName": "architecture-audit-and-readme-generator",
+      "newName": "audit-architecture-for-readme"
+    },
+    {
+      "from": "architecture/auth-architecture",
+      "to": "architecture/authentication-guide",
+      "oldName": "auth-architecture",
+      "newName": "authentication-guide"
+    },
+    {
+      "from": "architecture/clean-architecture",
+      "to": "architecture/clean-architecture-guide",
+      "oldName": "clean-architecture",
+      "newName": "clean-architecture-guide"
+    },
+    {
+      "from": "quality/design-principles",
+      "to": "architecture/code-design-guide",
+      "oldName": "design-principles",
+      "newName": "code-design-guide"
+    },
+    {
+      "from": "workflow/define-core-domains",
+      "to": "architecture/define-core-domains",
+      "oldName": "define-core-domains",
+      "newName": "define-core-domains"
+    },
+    {
+      "from": "workflow/define-enterprise-context",
+      "to": "architecture/define-enterprise-context",
+      "oldName": "define-enterprise-context",
+      "newName": "define-enterprise-context"
+    },
+    {
+      "from": "architecture/disaster-recovery-design",
+      "to": "architecture/disaster-recovery-guide",
+      "oldName": "disaster-recovery-design",
+      "newName": "disaster-recovery-guide"
+    },
+    {
+      "from": "architecture/domain-driven-design",
+      "to": "architecture/domain-driven-design-guide",
+      "oldName": "domain-driven-design",
+      "newName": "domain-driven-design-guide"
+    },
+    {
+      "from": "architecture/electron-architecture",
+      "to": "architecture/electron-guide",
+      "oldName": "electron-architecture",
+      "newName": "electron-guide"
+    },
+    {
+      "from": "architecture/feature-flags",
+      "to": "architecture/feature-flag-guide",
+      "oldName": "feature-flags",
+      "newName": "feature-flag-guide"
+    },
+    {
+      "from": "architecture/function-design",
+      "to": "architecture/function-design-guide",
+      "oldName": "function-design",
+      "newName": "function-design-guide"
+    },
+    {
+      "from": "architecture/codebase-knowledge-graph",
+      "to": "architecture/map-codebase-graph",
+      "oldName": "codebase-knowledge-graph",
+      "newName": "map-codebase-graph"
+    },
+    {
+      "from": "architecture/module-organization",
+      "to": "architecture/module-organization-guide",
+      "oldName": "module-organization",
+      "newName": "module-organization-guide"
+    },
+    {
+      "from": "architecture/monorepo-architecture",
+      "to": "architecture/monorepo-guide",
+      "oldName": "monorepo-architecture",
+      "newName": "monorepo-guide"
+    },
+    {
+      "from": "architecture/multi-tenancy-architecture",
+      "to": "architecture/multi-tenancy-guide",
+      "oldName": "multi-tenancy-architecture",
+      "newName": "multi-tenancy-guide"
+    },
+    {
+      "from": "architecture/naming-conventions",
+      "to": "architecture/naming-guide",
+      "oldName": "naming-conventions",
+      "newName": "naming-guide"
+    },
+    {
+      "from": "architecture/platform-engineering",
+      "to": "architecture/platform-engineering-guide",
+      "oldName": "platform-engineering",
+      "newName": "platform-engineering-guide"
+    },
+    {
+      "from": "architecture/folder-structure-advisor",
+      "to": "architecture/propose-folder-structure",
+      "oldName": "folder-structure-advisor",
+      "newName": "propose-folder-structure"
+    },
+    {
+      "from": "architecture/architecture-decision-records",
+      "to": "architecture/record-architecture-decisions",
+      "oldName": "architecture-decision-records",
+      "newName": "record-architecture-decisions"
+    },
+    {
+      "from": "architecture/resilience-patterns",
+      "to": "architecture/resilience-guide",
+      "oldName": "resilience-patterns",
+      "newName": "resilience-guide"
+    },
+    {
+      "from": "architecture/api-design",
+      "to": "architecture/rest-api-guide",
+      "oldName": "api-design",
+      "newName": "rest-api-guide"
+    },
+    {
+      "from": "architecture/serverless-patterns",
+      "to": "architecture/serverless-guide",
+      "oldName": "serverless-patterns",
+      "newName": "serverless-guide"
+    },
+    {
+      "from": "backend/backend-development",
+      "to": "backend/backend-guide",
+      "oldName": "backend-development",
+      "newName": "backend-guide"
+    },
+    {
+      "from": "backend/caching-principles",
+      "to": "backend/caching-guide",
+      "oldName": "caching-principles",
+      "newName": "caching-guide"
+    },
+    {
+      "from": "backend/api-endpoint-generator",
+      "to": "backend/create-api-endpoint",
+      "oldName": "api-endpoint-generator",
+      "newName": "create-api-endpoint"
+    },
+    {
+      "from": "backend/django-principles",
+      "to": "backend/django-guide",
+      "oldName": "django-principles",
+      "newName": "django-guide"
+    },
+    {
+      "from": "backend/dotnet-principles",
+      "to": "backend/dotnet-guide",
+      "oldName": "dotnet-principles",
+      "newName": "dotnet-guide"
+    },
+    {
+      "from": "backend/elixir-phoenix-principles",
+      "to": "backend/elixir-phoenix-guide",
+      "oldName": "elixir-phoenix-principles",
+      "newName": "elixir-phoenix-guide"
+    },
+    {
+      "from": "backend/fastapi-principles",
+      "to": "backend/fastapi-guide",
+      "oldName": "fastapi-principles",
+      "newName": "fastapi-guide"
+    },
+    {
+      "from": "backend/go-principles",
+      "to": "backend/go-guide",
+      "oldName": "go-principles",
+      "newName": "go-guide"
+    },
+    {
+      "from": "backend/graphql-federation-patterns",
+      "to": "backend/graphql-federation-guide",
+      "oldName": "graphql-federation-patterns",
+      "newName": "graphql-federation-guide"
+    },
+    {
+      "from": "backend/grpc-protobuf-contracts",
+      "to": "backend/grpc-guide",
+      "oldName": "grpc-protobuf-contracts",
+      "newName": "grpc-guide"
+    },
+    {
+      "from": "backend/java-spring-principles",
+      "to": "backend/java-spring-guide",
+      "oldName": "java-spring-principles",
+      "newName": "java-spring-guide"
+    },
+    {
+      "from": "backend/kafka-event-streaming",
+      "to": "backend/kafka-guide",
+      "oldName": "kafka-event-streaming",
+      "newName": "kafka-guide"
+    },
+    {
+      "from": "backend/laravel-principles",
+      "to": "backend/laravel-guide",
+      "oldName": "laravel-principles",
+      "newName": "laravel-guide"
+    },
+    {
+      "from": "backend/websocket-connection-manager",
+      "to": "backend/manage-websocket-connections",
+      "oldName": "websocket-connection-manager",
+      "newName": "manage-websocket-connections"
+    },
+    {
+      "from": "backend/php-principles",
+      "to": "backend/php-guide",
+      "oldName": "php-principles",
+      "newName": "php-guide"
+    },
+    {
+      "from": "backend/python-principles",
+      "to": "backend/python-guide",
+      "oldName": "python-principles",
+      "newName": "python-guide"
+    },
+    {
+      "from": "backend/ruby-on-rails-principles",
+      "to": "backend/rails-guide",
+      "oldName": "ruby-on-rails-principles",
+      "newName": "rails-guide"
+    },
+    {
+      "from": "backend/redis-caching-architectures",
+      "to": "backend/redis-caching-guide",
+      "oldName": "redis-caching-architectures",
+      "newName": "redis-caching-guide"
+    },
+    {
+      "from": "backend/rust-principles",
+      "to": "backend/rust-guide",
+      "oldName": "rust-principles",
+      "newName": "rust-guide"
+    },
+    {
+      "from": "workflow/research-and-productivity/productivity/excel-data-engine",
+      "to": "business/build-excel-spreadsheet",
+      "oldName": "excel-data-engine",
+      "newName": "build-excel-spreadsheet"
+    },
+    {
+      "from": "workflow/enterprise-business",
+      "to": "business/business-lifecycle-suite",
+      "oldName": "enterprise-business",
+      "newName": "business-lifecycle-suite"
+    },
+    {
+      "from": "workflow/enterprise-business/01-think-and-spec/interrogate-product-demand",
+      "to": "business/business-lifecycle-suite/01-think-and-spec/validate-product-idea",
+      "oldName": "interrogate-product-demand",
+      "newName": "validate-product-idea"
+    },
+    {
+      "from": "workflow/enterprise-business/01-think-and-spec/write-feature-spec",
+      "to": "business/business-lifecycle-suite/01-think-and-spec/write-feature-spec",
+      "oldName": "write-feature-spec",
+      "newName": "write-feature-spec"
+    },
+    {
+      "from": "workflow/enterprise-business/02-architecture-and-design/design-system-architecture",
+      "to": "business/business-lifecycle-suite/02-architecture-and-design/design-system-architecture",
+      "oldName": "design-system-architecture",
+      "newName": "design-system-architecture"
+    },
+    {
+      "from": "workflow/enterprise-business/02-architecture-and-design/map-codebase-context",
+      "to": "business/business-lifecycle-suite/02-architecture-and-design/map-codebase-context",
+      "oldName": "map-codebase-context",
+      "newName": "map-codebase-context"
+    },
+    {
+      "from": "workflow/enterprise-business/03-engineering-execution/benchmark-model-performance",
+      "to": "business/business-lifecycle-suite/03-engineering-execution/benchmark-model-performance",
+      "oldName": "benchmark-model-performance",
+      "newName": "benchmark-model-performance"
+    },
+    {
+      "from": "workflow/enterprise-business/03-engineering-execution/execute-root-cause-debugging",
+      "to": "business/business-lifecycle-suite/03-engineering-execution/find-bug-root-cause",
+      "oldName": "execute-root-cause-debugging",
+      "newName": "find-bug-root-cause"
+    },
+    {
+      "from": "workflow/enterprise-business/03-engineering-execution/write-code-implementation",
+      "to": "business/business-lifecycle-suite/03-engineering-execution/implement-feature",
+      "oldName": "write-code-implementation",
+      "newName": "implement-feature"
+    },
+    {
+      "from": "workflow/enterprise-business/03-engineering-execution/refactor-clean-code",
+      "to": "business/business-lifecycle-suite/03-engineering-execution/refactor-code",
+      "oldName": "refactor-clean-code",
+      "newName": "refactor-code"
+    },
+    {
+      "from": "workflow/enterprise-business/03-engineering-execution/review-code-quality",
+      "to": "business/business-lifecycle-suite/03-engineering-execution/review-code-quality",
+      "oldName": "review-code-quality",
+      "newName": "review-code-quality"
+    },
+    {
+      "from": "workflow/enterprise-business/04-quality-and-testing/audit-security-vulnerabilities",
+      "to": "business/business-lifecycle-suite/04-quality-and-testing/audit-security-vulnerabilities",
+      "oldName": "audit-security-vulnerabilities",
+      "newName": "audit-security-vulnerabilities"
+    },
+    {
+      "from": "workflow/enterprise-business/04-quality-and-testing/verify-accessibility-compliance",
+      "to": "business/business-lifecycle-suite/04-quality-and-testing/verify-accessibility-compliance",
+      "oldName": "verify-accessibility-compliance",
+      "newName": "verify-accessibility-compliance"
+    },
+    {
+      "from": "workflow/enterprise-business/04-quality-and-testing/author-automated-tests",
+      "to": "business/business-lifecycle-suite/04-quality-and-testing/write-test-suite",
+      "oldName": "author-automated-tests",
+      "newName": "write-test-suite"
+    },
+    {
+      "from": "workflow/enterprise-business/05-release-and-ops/manage-environment-config",
+      "to": "business/business-lifecycle-suite/05-release-and-ops/manage-environment-config",
+      "oldName": "manage-environment-config",
+      "newName": "manage-environment-config"
+    },
+    {
+      "from": "workflow/enterprise-business/05-release-and-ops/ship-production-release",
+      "to": "business/business-lifecycle-suite/05-release-and-ops/ship-production-release",
+      "oldName": "ship-production-release",
+      "newName": "ship-production-release"
+    },
+    {
+      "from": "workflow/enterprise-business/05-release-and-ops/triage-incident-response",
+      "to": "business/business-lifecycle-suite/05-release-and-ops/triage-production-outage",
+      "oldName": "triage-incident-response",
+      "newName": "triage-production-outage"
+    },
+    {
+      "from": "workflow/enterprise-business/06-documentation-and-knowledge/synthesize-research-findings",
+      "to": "business/business-lifecycle-suite/06-documentation-and-knowledge/summarize-research-findings",
+      "oldName": "synthesize-research-findings",
+      "newName": "summarize-research-findings"
+    },
+    {
+      "from": "workflow/enterprise-business/06-documentation-and-knowledge/author-technical-documentation",
+      "to": "business/business-lifecycle-suite/06-documentation-and-knowledge/write-technical-docs",
+      "oldName": "author-technical-documentation",
+      "newName": "write-technical-docs"
+    },
+    {
+      "from": "workflow/enterprise-business/07-business-and-growth/audit-financial-business-metrics",
+      "to": "business/business-lifecycle-suite/07-business-and-growth/audit-cost-metrics",
+      "oldName": "audit-financial-business-metrics",
+      "newName": "audit-cost-metrics"
+    },
+    {
+      "from": "workflow/enterprise-business/07-business-and-growth/author-growth-marketing-copy",
+      "to": "business/business-lifecycle-suite/07-business-and-growth/write-marketing-copy",
+      "oldName": "author-growth-marketing-copy",
+      "newName": "write-marketing-copy"
+    },
+    {
+      "from": "workflow/research-and-productivity/productivity/spreadsheet-style-formatter",
+      "to": "business/format-spreadsheet",
+      "oldName": "spreadsheet-style-formatter",
+      "newName": "format-spreadsheet"
+    },
+    {
+      "from": "workflow/enterprise-business/business-skills/negotiation",
+      "to": "business/plan-negotiation",
+      "oldName": "negotiation",
+      "newName": "plan-negotiation"
+    },
+    {
+      "from": "workflow/enterprise-business/business-skills/client-brief",
+      "to": "business/prepare-client-brief",
+      "oldName": "client-brief",
+      "newName": "prepare-client-brief"
+    },
+    {
+      "from": "workflow/enterprise-business/business-skills/meeting-visualizer",
+      "to": "business/visualize-meeting",
+      "oldName": "meeting-visualizer",
+      "newName": "visualize-meeting"
+    },
+    {
+      "from": "workflow/enterprise-business/business-skills/meeting-notes",
+      "to": "business/write-meeting-notes",
+      "oldName": "meeting-notes",
+      "newName": "write-meeting-notes"
+    },
+    {
+      "from": "workflow/career-and-job-search",
+      "to": "career/job-search-suite",
+      "oldName": "career-and-job-search",
+      "newName": "job-search-suite"
+    },
+    {
+      "from": "workflow/career-and-job-search/01-resume-optimizer",
+      "to": "career/job-search-suite/01-optimize-resume",
+      "oldName": "resume-optimizer",
+      "newName": "optimize-resume"
+    },
+    {
+      "from": "workflow/career-and-job-search/02-job-application-targeting",
+      "to": "career/job-search-suite/02-target-job-application",
+      "oldName": "job-application-targeting",
+      "newName": "target-job-application"
+    },
+    {
+      "from": "workflow/career-and-job-search/03-interview-prep",
+      "to": "career/job-search-suite/03-prepare-for-interview",
+      "oldName": "interview-prep",
+      "newName": "prepare-for-interview"
+    },
+    {
+      "from": "workflow/career-and-job-search/04-offer-evaluation-and-negotiation",
+      "to": "career/job-search-suite/04-negotiate-job-offer",
+      "oldName": "offer-evaluation-and-negotiation",
+      "newName": "negotiate-job-offer"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompts-by-category/career/cover-letter-generator",
+      "to": "career/write-cover-letter",
+      "oldName": "cover-letter-generator",
+      "newName": "write-cover-letter"
+    },
+    {
+      "from": "workflow/content-and-growth",
+      "to": "content/content-suite",
+      "oldName": "content-and-growth",
+      "newName": "content-suite"
+    },
+    {
+      "from": "workflow/content-and-growth/01-audience-and-strategy/analyze-linkedin-post-performance",
+      "to": "content/content-suite/01-audience-and-strategy/analyze-linkedin-post-performance",
+      "oldName": "analyze-linkedin-post-performance",
+      "newName": "analyze-linkedin-post-performance"
+    },
+    {
+      "from": "workflow/content-and-growth/01-audience-and-strategy/reverse-engineer-viral-recipe",
+      "to": "content/content-suite/01-audience-and-strategy/analyze-viral-post",
+      "oldName": "reverse-engineer-viral-recipe",
+      "newName": "analyze-viral-post"
+    },
+    {
+      "from": "workflow/content-and-growth/02-voice-and-humanization/calibrate-personal-voice",
+      "to": "content/content-suite/02-voice-and-humanization/capture-author-voice",
+      "oldName": "calibrate-personal-voice",
+      "newName": "capture-author-voice"
+    },
+    {
+      "from": "workflow/content-and-growth/02-voice-and-humanization/execute-red-pen-editing-loop",
+      "to": "content/content-suite/02-voice-and-humanization/edit-draft-in-passes",
+      "oldName": "execute-red-pen-editing-loop",
+      "newName": "edit-draft-in-passes"
+    },
+    {
+      "from": "workflow/content-and-growth/02-voice-and-humanization/humanize-ai-content",
+      "to": "content/content-suite/02-voice-and-humanization/humanize-ai-text",
+      "oldName": "humanize-ai-content",
+      "newName": "humanize-ai-text"
+    },
+    {
+      "from": "workflow/content-and-growth/02-voice-and-humanization/anchor-author-voice",
+      "to": "content/content-suite/02-voice-and-humanization/keep-author-voice",
+      "oldName": "anchor-author-voice",
+      "newName": "keep-author-voice"
+    },
+    {
+      "from": "workflow/content-and-growth/02-voice-and-humanization/purge-ai-giveaway-words",
+      "to": "content/content-suite/02-voice-and-humanization/remove-ai-giveaway-words",
+      "oldName": "purge-ai-giveaway-words",
+      "newName": "remove-ai-giveaway-words"
+    },
+    {
+      "from": "workflow/content-and-growth/03-social-copywriting/generate-linkedin-hooks",
+      "to": "content/content-suite/03-social-copywriting/write-linkedin-hooks",
+      "oldName": "generate-linkedin-hooks",
+      "newName": "write-linkedin-hooks"
+    },
+    {
+      "from": "workflow/content-and-growth/03-social-copywriting/author-viral-linkedin-post",
+      "to": "content/content-suite/03-social-copywriting/write-linkedin-post",
+      "oldName": "author-viral-linkedin-post",
+      "newName": "write-linkedin-post"
+    },
+    {
+      "from": "workflow/content-and-growth/03-social-copywriting/author-high-retention-video-script",
+      "to": "content/content-suite/03-social-copywriting/write-video-script",
+      "oldName": "author-high-retention-video-script",
+      "newName": "write-video-script"
+    },
+    {
+      "from": "workflow/content-and-growth/04-visual-and-content-design/build-scannable-infographic",
+      "to": "content/content-suite/04-visual-and-content-design/build-infographic",
+      "oldName": "build-scannable-infographic",
+      "newName": "build-infographic"
+    },
+    {
+      "from": "workflow/content-and-growth/04-visual-and-content-design/build-editorial-presentation-deck",
+      "to": "content/content-suite/04-visual-and-content-design/build-slide-deck-outline",
+      "oldName": "build-editorial-presentation-deck",
+      "newName": "build-slide-deck-outline"
+    },
+    {
+      "from": "workflow/content-and-growth/04-visual-and-content-design/build-editorial-social-carousel",
+      "to": "content/content-suite/04-visual-and-content-design/build-social-carousel",
+      "oldName": "build-editorial-social-carousel",
+      "newName": "build-social-carousel"
+    },
+    {
+      "from": "workflow/content-and-growth/05-distribution-and-seo/optimize-frontend-technical-seo",
+      "to": "content/content-suite/05-distribution-and-seo/optimize-technical-seo",
+      "oldName": "optimize-frontend-technical-seo",
+      "newName": "optimize-technical-seo"
+    },
+    {
+      "from": "workflow/content-and-growth/06-creative-storytelling/generate-creative-prompts",
+      "to": "content/content-suite/06-creative-storytelling/generate-story-prompts",
+      "oldName": "generate-creative-prompts",
+      "newName": "generate-story-prompts"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompt-auditor-skill/delete-ai-words",
+      "to": "content/rewrite-ai-sounding-text",
+      "oldName": "delete-ai-words",
+      "newName": "rewrite-ai-sounding-text"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompts-by-category/content-creation/blog-post-generator",
+      "to": "content/write-blog-post",
+      "oldName": "blog-post-generator",
+      "newName": "write-blog-post"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompt-auditor-skill/personal-voice",
+      "to": "content/write-in-my-voice",
+      "oldName": "personal-voice",
+      "newName": "write-in-my-voice"
+    },
+    {
+      "from": "workflow/enterprise-business/business-skills/the-team",
+      "to": "content/write-with-three-reviewers",
+      "oldName": "the-team",
+      "newName": "write-with-three-reviewers"
+    },
+    {
+      "from": "workflow/writing-rules",
+      "to": "content/writing-guide",
+      "oldName": "writing-rules",
+      "newName": "writing-guide"
+    },
+    {
+      "from": "backend/database-principles",
+      "to": "database/database-guide",
+      "oldName": "database-principles",
+      "newName": "database-guide"
+    },
+    {
+      "from": "database/elasticsearch-patterns",
+      "to": "database/elasticsearch-guide",
+      "oldName": "elasticsearch-patterns",
+      "newName": "elasticsearch-guide"
+    },
+    {
+      "from": "database/firebase-principles",
+      "to": "database/firebase-guide",
+      "oldName": "firebase-principles",
+      "newName": "firebase-guide"
+    },
+    {
+      "from": "database/database-migration",
+      "to": "database/migrate-database-schema",
+      "oldName": "database-migration",
+      "newName": "migrate-database-schema"
+    },
+    {
+      "from": "database/mongodb-principles",
+      "to": "database/mongodb-guide",
+      "oldName": "mongodb-principles",
+      "newName": "mongodb-guide"
+    },
+    {
+      "from": "database/mysql-principles",
+      "to": "database/mysql-guide",
+      "oldName": "mysql-principles",
+      "newName": "mysql-guide"
+    },
+    {
+      "from": "database/postgres-query-planner-optimization",
+      "to": "database/optimize-postgres-queries",
+      "oldName": "postgres-query-planner-optimization",
+      "newName": "optimize-postgres-queries"
+    },
+    {
+      "from": "database/zero-downtime-table-partitioning",
+      "to": "database/partition-postgres-tables",
+      "oldName": "zero-downtime-table-partitioning",
+      "newName": "partition-postgres-tables"
+    },
+    {
+      "from": "database/prisma-drizzle-orm",
+      "to": "database/prisma-drizzle-guide",
+      "oldName": "prisma-drizzle-orm",
+      "newName": "prisma-drizzle-guide"
+    },
+    {
+      "from": "database/sqlite-principles",
+      "to": "database/sqlite-guide",
+      "oldName": "sqlite-principles",
+      "newName": "sqlite-guide"
+    },
+    {
+      "from": "database/supabase-principles",
+      "to": "database/supabase-guide",
+      "oldName": "supabase-principles",
+      "newName": "supabase-guide"
+    },
+    {
+      "from": "devops/ansible-config-management",
+      "to": "devops/ansible-guide",
+      "oldName": "ansible-config-management",
+      "newName": "ansible-guide"
+    },
+    {
+      "from": "devops/argocd-gitops",
+      "to": "devops/argocd-guide",
+      "oldName": "argocd-gitops",
+      "newName": "argocd-guide"
+    },
+    {
+      "from": "devops/kubernetes-operator-deployment",
+      "to": "devops/build-kubernetes-operator",
+      "oldName": "kubernetes-operator-deployment",
+      "newName": "build-kubernetes-operator"
+    },
+    {
+      "from": "devops/cicd-deployment",
+      "to": "devops/ci-cd-guide",
+      "oldName": "cicd-deployment",
+      "newName": "ci-cd-guide"
+    },
+    {
+      "from": "devops/cloudflare-workers-edge",
+      "to": "devops/cloudflare-workers-guide",
+      "oldName": "cloudflare-workers-edge",
+      "newName": "cloudflare-workers-guide"
+    },
+    {
+      "from": "devops/docker-principles",
+      "to": "devops/docker-guide",
+      "oldName": "docker-principles",
+      "newName": "docker-guide"
+    },
+    {
+      "from": "devops/git-bash-principles",
+      "to": "devops/git-bash-guide",
+      "oldName": "git-bash-principles",
+      "newName": "git-bash-guide"
+    },
+    {
+      "from": "devops/github-actions-matrix-ci",
+      "to": "devops/github-actions-guide",
+      "oldName": "github-actions-matrix-ci",
+      "newName": "github-actions-guide"
+    },
+    {
+      "from": "devops/gitlab-ci",
+      "to": "devops/gitlab-ci-guide",
+      "oldName": "gitlab-ci",
+      "newName": "gitlab-ci-guide"
+    },
+    {
+      "from": "devops/helm-charts",
+      "to": "devops/helm-guide",
+      "oldName": "helm-charts",
+      "newName": "helm-guide"
+    },
+    {
+      "from": "devops/infrastructure-principles",
+      "to": "devops/infrastructure-guide",
+      "oldName": "infrastructure-principles",
+      "newName": "infrastructure-guide"
+    },
+    {
+      "from": "devops/jenkins-pipelines",
+      "to": "devops/jenkins-guide",
+      "oldName": "jenkins-pipelines",
+      "newName": "jenkins-guide"
+    },
+    {
+      "from": "devops/observability-telemetry",
+      "to": "devops/observability-guide",
+      "oldName": "observability-telemetry",
+      "newName": "observability-guide"
+    },
+    {
+      "from": "devops/performance-principles",
+      "to": "devops/performance-guide",
+      "oldName": "performance-principles",
+      "newName": "performance-guide"
+    },
+    {
+      "from": "devops/powershell-principles",
+      "to": "devops/powershell-guide",
+      "oldName": "powershell-principles",
+      "newName": "powershell-guide"
+    },
+    {
+      "from": "devops/prometheus-grafana",
+      "to": "devops/prometheus-grafana-guide",
+      "oldName": "prometheus-grafana",
+      "newName": "prometheus-grafana-guide"
+    },
+    {
+      "from": "devops/shell-scripting-principles",
+      "to": "devops/shell-script-guide",
+      "oldName": "shell-scripting-principles",
+      "newName": "shell-script-guide"
+    },
+    {
+      "from": "devops/terraform-immutable-infrastructure",
+      "to": "devops/terraform-guide",
+      "oldName": "terraform-immutable-infrastructure",
+      "newName": "terraform-guide"
+    },
+    {
+      "from": "devops/ebpf-kernel-telemetry",
+      "to": "devops/trace-kernel-with-ebpf",
+      "oldName": "ebpf-kernel-telemetry",
+      "newName": "trace-kernel-with-ebpf"
+    },
+    {
+      "from": "devops/vault-secrets-management",
+      "to": "devops/vault-secrets-guide",
+      "oldName": "vault-secrets-management",
+      "newName": "vault-secrets-guide"
+    },
+    {
+      "from": "devops/windows-cmd-principles",
+      "to": "devops/windows-batch-guide",
+      "oldName": "windows-cmd-principles",
+      "newName": "windows-batch-guide"
+    },
+    {
+      "from": "frontend/angular-principles",
+      "to": "frontend/angular-guide",
+      "oldName": "angular-principles",
+      "newName": "angular-guide"
+    },
+    {
+      "from": "frontend/astro-principles",
+      "to": "frontend/astro-guide",
+      "oldName": "astro-principles",
+      "newName": "astro-guide"
+    },
+    {
+      "from": "frontend/accessibility-auditor",
+      "to": "frontend/audit-accessibility",
+      "oldName": "accessibility-auditor",
+      "newName": "audit-accessibility"
+    },
+    {
+      "from": "frontend/website-launch-audit",
+      "to": "frontend/audit-website-before-launch",
+      "oldName": "website-launch-audit",
+      "newName": "audit-website-before-launch"
+    },
+    {
+      "from": "frontend/bootstrap-principles",
+      "to": "frontend/bootstrap-guide",
+      "oldName": "bootstrap-principles",
+      "newName": "bootstrap-guide"
+    },
+    {
+      "from": "frontend/brand-presets/airbnb",
+      "to": "frontend/brand-presets/airbnb-style",
+      "oldName": "brand-airbnb",
+      "newName": "airbnb-style"
+    },
+    {
+      "from": "frontend/brand-presets/airtable",
+      "to": "frontend/brand-presets/airtable-style",
+      "oldName": "brand-airtable",
+      "newName": "airtable-style"
+    },
+    {
+      "from": "frontend/brand-presets/apple",
+      "to": "frontend/brand-presets/apple-style",
+      "oldName": "brand-apple",
+      "newName": "apple-style"
+    },
+    {
+      "from": "frontend/brand-presets/binance",
+      "to": "frontend/brand-presets/binance-style",
+      "oldName": "brand-binance",
+      "newName": "binance-style"
+    },
+    {
+      "from": "frontend/brand-presets/bmw-motorsport",
+      "to": "frontend/brand-presets/bmw-motorsport-style",
+      "oldName": "brand-bmw-motorsport",
+      "newName": "bmw-motorsport-style"
+    },
+    {
+      "from": "frontend/brand-presets/bmw",
+      "to": "frontend/brand-presets/bmw-style",
+      "oldName": "brand-bmw",
+      "newName": "bmw-style"
+    },
+    {
+      "from": "frontend/brand-presets/bugatti",
+      "to": "frontend/brand-presets/bugatti-style",
+      "oldName": "brand-bugatti",
+      "newName": "bugatti-style"
+    },
+    {
+      "from": "frontend/brand-presets/cal",
+      "to": "frontend/brand-presets/cal-style",
+      "oldName": "brand-cal",
+      "newName": "cal-style"
+    },
+    {
+      "from": "frontend/brand-presets/claude",
+      "to": "frontend/brand-presets/claude-style",
+      "oldName": "brand-claude",
+      "newName": "claude-style"
+    },
+    {
+      "from": "frontend/brand-presets/clay",
+      "to": "frontend/brand-presets/clay-style",
+      "oldName": "brand-clay",
+      "newName": "clay-style"
+    },
+    {
+      "from": "frontend/brand-presets/clickhouse",
+      "to": "frontend/brand-presets/clickhouse-style",
+      "oldName": "brand-clickhouse",
+      "newName": "clickhouse-style"
+    },
+    {
+      "from": "frontend/brand-presets/cohere",
+      "to": "frontend/brand-presets/cohere-style",
+      "oldName": "brand-cohere",
+      "newName": "cohere-style"
+    },
+    {
+      "from": "frontend/brand-presets/coinbase",
+      "to": "frontend/brand-presets/coinbase-style",
+      "oldName": "brand-coinbase",
+      "newName": "coinbase-style"
+    },
+    {
+      "from": "frontend/brand-presets/composio",
+      "to": "frontend/brand-presets/composio-style",
+      "oldName": "brand-composio",
+      "newName": "composio-style"
+    },
+    {
+      "from": "frontend/brand-presets/cursor",
+      "to": "frontend/brand-presets/cursor-style",
+      "oldName": "brand-cursor",
+      "newName": "cursor-style"
+    },
+    {
+      "from": "frontend/brand-presets/dell-retro-1996",
+      "to": "frontend/brand-presets/dell-retro-1996-style",
+      "oldName": "brand-dell-retro-1996",
+      "newName": "dell-retro-1996-style"
+    },
+    {
+      "from": "frontend/brand-presets/elevenlabs",
+      "to": "frontend/brand-presets/elevenlabs-style",
+      "oldName": "brand-elevenlabs",
+      "newName": "elevenlabs-style"
+    },
+    {
+      "from": "frontend/brand-presets/expo",
+      "to": "frontend/brand-presets/expo-style",
+      "oldName": "brand-expo",
+      "newName": "expo-style"
+    },
+    {
+      "from": "frontend/brand-presets/ferrari",
+      "to": "frontend/brand-presets/ferrari-style",
+      "oldName": "brand-ferrari",
+      "newName": "ferrari-style"
+    },
+    {
+      "from": "frontend/brand-presets/figma",
+      "to": "frontend/brand-presets/figma-style",
+      "oldName": "brand-figma",
+      "newName": "figma-style"
+    },
+    {
+      "from": "frontend/brand-presets/framer",
+      "to": "frontend/brand-presets/framer-style",
+      "oldName": "brand-framer",
+      "newName": "framer-style"
+    },
+    {
+      "from": "frontend/brand-presets/hashicorp",
+      "to": "frontend/brand-presets/hashicorp-style",
+      "oldName": "brand-hashicorp",
+      "newName": "hashicorp-style"
+    },
+    {
+      "from": "frontend/brand-presets/hp",
+      "to": "frontend/brand-presets/hp-style",
+      "oldName": "brand-hp",
+      "newName": "hp-style"
+    },
+    {
+      "from": "frontend/brand-presets/ibm",
+      "to": "frontend/brand-presets/ibm-style",
+      "oldName": "brand-ibm",
+      "newName": "ibm-style"
+    },
+    {
+      "from": "frontend/brand-presets/intercom",
+      "to": "frontend/brand-presets/intercom-style",
+      "oldName": "brand-intercom",
+      "newName": "intercom-style"
+    },
+    {
+      "from": "frontend/brand-presets/kraken",
+      "to": "frontend/brand-presets/kraken-style",
+      "oldName": "brand-kraken",
+      "newName": "kraken-style"
+    },
+    {
+      "from": "frontend/brand-presets/lamborghini",
+      "to": "frontend/brand-presets/lamborghini-style",
+      "oldName": "brand-lamborghini",
+      "newName": "lamborghini-style"
+    },
+    {
+      "from": "frontend/brand-presets/linear",
+      "to": "frontend/brand-presets/linear-style",
+      "oldName": "brand-linear",
+      "newName": "linear-style"
+    },
+    {
+      "from": "frontend/brand-presets/lovable",
+      "to": "frontend/brand-presets/lovable-style",
+      "oldName": "brand-lovable",
+      "newName": "lovable-style"
+    },
+    {
+      "from": "frontend/brand-presets/mastercard",
+      "to": "frontend/brand-presets/mastercard-style",
+      "oldName": "brand-mastercard",
+      "newName": "mastercard-style"
+    },
+    {
+      "from": "frontend/brand-presets/meta",
+      "to": "frontend/brand-presets/meta-style",
+      "oldName": "brand-meta",
+      "newName": "meta-style"
+    },
+    {
+      "from": "frontend/brand-presets/minimax",
+      "to": "frontend/brand-presets/minimax-style",
+      "oldName": "brand-minimax",
+      "newName": "minimax-style"
+    },
+    {
+      "from": "frontend/brand-presets/mintlify",
+      "to": "frontend/brand-presets/mintlify-style",
+      "oldName": "brand-mintlify",
+      "newName": "mintlify-style"
+    },
+    {
+      "from": "frontend/brand-presets/miro",
+      "to": "frontend/brand-presets/miro-style",
+      "oldName": "brand-miro",
+      "newName": "miro-style"
+    },
+    {
+      "from": "frontend/brand-presets/mistral",
+      "to": "frontend/brand-presets/mistral-style",
+      "oldName": "brand-mistral",
+      "newName": "mistral-style"
+    },
+    {
+      "from": "frontend/brand-presets/mongodb",
+      "to": "frontend/brand-presets/mongodb-style",
+      "oldName": "brand-mongodb",
+      "newName": "mongodb-style"
+    },
+    {
+      "from": "frontend/brand-presets/nike",
+      "to": "frontend/brand-presets/nike-style",
+      "oldName": "brand-nike",
+      "newName": "nike-style"
+    },
+    {
+      "from": "frontend/brand-presets/nintendo-retro-2001",
+      "to": "frontend/brand-presets/nintendo-retro-2001-style",
+      "oldName": "brand-nintendo-retro-2001",
+      "newName": "nintendo-retro-2001-style"
+    },
+    {
+      "from": "frontend/brand-presets/notion",
+      "to": "frontend/brand-presets/notion-style",
+      "oldName": "brand-notion",
+      "newName": "notion-style"
+    },
+    {
+      "from": "frontend/brand-presets/nvidia",
+      "to": "frontend/brand-presets/nvidia-style",
+      "oldName": "brand-nvidia",
+      "newName": "nvidia-style"
+    },
+    {
+      "from": "frontend/brand-presets/ollama",
+      "to": "frontend/brand-presets/ollama-style",
+      "oldName": "brand-ollama",
+      "newName": "ollama-style"
+    },
+    {
+      "from": "frontend/brand-presets/opencode",
+      "to": "frontend/brand-presets/opencode-style",
+      "oldName": "brand-opencode",
+      "newName": "opencode-style"
+    },
+    {
+      "from": "frontend/brand-presets/pinterest",
+      "to": "frontend/brand-presets/pinterest-style",
+      "oldName": "brand-pinterest",
+      "newName": "pinterest-style"
+    },
+    {
+      "from": "frontend/brand-presets/playstation",
+      "to": "frontend/brand-presets/playstation-style",
+      "oldName": "brand-playstation",
+      "newName": "playstation-style"
+    },
+    {
+      "from": "frontend/brand-presets/posthog",
+      "to": "frontend/brand-presets/posthog-style",
+      "oldName": "brand-posthog",
+      "newName": "posthog-style"
+    },
+    {
+      "from": "frontend/brand-presets/raycast",
+      "to": "frontend/brand-presets/raycast-style",
+      "oldName": "brand-raycast",
+      "newName": "raycast-style"
+    },
+    {
+      "from": "frontend/brand-presets/renault",
+      "to": "frontend/brand-presets/renault-style",
+      "oldName": "brand-renault",
+      "newName": "renault-style"
+    },
+    {
+      "from": "frontend/brand-presets/replicate",
+      "to": "frontend/brand-presets/replicate-style",
+      "oldName": "brand-replicate",
+      "newName": "replicate-style"
+    },
+    {
+      "from": "frontend/brand-presets/resend",
+      "to": "frontend/brand-presets/resend-style",
+      "oldName": "brand-resend",
+      "newName": "resend-style"
+    },
+    {
+      "from": "frontend/brand-presets/revolut",
+      "to": "frontend/brand-presets/revolut-style",
+      "oldName": "brand-revolut",
+      "newName": "revolut-style"
+    },
+    {
+      "from": "frontend/brand-presets/runwayml",
+      "to": "frontend/brand-presets/runwayml-style",
+      "oldName": "brand-runwayml",
+      "newName": "runwayml-style"
+    },
+    {
+      "from": "frontend/brand-presets/sanity",
+      "to": "frontend/brand-presets/sanity-style",
+      "oldName": "brand-sanity",
+      "newName": "sanity-style"
+    },
+    {
+      "from": "frontend/brand-presets/sentry",
+      "to": "frontend/brand-presets/sentry-style",
+      "oldName": "brand-sentry",
+      "newName": "sentry-style"
+    },
+    {
+      "from": "frontend/brand-presets/shopify",
+      "to": "frontend/brand-presets/shopify-style",
+      "oldName": "brand-shopify",
+      "newName": "shopify-style"
+    },
+    {
+      "from": "frontend/brand-presets/slack",
+      "to": "frontend/brand-presets/slack-style",
+      "oldName": "brand-slack",
+      "newName": "slack-style"
+    },
+    {
+      "from": "frontend/brand-presets/spacex",
+      "to": "frontend/brand-presets/spacex-style",
+      "oldName": "brand-spacex",
+      "newName": "spacex-style"
+    },
+    {
+      "from": "frontend/brand-presets/spotify",
+      "to": "frontend/brand-presets/spotify-style",
+      "oldName": "brand-spotify",
+      "newName": "spotify-style"
+    },
+    {
+      "from": "frontend/brand-presets/starbucks",
+      "to": "frontend/brand-presets/starbucks-style",
+      "oldName": "brand-starbucks",
+      "newName": "starbucks-style"
+    },
+    {
+      "from": "frontend/brand-presets/stripe",
+      "to": "frontend/brand-presets/stripe-style",
+      "oldName": "brand-stripe",
+      "newName": "stripe-style"
+    },
+    {
+      "from": "frontend/brand-presets/supabase",
+      "to": "frontend/brand-presets/supabase-style",
+      "oldName": "brand-supabase",
+      "newName": "supabase-style"
+    },
+    {
+      "from": "frontend/brand-presets/superhuman",
+      "to": "frontend/brand-presets/superhuman-style",
+      "oldName": "brand-superhuman",
+      "newName": "superhuman-style"
+    },
+    {
+      "from": "frontend/brand-presets/tesla",
+      "to": "frontend/brand-presets/tesla-style",
+      "oldName": "brand-tesla",
+      "newName": "tesla-style"
+    },
+    {
+      "from": "frontend/brand-presets/theverge",
+      "to": "frontend/brand-presets/theverge-style",
+      "oldName": "brand-theverge",
+      "newName": "theverge-style"
+    },
+    {
+      "from": "frontend/brand-presets/together",
+      "to": "frontend/brand-presets/together-style",
+      "oldName": "brand-together",
+      "newName": "together-style"
+    },
+    {
+      "from": "frontend/brand-presets/uber",
+      "to": "frontend/brand-presets/uber-style",
+      "oldName": "brand-uber",
+      "newName": "uber-style"
+    },
+    {
+      "from": "frontend/brand-presets/vercel",
+      "to": "frontend/brand-presets/vercel-style",
+      "oldName": "brand-vercel",
+      "newName": "vercel-style"
+    },
+    {
+      "from": "frontend/brand-presets/vodafone",
+      "to": "frontend/brand-presets/vodafone-style",
+      "oldName": "brand-vodafone",
+      "newName": "vodafone-style"
+    },
+    {
+      "from": "frontend/brand-presets/voltagent",
+      "to": "frontend/brand-presets/voltagent-style",
+      "oldName": "brand-voltagent",
+      "newName": "voltagent-style"
+    },
+    {
+      "from": "frontend/brand-presets/warp",
+      "to": "frontend/brand-presets/warp-style",
+      "oldName": "brand-warp",
+      "newName": "warp-style"
+    },
+    {
+      "from": "frontend/brand-presets/webflow",
+      "to": "frontend/brand-presets/webflow-style",
+      "oldName": "brand-webflow",
+      "newName": "webflow-style"
+    },
+    {
+      "from": "frontend/brand-presets/wired",
+      "to": "frontend/brand-presets/wired-style",
+      "oldName": "brand-wired",
+      "newName": "wired-style"
+    },
+    {
+      "from": "frontend/brand-presets/wise",
+      "to": "frontend/brand-presets/wise-style",
+      "oldName": "brand-wise",
+      "newName": "wise-style"
+    },
+    {
+      "from": "frontend/brand-presets/x-ai",
+      "to": "frontend/brand-presets/x-ai-style",
+      "oldName": "brand-x-ai",
+      "newName": "x-ai-style"
+    },
+    {
+      "from": "frontend/brand-presets/zapier",
+      "to": "frontend/brand-presets/zapier-style",
+      "oldName": "brand-zapier",
+      "newName": "zapier-style"
+    },
+    {
+      "from": "frontend/frontend-security",
+      "to": "frontend/browser-security-guide",
+      "oldName": "frontend-security",
+      "newName": "browser-security-guide"
+    },
+    {
+      "from": "workflow/radon-mcp",
+      "to": "frontend/debug-react-native-with-radon",
+      "oldName": "radon-mcp",
+      "newName": "debug-react-native-with-radon"
+    },
+    {
+      "from": "frontend/design-engineering",
+      "to": "frontend/design-suite",
+      "oldName": "design-engineering",
+      "newName": "design-suite"
+    },
+    {
+      "from": "frontend/design-engineering/01-foundations/visual-identity-builder",
+      "to": "frontend/design-suite/01-foundations/build-visual-identity",
+      "oldName": "visual-identity-builder",
+      "newName": "build-visual-identity"
+    },
+    {
+      "from": "frontend/design-engineering/01-foundations/ui-library-picker",
+      "to": "frontend/design-suite/01-foundations/choose-ui-library",
+      "oldName": "ui-library-picker",
+      "newName": "choose-ui-library"
+    },
+    {
+      "from": "frontend/design-engineering/01-foundations/design-md-exporter",
+      "to": "frontend/design-suite/01-foundations/export-design-md",
+      "oldName": "design-md-exporter",
+      "newName": "export-design-md"
+    },
+    {
+      "from": "frontend/design-engineering/01-foundations/ui-variant-prototyper",
+      "to": "frontend/design-suite/01-foundations/prototype-ui-variants",
+      "oldName": "ui-variant-prototyper",
+      "newName": "prototype-ui-variants"
+    },
+    {
+      "from": "frontend/design-engineering/01-foundations/design-critique-scorecard",
+      "to": "frontend/design-suite/01-foundations/score-ui-design",
+      "oldName": "design-critique-scorecard",
+      "newName": "score-ui-design"
+    },
+    {
+      "from": "frontend/design-engineering/02-styles/style-brutalist",
+      "to": "frontend/design-suite/02-styles/brutalist-style",
+      "oldName": "style-brutalist",
+      "newName": "brutalist-style"
+    },
+    {
+      "from": "frontend/design-engineering/02-styles/anti-slop-ui-builder",
+      "to": "frontend/design-suite/02-styles/build-distinctive-ui",
+      "oldName": "anti-slop-ui-builder",
+      "newName": "build-distinctive-ui"
+    },
+    {
+      "from": "frontend/design-engineering/02-styles/style-glass-agency",
+      "to": "frontend/design-suite/02-styles/glass-agency-style",
+      "oldName": "style-glass-agency",
+      "newName": "glass-agency-style"
+    },
+    {
+      "from": "frontend/design-engineering/02-styles/style-minimalist",
+      "to": "frontend/design-suite/02-styles/minimalist-style",
+      "oldName": "style-minimalist",
+      "newName": "minimalist-style"
+    },
+    {
+      "from": "frontend/design-engineering/02-styles/aida-landing-page-structure",
+      "to": "frontend/design-suite/02-styles/structure-landing-page",
+      "oldName": "aida-landing-page-structure",
+      "newName": "structure-landing-page"
+    },
+    {
+      "from": "frontend/design-engineering/03-brand/brand-moodboard-prompts",
+      "to": "frontend/design-suite/03-brand/write-moodboard-prompts",
+      "oldName": "brand-moodboard-prompts",
+      "newName": "write-moodboard-prompts"
+    },
+    {
+      "from": "frontend/design-engineering/04-motion/apple-style-motion",
+      "to": "frontend/design-suite/04-motion/apply-apple-motion",
+      "oldName": "apple-style-motion",
+      "newName": "apply-apple-motion"
+    },
+    {
+      "from": "frontend/design-engineering/04-motion/motion-term-finder",
+      "to": "frontend/design-suite/04-motion/find-animation-term",
+      "oldName": "motion-term-finder",
+      "newName": "find-animation-term"
+    },
+    {
+      "from": "frontend/design-engineering/04-motion/motion-gap-scanner",
+      "to": "frontend/design-suite/04-motion/find-missing-animations",
+      "oldName": "motion-gap-scanner",
+      "newName": "find-missing-animations"
+    },
+    {
+      "from": "frontend/design-engineering/04-motion/motion-refactor-planner",
+      "to": "frontend/design-suite/04-motion/plan-animation-refactor",
+      "oldName": "motion-refactor-planner",
+      "newName": "plan-animation-refactor"
+    },
+    {
+      "from": "frontend/design-engineering/04-motion/motion-component-polish",
+      "to": "frontend/design-suite/04-motion/polish-component-motion",
+      "oldName": "motion-component-polish",
+      "newName": "polish-component-motion"
+    },
+    {
+      "from": "frontend/design-engineering/04-motion/motion-pr-review",
+      "to": "frontend/design-suite/04-motion/review-animation-code",
+      "oldName": "motion-pr-review",
+      "newName": "review-animation-code"
+    },
+    {
+      "from": "frontend/design-engineering/05-image-to-code/image-to-code-builder",
+      "to": "frontend/design-suite/05-image-to-code/build-ui-from-images",
+      "oldName": "image-to-code-builder",
+      "newName": "build-ui-from-images"
+    },
+    {
+      "from": "frontend/design-engineering/05-image-to-code/app-screen-image-prompts",
+      "to": "frontend/design-suite/05-image-to-code/write-app-screen-prompts",
+      "oldName": "app-screen-image-prompts",
+      "newName": "write-app-screen-prompts"
+    },
+    {
+      "from": "frontend/design-engineering/05-image-to-code/web-page-image-prompts",
+      "to": "frontend/design-suite/05-image-to-code/write-web-page-prompts",
+      "oldName": "web-page-image-prompts",
+      "newName": "write-web-page-prompts"
+    },
+    {
+      "from": "frontend/design-engineering/06-audit/legacy-taste-v1",
+      "to": "frontend/design-suite/06-audit/build-with-old-design-v1",
+      "oldName": "legacy-taste-v1",
+      "newName": "build-with-old-design-v1"
+    },
+    {
+      "from": "frontend/design-engineering/06-audit/responsive-screenshot-check",
+      "to": "frontend/design-suite/06-audit/check-responsive-screenshots",
+      "oldName": "responsive-screenshot-check",
+      "newName": "check-responsive-screenshots"
+    },
+    {
+      "from": "frontend/design-engineering/06-audit/responsive-layout-fixer",
+      "to": "frontend/design-suite/06-audit/fix-responsive-layout",
+      "oldName": "responsive-layout-fixer",
+      "newName": "fix-responsive-layout"
+    },
+    {
+      "from": "frontend/design-engineering/06-audit/component-audit-and-fix",
+      "to": "frontend/design-suite/06-audit/fix-ui-components",
+      "oldName": "component-audit-and-fix",
+      "newName": "fix-ui-components"
+    },
+    {
+      "from": "frontend/design-engineering/06-audit/ui-code-linter",
+      "to": "frontend/design-suite/06-audit/lint-ui-code",
+      "oldName": "ui-code-linter",
+      "newName": "lint-ui-code"
+    },
+    {
+      "from": "frontend/design-engineering/06-audit/complete-code-enforcer",
+      "to": "frontend/design-suite/06-audit/output-complete-code",
+      "oldName": "complete-code-enforcer",
+      "newName": "output-complete-code"
+    },
+    {
+      "from": "frontend/design-engineering/06-audit/visual-redesign-upgrade",
+      "to": "frontend/design-suite/06-audit/redesign-existing-ui",
+      "oldName": "visual-redesign-upgrade",
+      "newName": "redesign-existing-ui"
+    },
+    {
+      "from": "quality/design-tokens",
+      "to": "frontend/design-token-guide",
+      "oldName": "design-tokens",
+      "newName": "design-token-guide"
+    },
+    {
+      "from": "frontend/flutter-principles",
+      "to": "frontend/flutter-guide",
+      "oldName": "flutter-principles",
+      "newName": "flutter-guide"
+    },
+    {
+      "from": "frontend/forms-validation",
+      "to": "frontend/form-validation-guide",
+      "oldName": "forms-validation",
+      "newName": "form-validation-guide"
+    },
+    {
+      "from": "frontend/frontend-development",
+      "to": "frontend/frontend-guide",
+      "oldName": "frontend-development",
+      "newName": "frontend-guide"
+    },
+    {
+      "from": "frontend/frontend-testing",
+      "to": "frontend/frontend-testing-guide",
+      "oldName": "frontend-testing",
+      "newName": "frontend-testing-guide"
+    },
+    {
+      "from": "frontend/html-css-principles",
+      "to": "frontend/html-css-guide",
+      "oldName": "html-css-principles",
+      "newName": "html-css-guide"
+    },
+    {
+      "from": "frontend/htmx-principles",
+      "to": "frontend/htmx-guide",
+      "oldName": "htmx-principles",
+      "newName": "htmx-guide"
+    },
+    {
+      "from": "frontend/javascript-principles",
+      "to": "frontend/javascript-guide",
+      "oldName": "javascript-principles",
+      "newName": "javascript-guide"
+    },
+    {
+      "from": "frontend/micro-frontends",
+      "to": "frontend/micro-frontend-guide",
+      "oldName": "micro-frontends",
+      "newName": "micro-frontend-guide"
+    },
+    {
+      "from": "frontend/nextjs-principles",
+      "to": "frontend/nextjs-guide",
+      "oldName": "nextjs-principles",
+      "newName": "nextjs-guide"
+    },
+    {
+      "from": "frontend/pwa-offline",
+      "to": "frontend/offline-web-app-guide",
+      "oldName": "pwa-offline",
+      "newName": "offline-web-app-guide"
+    },
+    {
+      "from": "frontend/qwik-principles",
+      "to": "frontend/qwik-guide",
+      "oldName": "qwik-principles",
+      "newName": "qwik-guide"
+    },
+    {
+      "from": "frontend/react-principles",
+      "to": "frontend/react-guide",
+      "oldName": "react-principles",
+      "newName": "react-guide"
+    },
+    {
+      "from": "frontend/react-native-principles",
+      "to": "frontend/react-native-guide",
+      "oldName": "react-native-principles",
+      "newName": "react-native-guide"
+    },
+    {
+      "from": "frontend/mobile-react-native",
+      "to": "frontend/react-native-suite",
+      "oldName": "mobile-react-native",
+      "newName": "react-native-suite"
+    },
+    {
+      "from": "frontend/mobile-react-native/expo-native-ui",
+      "to": "frontend/react-native-suite/build-expo-screens",
+      "oldName": "expo-native-ui",
+      "newName": "build-expo-screens"
+    },
+    {
+      "from": "frontend/mobile-react-native/react-native-best-practices",
+      "to": "frontend/react-native-suite/expo-production-guide",
+      "oldName": "react-native-best-practices",
+      "newName": "expo-production-guide"
+    },
+    {
+      "from": "frontend/mobile-react-native/expo-tailwind-setup",
+      "to": "frontend/react-native-suite/set-up-expo-tailwind",
+      "oldName": "expo-tailwind-setup",
+      "newName": "set-up-expo-tailwind"
+    },
+    {
+      "from": "frontend/mobile-react-native/expo-project-structure",
+      "to": "frontend/react-native-suite/structure-expo-project",
+      "oldName": "expo-project-structure",
+      "newName": "structure-expo-project"
+    },
+    {
+      "from": "frontend/solidjs-principles",
+      "to": "frontend/solidjs-guide",
+      "oldName": "solidjs-principles",
+      "newName": "solidjs-guide"
+    },
+    {
+      "from": "frontend/svelte-principles",
+      "to": "frontend/svelte-guide",
+      "oldName": "svelte-principles",
+      "newName": "svelte-guide"
+    },
+    {
+      "from": "frontend/tailwind-principles",
+      "to": "frontend/tailwind-guide",
+      "oldName": "tailwind-principles",
+      "newName": "tailwind-guide"
+    },
+    {
+      "from": "frontend/i18n-localization",
+      "to": "frontend/translation-guide",
+      "oldName": "i18n-localization",
+      "newName": "translation-guide"
+    },
+    {
+      "from": "frontend/typescript-standards",
+      "to": "frontend/typescript-guide",
+      "oldName": "typescript-standards",
+      "newName": "typescript-guide"
+    },
+    {
+      "from": "frontend/ui-ux-principles",
+      "to": "frontend/ui-ux-guide",
+      "oldName": "ui-ux-principles",
+      "newName": "ui-ux-guide"
+    },
+    {
+      "from": "frontend/vite-principles",
+      "to": "frontend/vite-guide",
+      "oldName": "vite-principles",
+      "newName": "vite-guide"
+    },
+    {
+      "from": "frontend/vue-principles",
+      "to": "frontend/vue-guide",
+      "oldName": "vue-principles",
+      "newName": "vue-guide"
+    },
+    {
+      "from": "workflow/prompt-auditor",
+      "to": "prompting/audit-prompt",
+      "oldName": "prompt-auditor",
+      "newName": "audit-prompt"
+    },
+    {
+      "from": "workflow/research-and-productivity/learning/step-by-step-coach",
+      "to": "prompting/coach-user-through-task",
+      "oldName": "step-by-step-coach",
+      "newName": "coach-user-through-task"
+    },
+    {
+      "from": "workflow/create-skill",
+      "to": "prompting/create-skill",
+      "oldName": "create-skill",
+      "newName": "create-skill"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompt-auditor-skill/write-a-skill",
+      "to": "prompting/draft-skill-from-description",
+      "oldName": "write-a-skill",
+      "newName": "draft-skill-from-description"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompts-by-category/dev-workflow/agent-config-generator",
+      "to": "prompting/generate-agent-config",
+      "oldName": "agent-config-generator",
+      "newName": "generate-agent-config"
+    },
+    {
+      "from": "workflow/spec-reviewer",
+      "to": "prompting/rewrite-imported-skills",
+      "oldName": "spec-reviewer",
+      "newName": "rewrite-imported-skills"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompts-by-category/learning/prompt-engineer-mentor",
+      "to": "prompting/teach-prompt-writing",
+      "oldName": "prompt-engineer-mentor",
+      "newName": "teach-prompt-writing"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompt-auditor-skill/48",
+      "to": "prompting/write-chat-app-prompt",
+      "oldName": "48",
+      "newName": "write-chat-app-prompt"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompts-by-category/content-creation/image-prompt-generator",
+      "to": "prompting/write-image-prompt",
+      "oldName": "image-prompt-generator",
+      "newName": "write-image-prompt"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompt-auditor-skill/fable-prompter",
+      "to": "prompting/write-long-task-prompt",
+      "oldName": "fable-prompter",
+      "newName": "write-long-task-prompt"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompt-master-skill",
+      "to": "prompting/write-structured-prompt",
+      "oldName": "prompt-master-skill",
+      "newName": "write-structured-prompt"
+    },
+    {
+      "from": "quality/benchmark-regression-guard",
+      "to": "quality/detect-performance-regressions",
+      "oldName": "benchmark-regression-guard",
+      "newName": "detect-performance-regressions"
+    },
+    {
+      "from": "quality/error-handling",
+      "to": "quality/error-handling-guide",
+      "oldName": "error-handling",
+      "newName": "error-handling-guide"
+    },
+    {
+      "from": "quality/evaluation-harness-framework",
+      "to": "quality/evaluate-agents",
+      "oldName": "evaluation-harness-framework",
+      "newName": "evaluate-agents"
+    },
+    {
+      "from": "quality/flaky-test-root-cause-resolution",
+      "to": "quality/fix-flaky-tests",
+      "oldName": "flaky-test-root-cause-resolution",
+      "newName": "fix-flaky-tests"
+    },
+    {
+      "from": "quality/fuzz-property-testing",
+      "to": "quality/fuzz-testing-guide",
+      "oldName": "fuzz-property-testing",
+      "newName": "fuzz-testing-guide"
+    },
+    {
+      "from": "quality/chaos-engineering",
+      "to": "quality/run-chaos-experiments",
+      "oldName": "chaos-engineering",
+      "newName": "run-chaos-experiments"
+    },
+    {
+      "from": "quality/load-testing",
+      "to": "quality/run-load-tests",
+      "oldName": "load-testing",
+      "newName": "run-load-tests"
+    },
+    {
+      "from": "quality/playwright-visual-testing-fixtures",
+      "to": "quality/set-up-visual-tests",
+      "oldName": "playwright-visual-testing-fixtures",
+      "newName": "set-up-visual-tests"
+    },
+    {
+      "from": "workflow/split-file",
+      "to": "quality/split-large-file",
+      "oldName": "split-file",
+      "newName": "split-large-file"
+    },
+    {
+      "from": "quality/tech-debt-principles",
+      "to": "quality/tech-debt-guide",
+      "oldName": "tech-debt-principles",
+      "newName": "tech-debt-guide"
+    },
+    {
+      "from": "quality/test-data-management",
+      "to": "quality/test-data-guide",
+      "oldName": "test-data-management",
+      "newName": "test-data-guide"
+    },
+    {
+      "from": "quality/testing-principles",
+      "to": "quality/testing-guide",
+      "oldName": "testing-principles",
+      "newName": "testing-guide"
+    },
+    {
+      "from": "quality/pact-contract-testing",
+      "to": "quality/verify-api-contracts",
+      "oldName": "pact-contract-testing",
+      "newName": "verify-api-contracts"
+    },
+    {
+      "from": "quality/write-a-test",
+      "to": "quality/write-tests",
+      "oldName": "write-a-test",
+      "newName": "write-tests"
+    },
+    {
+      "from": "workflow/research-and-productivity/research/editorial-fact-checker",
+      "to": "research/fact-check-draft",
+      "oldName": "editorial-fact-checker",
+      "newName": "fact-check-draft"
+    },
+    {
+      "from": "workflow/investment-research",
+      "to": "research/investment-research-suite",
+      "oldName": "investment-research",
+      "newName": "investment-research-suite"
+    },
+    {
+      "from": "workflow/investment-research/investment-source-check",
+      "to": "research/investment-research-suite/check-investment-source",
+      "oldName": "investment-source-check",
+      "newName": "check-investment-source"
+    },
+    {
+      "from": "workflow/investment-research/strategy-evaluation",
+      "to": "research/investment-research-suite/evaluate-investment-strategy",
+      "oldName": "strategy-evaluation",
+      "newName": "evaluate-investment-strategy"
+    },
+    {
+      "from": "workflow/investment-research/trade-process",
+      "to": "research/investment-research-suite/explain-trade-risk",
+      "oldName": "trade-process",
+      "newName": "explain-trade-risk"
+    },
+    {
+      "from": "workflow/investment-research/asset-research",
+      "to": "research/investment-research-suite/research-investment-asset",
+      "oldName": "asset-research",
+      "newName": "research-investment-asset"
+    },
+    {
+      "from": "workflow/investment-research/market-review",
+      "to": "research/investment-research-suite/review-market",
+      "oldName": "market-review",
+      "newName": "review-market"
+    },
+    {
+      "from": "workflow/investment-research/portfolio-review",
+      "to": "research/investment-research-suite/review-portfolio",
+      "oldName": "portfolio-review",
+      "newName": "review-portfolio"
+    },
+    {
+      "from": "workflow/investment-research/investor-journal",
+      "to": "research/investment-research-suite/write-investor-journal",
+      "oldName": "investor-journal",
+      "newName": "write-investor-journal"
+    },
+    {
+      "from": "workflow/llm-wiki",
+      "to": "research/maintain-project-wiki",
+      "oldName": "llm-wiki",
+      "newName": "maintain-project-wiki"
+    },
+    {
+      "from": "workflow/research-and-productivity/research/batch-site-research-scaffolder",
+      "to": "research/research-many-websites",
+      "oldName": "batch-site-research-scaffolder",
+      "newName": "research-many-websites"
+    },
+    {
+      "from": "workflow/research-and-productivity/research/social-sentiment-researcher",
+      "to": "research/research-social-sentiment",
+      "oldName": "social-sentiment-researcher",
+      "newName": "research-social-sentiment"
+    },
+    {
+      "from": "workflow/research-and-productivity/research/deep-research-synthesizer",
+      "to": "research/synthesize-research",
+      "oldName": "deep-research-synthesizer",
+      "newName": "synthesize-research"
+    },
+    {
+      "from": "security/security-auditor",
+      "to": "security/audit-code-security",
+      "oldName": "security-auditor",
+      "newName": "audit-code-security"
+    },
+    {
+      "from": "security/launch-compliance-audit",
+      "to": "security/audit-launch-compliance",
+      "oldName": "launch-compliance-audit",
+      "newName": "audit-launch-compliance"
+    },
+    {
+      "from": "security/agent-guard",
+      "to": "security/block-dangerous-commands",
+      "oldName": "agent-guard",
+      "newName": "block-dangerous-commands"
+    },
+    {
+      "from": "workflow/license-compliance-checker",
+      "to": "security/check-dependency-licenses",
+      "oldName": "license-compliance-checker",
+      "newName": "check-dependency-licenses"
+    },
+    {
+      "from": "security/sbom-software-bill-of-materials",
+      "to": "security/generate-sbom",
+      "oldName": "sbom-software-bill-of-materials",
+      "newName": "generate-sbom"
+    },
+    {
+      "from": "security/eye",
+      "to": "security/inspect-files-safely",
+      "oldName": "eye",
+      "newName": "inspect-files-safely"
+    },
+    {
+      "from": "security/pentest-planner",
+      "to": "security/plan-penetration-test",
+      "oldName": "pentest-planner",
+      "newName": "plan-penetration-test"
+    },
+    {
+      "from": "security/incident-response",
+      "to": "security/respond-to-incident",
+      "oldName": "incident-response",
+      "newName": "respond-to-incident"
+    },
+    {
+      "from": "security/sast-static-code-scanner",
+      "to": "security/scan-source-code",
+      "oldName": "sast-static-code-scanner",
+      "newName": "scan-source-code"
+    },
+    {
+      "from": "security/security-best-practices",
+      "to": "security/security-guide",
+      "oldName": "security-best-practices",
+      "newName": "security-guide"
+    },
+    {
+      "from": "security/soc2-compliance-pack",
+      "to": "security/soc2-guide",
+      "oldName": "soc2-compliance-pack",
+      "newName": "soc2-guide"
+    },
+    {
+      "from": "security/owasp-asvs-verification-gate",
+      "to": "security/verify-owasp-asvs",
+      "oldName": "owasp-asvs-verification-gate",
+      "newName": "verify-owasp-asvs"
+    },
+    {
+      "from": "security/zero-trust-identity-architecture",
+      "to": "security/zero-trust-guide",
+      "oldName": "zero-trust-identity-architecture",
+      "newName": "zero-trust-guide"
+    },
+    {
+      "from": "workflow/project-onboarding-audit",
+      "to": "workflow/audit-new-project",
+      "oldName": "project-onboarding-audit",
+      "newName": "audit-new-project"
+    },
+    {
+      "from": "workflow/autonomous-dev",
+      "to": "workflow/autonomous-dev-suite",
+      "oldName": "autonomous-dev",
+      "newName": "autonomous-dev-suite"
+    },
+    {
+      "from": "workflow/autonomous-dev/01-ideation-and-design/brainstorming",
+      "to": "workflow/autonomous-dev-suite/01-ideation-and-design/brainstorm-design",
+      "oldName": "brainstorming",
+      "newName": "brainstorm-design"
+    },
+    {
+      "from": "workflow/autonomous-dev/02-isolation-and-workspace/finishing-a-development-branch",
+      "to": "workflow/autonomous-dev-suite/02-isolation-and-workspace/finish-branch",
+      "oldName": "finishing-a-development-branch",
+      "newName": "finish-branch"
+    },
+    {
+      "from": "workflow/autonomous-dev/02-isolation-and-workspace/using-git-worktrees",
+      "to": "workflow/autonomous-dev-suite/02-isolation-and-workspace/use-git-worktrees",
+      "oldName": "using-git-worktrees",
+      "newName": "use-git-worktrees"
+    },
+    {
+      "from": "workflow/autonomous-dev/03-planning-and-decomposition/writing-plans",
+      "to": "workflow/autonomous-dev-suite/03-planning-and-decomposition/write-plan",
+      "oldName": "writing-plans",
+      "newName": "write-plan"
+    },
+    {
+      "from": "workflow/autonomous-dev/04-execution-and-orchestration/subagent-driven-development",
+      "to": "workflow/autonomous-dev-suite/04-execution-and-orchestration/build-with-subagents",
+      "oldName": "subagent-driven-development",
+      "newName": "build-with-subagents"
+    },
+    {
+      "from": "workflow/autonomous-dev/04-execution-and-orchestration/dispatching-parallel-agents",
+      "to": "workflow/autonomous-dev-suite/04-execution-and-orchestration/dispatch-parallel-agents",
+      "oldName": "dispatching-parallel-agents",
+      "newName": "dispatch-parallel-agents"
+    },
+    {
+      "from": "workflow/autonomous-dev/04-execution-and-orchestration/executing-plans",
+      "to": "workflow/autonomous-dev-suite/04-execution-and-orchestration/execute-plan",
+      "oldName": "executing-plans",
+      "newName": "execute-plan"
+    },
+    {
+      "from": "workflow/autonomous-dev/05-quality-and-testing/verification-before-completion",
+      "to": "workflow/autonomous-dev-suite/05-quality-and-testing/verify-before-done",
+      "oldName": "verification-before-completion",
+      "newName": "verify-before-done"
+    },
+    {
+      "from": "workflow/autonomous-dev/05-quality-and-testing/test-driven-development",
+      "to": "workflow/autonomous-dev-suite/05-quality-and-testing/write-test-first",
+      "oldName": "test-driven-development",
+      "newName": "write-test-first"
+    },
+    {
+      "from": "workflow/autonomous-dev/06-debugging-and-investigation/systematic-debugging",
+      "to": "workflow/autonomous-dev-suite/06-debugging-and-investigation/debug-systematically",
+      "oldName": "systematic-debugging",
+      "newName": "debug-systematically"
+    },
+    {
+      "from": "workflow/autonomous-dev/07-code-review-and-feedback/receiving-code-review",
+      "to": "workflow/autonomous-dev-suite/07-code-review-and-feedback/handle-review-feedback",
+      "oldName": "receiving-code-review",
+      "newName": "handle-review-feedback"
+    },
+    {
+      "from": "workflow/autonomous-dev/07-code-review-and-feedback/requesting-code-review",
+      "to": "workflow/autonomous-dev-suite/07-code-review-and-feedback/request-code-review",
+      "oldName": "requesting-code-review",
+      "newName": "request-code-review"
+    },
+    {
+      "from": "workflow/autonomous-dev/08-meta-and-bootstrap/skill-first-protocol",
+      "to": "workflow/autonomous-dev-suite/08-meta-and-bootstrap/check-skills-first",
+      "oldName": "skill-first-protocol",
+      "newName": "check-skills-first"
+    },
+    {
+      "from": "workflow/autonomous-dev/08-meta-and-bootstrap/writing-skills",
+      "to": "workflow/autonomous-dev-suite/08-meta-and-bootstrap/test-skill-changes",
+      "oldName": "writing-skills",
+      "newName": "test-skill-changes"
+    },
+    {
+      "from": "workflow/caveman",
+      "to": "workflow/caveman",
+      "oldName": "caveman",
+      "newName": "caveman"
+    },
+    {
+      "from": "workflow/caveman/compress",
+      "to": "workflow/caveman/compress-docs",
+      "oldName": "compress",
+      "newName": "compress-docs"
+    },
+    {
+      "from": "workflow/caveman/help",
+      "to": "workflow/caveman/show-caveman-help",
+      "oldName": "help",
+      "newName": "show-caveman-help"
+    },
+    {
+      "from": "workflow/caveman/commit",
+      "to": "workflow/caveman/write-short-commit",
+      "oldName": "commit",
+      "newName": "write-short-commit"
+    },
+    {
+      "from": "workflow/caveman/review",
+      "to": "workflow/caveman/write-short-review",
+      "oldName": "review",
+      "newName": "write-short-review"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompts-by-category/dev-workflow/pr-agent-review-and-suggestion-configuration",
+      "to": "workflow/configure-pr-review-bot",
+      "oldName": "pr-agent-review-and-suggestion-configuration",
+      "newName": "configure-pr-review-bot"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompts-by-category/dev-workflow/code-documentation-generator",
+      "to": "workflow/document-code",
+      "oldName": "code-documentation-generator",
+      "newName": "document-code"
+    },
+    {
+      "from": "workflow/changelog-generator",
+      "to": "workflow/draft-changelog",
+      "oldName": "changelog-generator",
+      "newName": "draft-changelog"
+    },
+    {
+      "from": "workflow/engineering-loop",
+      "to": "workflow/engineering-loop-suite",
+      "oldName": "engineering-loop",
+      "newName": "engineering-loop-suite"
+    },
+    {
+      "from": "workflow/engineering-loop/ui-snapshot-tokens",
+      "to": "workflow/engineering-loop-suite/extract-ui-tokens",
+      "oldName": "ui-snapshot-tokens",
+      "newName": "extract-ui-tokens"
+    },
+    {
+      "from": "workflow/engineering-loop/code-inspection",
+      "to": "workflow/engineering-loop-suite/inspect-new-code",
+      "oldName": "code-inspection",
+      "newName": "inspect-new-code"
+    },
+    {
+      "from": "workflow/engineering-loop/blueprint-session",
+      "to": "workflow/engineering-loop-suite/plan-blueprint",
+      "oldName": "blueprint-session",
+      "newName": "plan-blueprint"
+    },
+    {
+      "from": "workflow/engineering-loop/context-checkpoint",
+      "to": "workflow/engineering-loop-suite/save-session-context",
+      "oldName": "context-checkpoint",
+      "newName": "save-session-context"
+    },
+    {
+      "from": "workflow/engineering-loop/failure-triage",
+      "to": "workflow/engineering-loop-suite/triage-build-failure",
+      "oldName": "failure-triage",
+      "newName": "triage-build-failure"
+    },
+    {
+      "from": "workflow/evaluate-pr-suggestions",
+      "to": "workflow/evaluate-pr-suggestions",
+      "oldName": "evaluate-pr-suggestions",
+      "newName": "evaluate-pr-suggestions"
+    },
+    {
+      "from": "workflow/find-skill",
+      "to": "workflow/find-skill",
+      "oldName": "find-skill",
+      "newName": "find-skill"
+    },
+    {
+      "from": "workflow/docs-gardener",
+      "to": "workflow/fix-stale-docs",
+      "oldName": "docs-gardener",
+      "newName": "fix-stale-docs"
+    },
+    {
+      "from": "workflow/research-and-productivity/learning/build-spec-interviewer",
+      "to": "workflow/interview-for-build-spec",
+      "oldName": "build-spec-interviewer",
+      "newName": "interview-for-build-spec"
+    },
+    {
+      "from": "workflow/browser-operator",
+      "to": "workflow/operate-browser",
+      "oldName": "browser-operator",
+      "newName": "operate-browser"
+    },
+    {
+      "from": "workflow/plan-feature",
+      "to": "workflow/plan-feature",
+      "oldName": "plan-feature",
+      "newName": "plan-feature"
+    },
+    {
+      "from": "workflow/agent-introspection-debugging",
+      "to": "workflow/recover-stuck-agent",
+      "oldName": "agent-introspection-debugging",
+      "newName": "recover-stuck-agent"
+    },
+    {
+      "from": "workflow/repo-reorganizer",
+      "to": "workflow/reorganize-repository",
+      "oldName": "repo-reorganizer",
+      "newName": "reorganize-repository"
+    },
+    {
+      "from": "workflow/research-and-productivity/productivity/adhd-communication-adapter",
+      "to": "workflow/reply-adhd-friendly",
+      "oldName": "adhd-communication-adapter",
+      "newName": "reply-adhd-friendly"
+    },
+    {
+      "from": "devops/git-reconciler",
+      "to": "workflow/resolve-merge-conflicts",
+      "oldName": "git-reconciler",
+      "newName": "resolve-merge-conflicts"
+    },
+    {
+      "from": "workflow/adapt-project",
+      "to": "workflow/set-up-skills-for-project",
+      "oldName": "adapt-project",
+      "newName": "set-up-skills-for-project"
+    },
+    {
+      "from": "workflow/compact-command-output",
+      "to": "workflow/shorten-command-output",
+      "oldName": "compact-command-output",
+      "newName": "shorten-command-output"
+    },
+    {
+      "from": "workflow/dependency-upgrade-bot",
+      "to": "workflow/upgrade-dependencies",
+      "oldName": "dependency-upgrade-bot",
+      "newName": "upgrade-dependencies"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompts-by-category/dev-workflow/commit-message-generator",
+      "to": "workflow/write-commit-message",
+      "oldName": "commit-message-generator",
+      "newName": "write-commit-message"
+    },
+    {
+      "from": "workflow/handoff",
+      "to": "workflow/write-handoff-notes",
+      "oldName": "handoff",
+      "newName": "write-handoff-notes"
+    },
+    {
+      "from": "workflow/lean-code",
+      "to": "workflow/write-less-code",
+      "oldName": "lean-code",
+      "newName": "write-less-code"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompts-by-category/dev-workflow/pull-request-description-generator",
+      "to": "workflow/write-pr-description",
+      "oldName": "pull-request-description-generator",
+      "newName": "write-pr-description"
+    },
+    {
+      "from": "workflow/prd-generator",
+      "to": "workflow/write-product-requirements",
+      "oldName": "prd-generator",
+      "newName": "write-product-requirements"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompts-by-category/dev-workflow/git-analyzer-and-progress-report-generator",
+      "to": "workflow/write-progress-report",
+      "oldName": "git-analyzer-and-progress-report-generator",
+      "newName": "write-progress-report"
+    }
+  ],
+  "retire": [
+    {
+      "from": "workflow/prompt-engineering/prompt-auditor-skill/how-to",
+      "to": "prompting/guide-user-step-by-step",
+      "oldName": "how-to",
+      "newName": "guide-user-step-by-step",
+      "replacedBy": "prompting/coach-user-through-task"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompt-auditor-skill/grill-me",
+      "to": "prompting/interview-before-building",
+      "oldName": "grill-me",
+      "newName": "interview-before-building",
+      "replacedBy": "workflow/interview-for-build-spec"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompt-auditor-skill/prompt-master",
+      "to": "prompting/organize-messy-request",
+      "oldName": "prompt-master",
+      "newName": "organize-messy-request",
+      "replacedBy": "prompting/write-structured-prompt"
+    },
+    {
+      "from": "workflow/prompt-engineering/prompt-auditor-skill/handoff",
+      "to": "prompting/summarize-chat-for-handoff",
+      "oldName": "handoff",
+      "newName": "summarize-chat-for-handoff",
+      "replacedBy": "workflow/write-handoff-notes"
+    }
+  ]
+}

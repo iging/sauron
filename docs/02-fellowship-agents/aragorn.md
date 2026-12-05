@@ -35,10 +35,10 @@ Invoke Aragorn when:
 
 Aragorn commands these architectural and design engineering skills:
 
-- `design-engineering`: 6-stage suite covering design foundations, aesthetic engines, brand presets, motion specs, visual comps, and audit enforcement.
+- `design-suite`: 6-stage suite covering design foundations, aesthetic engines, brand presets, motion specs, visual comps, and audit enforcement.
 - `define-core-domains`: Establishes system context, architectural guidelines, and non-negotiable rules.
-- `clean-architecture`: Enforces strict dependency inversion and domain isolation.
-- `architecture-decision-records`: Generates structured records documenting technical trade-offs.
+- `clean-architecture-guide`: Enforces strict dependency inversion and domain isolation.
+- `record-architecture-decisions`: Generates structured records documenting technical trade-offs.
 
 ---
 

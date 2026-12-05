@@ -2,7 +2,75 @@
 
 What went wrong and what we do now. Add new lessons at the top. See [[claude]].
 
+## 2026-11-30: Match skill queries to the referenced tool
+
+- Inspect the referenced project's purpose before writing the finder query. A broad query can rank unrelated skills from coincidental terms.
+- Confirm ranked results against their scope and Trigger Matrix. A high score alone does not establish a match.
+
+- Keep investment research source tiers distinct. Regulators, commercial data, issuer claims and social sentiment answer different questions.
+- Treat a 100-plus site list as a discovery index, not a trust rating. Verify the exact entity, jurisdiction, date, data rights and source scope for each use.
+- Reusable finance research skills should report evidence and teach process without becoming personalized trade calls or order workflows.
+- Store money heuristics in an optional source-linked reference. Label nonstandard formulas, verify jurisdiction, and do not present U.S. or Canadian account names as Philippine equivalents.
+- Keep related capabilities as one installable root entry with nested mode guides when one command should select relevant work and return one integrated result.
+
+## 2026-11-29: Reuse progress-report skills across runtimes
+
+- Keep the Claude slash command as a thin project shortcut over the existing shared progress, commit, PR, and writing skills.
+- Point shared AGENTS guidance at those skills so non-Claude agents follow the same workflow without pretending Claude command paths are portable.
+- Require explicit scope when a Git repository has no commit baseline. Do not report every initial untracked file as new progress.
+
+## 2026-11-29: Keep Visual Fellowship commands scoped
+
+- Put project-specific Claude commands under `.claude/commands/` and keep shared reusable workflows in `.agents/skills/`.
+- Leave Sauron's generic command installation disabled when the project needs only a few scoped workflows.
+- Make planning read-only and require an explicit task ID for implementation and verification.
+
+## 2026-11-29: Local editor schema installation
+
+- A relative YAML `$schema` reference must resolve inside each installed workspace, not only inside the Sauron repository.
+- Source installed schema output from `config/schema/` because npm packages that directory. The root `schema/` copy is not included in the package allowlist.
+- Route the schema through the managed output pipeline so the manifest, sync, repair, and uninstall behavior stay consistent.
+
+## 2026-11-29: Project instructions beside generated harness rules
+
+- Preserve Sauron-managed instruction blocks and place project rules outside their markers.
+- When an app has no source or package manifest, label its stack as planned and leave build commands undefined.
+- Do not invent a code-style example to satisfy a generator skill. Defer it until maintained app source exists and record the user-approved exception.
+
+## 2026-11-28: Core domain system design
+
+- Keep system-architecture for high-level ownership and decisions. Use system-design for runtime interactions and critical workflow sequences.
+- Generate a separate design artifact only when system complexity creates cross-component behavior worth tracing.
+- Commit the initial Execution, Attempt, and Context Manifest atomically before provider launch. A failed transaction starts no provider process.
+
+## 2026-11-28: Visual Fellowship system design
+
+- Keep domain ownership in system architecture. Use system design for component, trust, lifecycle, and data flows.
+- When a requested named artifact is missing, create it at the approved context path and link it from its owning architecture document.
+- When extracting project context, map local template and skill references before removing the original tree.
+- Match project context coverage by template filename, adapt each document to approved project contracts, and preserve project-only planning artifacts.
+
+## 2026-11-28: Visual Fellowship readiness
+
+- Attach each feasibility gate to the capability it proves. Making every prototype a precondition for all code creates a planning loop.
+- Start approved work in fail-closed mode. Enable writes, managed providers, sensitive persistence, and release paths only after their own evidence passes.
+- Relative CSS units support scaling, but responsive layout and accessibility need direct verification at the approved scales.
+- Record unverified provider, OS, performance, privacy, and release claims as scoped gates. Do not label them passed without evidence.
+
+## 2026-11-28: Skill application boundaries
+
+- Select skills by their triggers and record the guidance used. Do not load the full catalog for every task.
+- Pair Lean Code for scope and reuse decisions with TDD for production-code verification. TDD does not apply to documentation-only work.
+- Use Handoff for a session or contributor transfer, not as a routine artifact for every change.
+- Keep contributor engineering skills separate from runtime skills assigned to the nine Fellowship agents.
+- Prompt Master structures qualifying user input before task dispatch. Each execution still sends a provider request assembled from scoped context, and agent handoffs remain explicit persisted workflow records.
+- Spec-driven work can reuse approved requirements, contracts, and atomic backlog items; TDD then verifies each production-code slice. Select skills by trigger and keep boundary-specific OS/security evidence beyond unit tests.
+- Keep product test files in package-owned tests/ directories outside src/, but inside the repository. Separate optional app tests from the existing Core test suite.
+
 ## Release scope
+
+- A new npm tarball URL can retain a cached 404. Check its age and TTL and retry a normal
+  install with an empty npm cache once the canonical URL returns 200.
 
 - Run the packed CLI on the exact release tarball before publication. Verify registry
   integrity against that tarball after publish.
@@ -193,8 +261,7 @@ What went wrong and what we do now. Add new lessons at the top. See [[claude]].
   question. Use `rl.setPrompt()` and `rl.prompt()`.
 - Leaving stdin open after clack prompts hangs the terminal. Call `process.stdin.pause()` and
   `unref()`.
-- `scripts/audit-compliance.js` is named in several skills but does not exist. Skip that gate
-  and say so.
+- Skills no longer name the missing compliance script. The references are removed on 2026-12-05.
 - The fake-terminal harness is not a real terminal. Always test arrow keys by hand.
 - `package.json` `files` left out `scripts/`, so `sauron graph` failed for npm users. Test the
   packed tarball, not only the repo.
@@ -211,3 +278,31 @@ What went wrong and what we do now. Add new lessons at the top. See [[claude]].
 
 - `npm exec --package=sauron-ai@3.1.0` cannot resolve the bin in this source checkout.
   A separate registry installation and direct Node CLI invocation pass.
+
+## Skill routing (2026-12-04)
+
+- Test router changes with plural and verb forms. "crashes" stems to "crashe" and misses "crash".
+
+## Scripted text edits (2026-12-04)
+
+- Write patch scripts to a file with raw strings. Inline escapes broke regex literals.
+
+## Skill moves (2026-12-05)
+
+- Move folders through flat temporary slots in one pass when children change department.
+- The guard hook matches key-file and env-file suffixes as plain text, even inside code.
+- Test fixtures are files on disk. Write them in English.
+
+## Subagent research (2026-12-05)
+
+- Give subagents one source-counting rule. Their totals were not comparable.
+
+## Router and new skills (2026-12-05)
+
+- find-skill is lexical. Write held-out cases in different words to see the real hit rate.
+- A held-out set is spoiled when the same author then writes the trigger rows. Say so.
+
+## Always-on install outputs (2026-12-05)
+
+- A new output that every plan writes breaks tests that count outputs or read the first one.
+  Run the whole suite after changing the installer, not only the new end-to-end test.

@@ -33,7 +33,7 @@ When Caveman Mode activates, the agent follows five strict compression rules:
 
 Caveman Mode provides four dedicated sub-skills:
 
-- `/caveman-commit`: Generates dense, conventional commit messages directly from `git diff`.
-- `/caveman-review`: Generates one-line pull request review comments focused on blockers.
-- `/caveman-compress`: Compresses verbose documentation files while preserving technical requirements.
-- `/caveman-help`: Displays a quick reference cheat sheet for token optimization.
+- `/write-short-commit`: Generates dense, conventional commit messages directly from `git diff`.
+- `/write-short-review`: Generates one-line pull request review comments focused on blockers.
+- `/compress-docs`: Compresses verbose documentation files while preserving technical requirements.
+- `/show-caveman-help`: Displays a quick reference cheat sheet for token optimization.

@@ -2,7 +2,7 @@
 
 /**
  * Sauron Agent Guard: Pre-execution Safety Hook & Command Interceptor
- * Strictly implements skills/security/agent-guard/SKILL.md
+ * Strictly implements skills/security/block-dangerous-commands/SKILL.md
  *
  * Intercepts autonomous agent tool calls and shell commands before execution.
  * Blocks destructive filesystem wipes, irreversible git history rewrites,

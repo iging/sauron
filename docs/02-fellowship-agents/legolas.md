@@ -36,11 +36,11 @@ Invoke Legolas when:
 Legolas commands these precision skills:
 
 - `caveman`: Token conservation suite with commit, review, compress, and help modes.
-- `spec-reviewer`: Audits documentation against standard writing rules and anti-patterns.
-- `split-file`: Refactors bloated source files into focused modules.
-- `prompt-auditor`: Validates prompts against the 9-dimension intent framework.
+- `rewrite-imported-skills`: Audits documentation against standard writing rules and anti-patterns.
+- `split-large-file`: Refactors bloated source files into focused modules.
+- `audit-prompt`: Validates prompts against the 9-dimension intent framework.
 - `evaluate-pr-suggestions`: Evaluates code suggestions and categorizes actionable feedback.
-- `accessibility-auditor`: Verifies accessibility compliance across web components.
+- `audit-accessibility`: Verifies accessibility compliance across web components.
 
 ---
 

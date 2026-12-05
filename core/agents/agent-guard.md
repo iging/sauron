@@ -5,7 +5,7 @@ title: AI Safety Gatekeeper & Command Firewall
 fellowship_leader: boromir
 department: security
 invocation:
-  slash_command: /agent-guard
+  slash_command: /block-dangerous-commands
   tag: "@agent-guard"
 authority:
   can_modify: [".github/hooks/*", ".sauron/hooks/*"]

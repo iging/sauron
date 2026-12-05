@@ -6,27 +6,27 @@ The Workflow domain houses skills that govern project lifecycles, feature decomp
 
 ## Major Workflow Suites
 
-### 1. Autonomous Dev (`autonomous-dev`)
+### 1. Autonomous Dev (`autonomous-dev-suite`)
 
 - **Owner**: Frodo
-- **Trigger**: `/autonomous-dev`
+- **Trigger**: `/autonomous-dev-suite`
 - **Description**: 8-stage end-to-end development suite governing ideation, workspace isolation, task decomposition, execution, quality testing, debugging, code review, and bootstraping.
 
-### 2. Engineering Loop (`engineering-loop`)
+### 2. Engineering Loop (`engineering-loop-suite`)
 
 - **Owner**: Frodo
-- **Trigger**: `/engineering-loop`
+- **Trigger**: `/engineering-loop-suite`
 - **Description**: 5-stage engineering loop designed to keep features aligned with architecture.
-  - **Stage 1 (`blueprint-session`)**: Mandates pre-coding alignment on terminology, architecture, and major decisions.
-  - **Stage 2 (`ui-snapshot-tokens`)**: Extracts design tokens and color palettes directly from visual comps.
-  - **Stage 3 (`code-inspection`)**: Audits implementation code line by line against the pre-coding blueprint.
-  - **Stage 4 (`context-checkpoint`)**: Saves session state, active decisions, and immediate next steps to disk.
-  - **Stage 5 (`failure-triage`)**: Diagnoses complex build failures and runtime bugs.
+  - **Stage 1 (`plan-blueprint`)**: Mandates pre-coding alignment on terminology, architecture, and major decisions.
+  - **Stage 2 (`extract-ui-tokens`)**: Extracts design tokens and color palettes directly from visual comps.
+  - **Stage 3 (`inspect-new-code`)**: Audits implementation code line by line against the pre-coding blueprint.
+  - **Stage 4 (`save-session-context`)**: Saves session state, active decisions, and immediate next steps to disk.
+  - **Stage 5 (`triage-build-failure`)**: Diagnoses complex build failures and runtime bugs.
 
-### 3. Career & Job Search (`career-and-job-search`)
+### 3. Career & Job Search (`job-search-suite`)
 
 - **Owner**: Samwise
-- **Trigger**: `/career-and-job-search`
+- **Trigger**: `/job-search-suite`
 - **Description**: 4-phase professional workflow covering resume optimization, job targeting, technical interview preparation, and offer negotiation.
 
 ### 4. Caveman (`caveman`)
@@ -41,26 +41,51 @@ The Workflow domain houses skills that govern project lifecycles, feature decomp
 
 | Skill                                       | Owner   | Command                                    | Purpose                                                                             |
 | ------------------------------------------- | ------- | ------------------------------------------ | ----------------------------------------------------------------------------------- |
-| **prd-generator**                           | Gandalf | `/prd-generator`                           | Converts product ideas into structured product requirement documents.               |
+| **write-product-requirements**                           | Gandalf | `/write-product-requirements`                           | Converts product ideas into structured product requirement documents.               |
 | **plan-feature**                            | Gandalf | `/plan-feature`                            | Decomposes features into phased implementation plans.                               |
-| **project-onboarding-audit**                | Gandalf | `/project-onboarding-audit`                | Audits codebases and generates architecture orientation guides.                     |
-| **define-enterprise-context** | Gandalf | `/define-enterprise-context` | Scaffolds standard engineering context files.                                       |
-| **write-a-skill**                           | Gandalf | `/write-a-skill`                           | Creates standard SKILL.md documents following the 9-dimension intent model.         |
-| **define-core-domains**                     | Gandalf | `/define-core-domains`                     | Defines project-scoped core domain specs, architectural blueprints, and rules.      |
-| **handoff**                                 | Samwise | `/handoff`                                 | Packages session context and next steps for team handoffs.                          |
-| **repo-reorganizer**                        | Samwise | `/repo-reorganizer`                        | Cleans up and structures directories according to standard patterns.                |
-| **spec-reviewer**                           | Legolas | `/spec-reviewer`                           | Audits markdown documentation against writing rules and anti-patterns.              |
-| **writing-rules** | Legolas | `/writing-rules` | Sauron's single writing standard: style, banned words, truth protocol, and a review checklist. |
-| **compact-command-output** | Legolas | `/compact-command-output` | Makes shell commands return short output by using each tool's own quiet flags, filters, and limits. |
-| **split-file**                              | Legolas | `/split-file`                              | Refactors large, unwieldy source files into smaller, focused modules.               |
-| **prompt-auditor**                          | Legolas | `/prompt-auditor`                          | Evaluates prompts for clarity, constraints, and scope boundaries.                   |
+| **audit-new-project**                | Gandalf | `/audit-new-project`                | Audits codebases and generates architecture orientation guides.                     |
+| **write-handoff-notes**                                 | Samwise | `/write-handoff-notes`                                 | Packages session context and next steps for team handoffs.                          |
+| **reorganize-repository**                        | Samwise | `/reorganize-repository`                        | Cleans up and structures directories according to standard patterns.                |
+| **shorten-command-output** | Legolas | `/shorten-command-output` | Makes shell commands return short output by using each tool's own quiet flags, filters, and limits. |
 | **evaluate-pr-suggestions**                 | Legolas | `/evaluate-pr-suggestions`                 | Evaluates pull request comments and categorizes actionable changes.                 |
-| **radon-mcp**                               | Pippin  | `/radon-mcp`                               | Integrates Model Context Protocol tools to probe components, logs, and screenshots. |
-| **adapt-project**                           | Frodo   | `/adapt-project`                           | Converts projects into standardized modular configurations.                         |
+| **set-up-skills-for-project**                           | Frodo   | `/set-up-skills-for-project`                           | Converts projects into standardized modular configurations.                         |
 
 ## LLM Wiki
 
-Owner: Gandalf, Context Steward. Trigger: /llm-wiki.
+Owner: Gandalf, Context Steward. Trigger: /maintain-project-wiki.
 Re-authored from Andrej Karpathy's idea, with the requested credit in the skill.
 Compiles immutable sources into an interlinked wiki with index-first queries, cited pages,
 append-only operations and lint reports. Includes schema, operations, tips and idea coverage.
+
+
+## 5. Investment Research Suite
+
+One installable workflow command: /investment-research-suite. The root workflow selects
+only relevant internal modes and combines multi-mode work into one report. Users do
+not need to invoke each mode separately.
+
+The suite covers public-market research and education for the Philippines, United
+States and global markets using public websites and user-provided files. It also has
+an optional, source-linked money-rules reference for general budgeting, saving,
+credit-use and retirement heuristics. It does not provide individualized financial
+advice, broker access or order execution.
+
+| Internal mode | Purpose |
+| :-- | :-- |
+| market-review | Dated market, sector and macro context. |
+| asset-research | Primary-source research on public companies and instruments. |
+| portfolio-review | Descriptive exposure and overlap analysis for supplied holdings. |
+| trade-process | Neutral research, risk and instrument education. |
+| investor-journal | Structure supplied investment notes and outcomes. |
+| strategy-evaluation | Review a user-defined method and its data limits. |
+| investment-source-check | Check sources against official records and advisories. |
+
+The source directory contains 189 unique candidate hostnames. It is a discovery
+index, not an audit or trust rating.
+
+## More Skills
+
+| Skill | Command | Purpose |
+| --- | --- | --- |
+| **resolve-merge-conflicts** | `/resolve-merge-conflicts` | Reconciles merge conflicts with three-way analysis, lockfile regeneration, and test-gated commits. |
+| **verify-library-usage** | `/verify-library-usage` | Confirm packages and APIs against the installed version. |

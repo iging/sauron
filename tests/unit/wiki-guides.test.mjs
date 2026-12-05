@@ -21,14 +21,14 @@ it("shared and Claude guides mention llm-wiki only for its selected install outp
         /Knowledge wiki:/,
       );
     const content = fs.readFileSync(
-      path.join(root, "skills/workflow/llm-wiki/SKILL.md"),
+      path.join(root, "skills/research/maintain-project-wiki/SKILL.md"),
       "utf8",
     );
     engine.transpileAll({
       targetRuntimes: ["claude"],
       extras: [
         {
-          relativePath: ".agents/skills/llm-wiki/SKILL.md",
+          relativePath: ".agents/skills/maintain-project-wiki/SKILL.md",
           content,
           raw: true,
         },
@@ -37,10 +37,10 @@ it("shared and Claude guides mention llm-wiki only for its selected install outp
     for (const name of ["AGENTS.md", "CLAUDE.md"])
       assert.match(
         fs.readFileSync(path.join(temp, name), "utf8"),
-        /Knowledge wiki:.*\.agents\/skills\/llm-wiki\/SKILL\.md/,
+        /Knowledge wiki:.*\.agents\/skills\/maintain-project-wiki\/SKILL\.md/,
       );
     assert.ok(
-      fs.existsSync(path.join(temp, ".agents/skills/llm-wiki/SKILL.md")),
+      fs.existsSync(path.join(temp, ".agents/skills/maintain-project-wiki/SKILL.md")),
     );
     engine.transpileAll({ targetRuntimes: ["claude"], extras: [] });
     for (const name of ["AGENTS.md", "CLAUDE.md"])

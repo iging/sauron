@@ -38,7 +38,7 @@ describe("E2E: Modular Skill Ingestion (skill-ingestion)", () => {
     // Act: Run dry-run simulation
     const { stdout } = await execFileAsync(
       "node",
-      [CLI_PATH, "add", "clean-architecture", "--dry-run"],
+      [CLI_PATH, "add", "clean-architecture-guide", "--dry-run"],
       { cwd: tempWorkspace },
     );
 
@@ -54,7 +54,7 @@ describe("E2E: Modular Skill Ingestion (skill-ingestion)", () => {
       tempWorkspace,
       ".agents",
       "skills",
-      "clean-architecture",
+      "clean-architecture-guide",
     );
     assert.equal(
       fs.existsSync(skillPath),
@@ -70,7 +70,7 @@ describe("E2E: Modular Skill Ingestion (skill-ingestion)", () => {
     // Act: Execute actual skill installation
     const { stdout } = await execFileAsync(
       "node",
-      [CLI_PATH, "add", "clean-architecture", "--to", customDest],
+      [CLI_PATH, "add", "clean-architecture-guide", "--to", customDest],
       { cwd: tempWorkspace },
     );
 
@@ -85,7 +85,7 @@ describe("E2E: Modular Skill Ingestion (skill-ingestion)", () => {
     const installedSkill = path.join(
       tempWorkspace,
       customDest,
-      "clean-architecture",
+      "clean-architecture-guide",
       "SKILL.md",
     );
     assert.ok(
@@ -95,7 +95,7 @@ describe("E2E: Modular Skill Ingestion (skill-ingestion)", () => {
 
     const content = fs.readFileSync(installedSkill, "utf8");
     assert.ok(
-      content.includes("clean-architecture"),
+      content.includes("clean-architecture-guide"),
       "Must preserve skill content without corruption",
     );
   });

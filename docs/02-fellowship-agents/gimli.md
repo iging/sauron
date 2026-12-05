@@ -35,11 +35,11 @@ Invoke Gimli when:
 
 Gimli commands these backend and database skills:
 
-- `database-migration`: Plans and executes zero-downtime database schema updates with type sync.
-- `api-endpoint-generator`: Scaffolds typed backend endpoints with Zod validation.
-- `caching-principles`: Implements distributed caching and cache invalidation strategies.
-- `database-principles`: Optimizes SQL queries, connection pools, and database indexes.
-- `backend-development`: Implements domain logic adhering to clean API design principles.
+- `migrate-database-schema`: Plans and executes zero-downtime database schema updates with type sync.
+- `create-api-endpoint`: Scaffolds typed backend endpoints with Zod validation.
+- `caching-guide`: Implements distributed caching and cache invalidation strategies.
+- `database-guide`: Optimizes SQL queries, connection pools, and database indexes.
+- `backend-guide`: Implements domain logic adhering to clean API design principles.
 
 ---
 

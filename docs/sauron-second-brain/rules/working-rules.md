@@ -36,7 +36,7 @@ Full steps are in [[git-and-pr-flow]].
 
 - Skills brought in from other authors are re-authored in Sauron style from the ideas. No
   verbatim copies, no NOTICE files, no original author names.
-- The design-engineering suite must serve web, mobile, desktop, and business systems.
+- The design suite (`skills/frontend/design-suite/`) must serve web, mobile, desktop, and business systems.
   New skills there start with "Step 0: Set the Target Platform".
 - UI builds always meet the baseline: clear hierarchy, a type scale with `clamp()`, and
   responsive checks at 320, 375, 425, 768, 1024, and 1440 pixels.

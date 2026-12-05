@@ -343,7 +343,11 @@ function resolveImport(sourceId, importLiteral, nodeMap, rootDir) {
   if (!importLiteral.startsWith(".")) {
     // Path aliases from tsconfig/jsconfig (for example "@/components/x"), then
     // workspace packages by name (for example "@acme/ui"). Anything else is external.
-    for (const candidateBase of aliasCandidates(sourceAbsDir, importLiteral, rootDir)) {
+    for (const candidateBase of aliasCandidates(
+      sourceAbsDir,
+      importLiteral,
+      rootDir,
+    )) {
       const hit = matchCandidate(candidateBase, nodeMap, rootDir);
       if (hit) return hit;
     }
@@ -354,7 +358,11 @@ function resolveImport(sourceId, importLiteral, nodeMap, rootDir) {
     return null;
   }
 
-  return matchCandidate(path.resolve(sourceAbsDir, importLiteral), nodeMap, rootDir);
+  return matchCandidate(
+    path.resolve(sourceAbsDir, importLiteral),
+    nodeMap,
+    rootDir,
+  );
 }
 
 /** Cache of path aliases per directory, so each tsconfig is read once. */
@@ -370,7 +378,10 @@ const workspaceCache = new Map();
 function readLooseJson(file) {
   try {
     const raw = fs.readFileSync(file, "utf8");
-    const noComments = raw.replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (_match, str) => str ?? "");
+    const noComments = raw.replace(
+      /("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
+      (_match, str) => str ?? "",
+    );
     return JSON.parse(noComments.replace(/,(\s*[}\]])/g, "$1"));
   } catch {
     return null;
@@ -395,15 +406,23 @@ function aliasesFor(dir, rootDir) {
       const base = path.resolve(dir, options.baseUrl ?? ".");
       result = Object.entries(options.paths).map(([pattern, targets]) => ({
         pattern,
-        targets: (Array.isArray(targets) ? targets : []).map((t) => path.resolve(base, String(t))),
+        targets: (Array.isArray(targets) ? targets : []).map((t) =>
+          path.resolve(base, String(t)),
+        ),
       }));
       break;
     }
   }
   if (result.length === 0) {
     const parent = path.dirname(dir);
-    const insideRoot = path.relative(rootDir, parent) === "" || !path.relative(rootDir, parent).startsWith("..");
-    if (parent !== dir && insideRoot && path.resolve(dir) !== path.resolve(rootDir)) {
+    const insideRoot =
+      path.relative(rootDir, parent) === "" ||
+      !path.relative(rootDir, parent).startsWith("..");
+    if (
+      parent !== dir &&
+      insideRoot &&
+      path.resolve(dir) !== path.resolve(rootDir)
+    ) {
       result = aliasesFor(parent, rootDir);
     }
   }
@@ -430,7 +449,12 @@ function workspacePackages(rootDir) {
       return;
     }
     for (const entry of entries) {
-      if (!entry.isDirectory() || IGNORED_DIRECTORIES.has(entry.name) || entry.name.startsWith(".")) continue;
+      if (
+        !entry.isDirectory() ||
+        IGNORED_DIRECTORIES.has(entry.name) ||
+        entry.name.startsWith(".")
+      )
+        continue;
       const child = path.join(dir, entry.name);
       const pkg = readLooseJson(path.join(child, "package.json"));
       if (pkg && typeof pkg.name === "string") packages.set(pkg.name, child);
@@ -461,13 +485,19 @@ function aliasCandidates(sourceAbsDir, importLiteral, rootDir) {
     const prefix = pattern.slice(0, star);
     const suffix = pattern.slice(star + 1);
     if (importLiteral.startsWith(prefix) && importLiteral.endsWith(suffix)) {
-      const rest = importLiteral.slice(prefix.length, importLiteral.length - suffix.length);
+      const rest = importLiteral.slice(
+        prefix.length,
+        importLiteral.length - suffix.length,
+      );
       candidates.push(...targets.map((t) => t.replace("*", rest)));
     }
   }
   for (const [name, folder] of workspacePackages(rootDir)) {
     if (importLiteral === name) {
-      candidates.push(path.join(folder, "src", "index"), path.join(folder, "index"));
+      candidates.push(
+        path.join(folder, "src", "index"),
+        path.join(folder, "index"),
+      );
     } else if (importLiteral.startsWith(`${name}/`)) {
       const sub = importLiteral.slice(name.length + 1);
       candidates.push(path.join(folder, "src", sub), path.join(folder, sub));

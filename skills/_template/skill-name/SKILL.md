@@ -1,7 +1,7 @@
 ---
 name: skill-name
 description: "A clear, trigger-optimized sentence describing what this skill does, its department, and explicit exclusions."
-department: architecture
+department: architecture # one of: ai-engineering, architecture, backend, business, career, content, data, database, devops, frontend, prompting, quality, research, security, workflow
 ownerAgent: gandalf
 triggerCommand: /command-name
 antiPatternsPrevented:
@@ -70,12 +70,12 @@ antiPatternsPrevented:
 - **Stop Condition:** If validation checks fail, correct before proceeding.
 - **Validation:** All criteria pass.
 
-### Step 4: Handoff & Human Review
+### Step 4: Apply and Verify
 
-- **Action:** Present output summary and request explicit user review where required.
+- **Action:** When the user asks to build or fix, apply the plan and run the project checks. When the user asks only for a plan or review, stop at the deliverable.
 - **Input:** Final verified deliverable.
-- **Stop Condition:** Await user command or next action.
-- **Validation:** Human approval recorded.
+- **Stop Condition:** Ask before deleting a file, adding a dependency, changing a database schema, pushing or publishing, or applying infrastructure, cluster, or production changes.
+- **Validation:** Check results are reported with their output.
 
 ## 4. Output Specification
 
@@ -109,33 +109,13 @@ List the excuses an agent gives for skipping this skill. Take each excuse from a
 | ------ | ------------ | --------------- |
 | "[Excuse in the agent's words]" | [Concrete cost of acting on it] | [The step to run instead] |
 
-## 7. Anti-Pattern Compliance
+## 9. Portability Matrix (optional)
 
-| Step | Prevents AP                | Mechanism                                                   |
-| ---- | -------------------------- | ----------------------------------------------------------- |
-| 1    | AP-1 (vague task verb)     | Enforces parameter validation and explicit context loading. |
-| 2    | AP-26 (no scope boundary)  | Isolates execution to declared target domain.               |
-| 3    | AP-3 (no success criteria) | Enforces deterministic validation gate checks.              |
-| 4    | AP-45 (no human review)    | Halts for user confirmation prior to marking task complete. |
+Omit this section unless a runtime behaves differently or is untested.
 
-## 8. Versioning & Changelog
-
-- **Version:** 1.1.0
-- **Changelog:**
-  - `1.1.0` (2026-10-05) - Added optional `Prime rule` field and optional Section 6.1 Bypass Excuses for discipline skills.
-  - `1.0.0` (2026-09-21) - Initial enterprise Tier-5 standard release for Sauron.
-
-## 9. Portability Matrix
-
-| Runtime     | Status   | Notes                           |
-| ----------- | -------- | ------------------------------- |
-| Claude Code | verified | Direct slash command execution. |
-| Cursor      | verified | Rules and prompt loading.       |
-| Copilot     | verified | Custom instructions support.    |
-| Windsurf    | verified | Cascade flow integration.       |
-| Kiro        | verified | Steering model execution.       |
-| Cline       | verified | Task step-by-step flow.         |
-| Raw API     | verified | Model-agnostic execution.       |
+| Runtime | Status | Notes |
+| ------- | ------ | ----- |
+| [Runtime name] | untested | [Known difference] |
 
 ## 10. Examples
 

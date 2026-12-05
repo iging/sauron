@@ -62,10 +62,10 @@ For example, `caveman.md` becomes `sauron-caveman.md`, whose trigger is `/sauron
 This preserves the full skill at `/caveman` and keeps the smaller command wrapper available.
 Reserved omp built-ins still take precedence and their wrappers remain excluded.
 
-Current command aliases: `agent-observability`, `caveman`, `chunking-evaluator`,
-`context-engineering`, `create-skill`, `handoff`, `langgraph-orchestrator`,
-`llamaindex-retrieval`, `promptfoo-eval-runner`, `rag-pipeline-builder`,
-`reranker-optimizer`, and `vector-db-selector`, each with the `sauron-` prefix.
+Current command aliases: `trace-agent-runs`, `caveman`, `compare-chunking-strategies`,
+`context-window-guide`, `create-skill`, `handoff`, `build-langgraph-agents`,
+`connect-data-with-llamaindex`, `evaluate-rag-with-promptfoo`, `build-rag-pipeline`,
+`tune-search-reranking`, and `choose-vector-database`, each with the `sauron-` prefix.
 
 Sync retires an old wrapper only when its manifest checksum still matches. Edited or untracked
 wrappers stay in place and are reported. The old wrapper also stays when its alias cannot install.

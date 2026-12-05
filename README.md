@@ -75,11 +75,11 @@ Add specific skills directly into your local project workspace without installin
 ```bash
 # Add an individual skill (installs to .agents/skills by default; use --to to override)
 npx sauron-ai add plan-feature
-npx sauron-ai add clean-architecture
+npx sauron-ai add clean-architecture-guide
 
 # Add to specific directory (default: .agents/skills)
 npx sauron-ai add tdd-workflow --to .claude/skills
-npx sauron-ai add tailwind-principles --to .cursor/rules
+npx sauron-ai add tailwind-guide --to .cursor/rules
 
 # Browse all available skills across 9 domains
 npx sauron-ai list-skills
@@ -181,7 +181,7 @@ PowerShell:
 $env:SAURON_WORKSPACE = 'C:\path\to\your-project'
 docker compose build sauron
 docker compose run --rm sauron status
-docker compose run --rm sauron add api-design
+docker compose run --rm sauron add rest-api-guide
 ```
 
 Bash:
@@ -264,7 +264,7 @@ Every runtime also shares the `AGENTS.md` core and `.agents/skills/`.
 
 ## Flagship Engineering Capabilities
 
-Sauron ships with 248 installable modular skills across 9 functional departments, plus 114 bundled command specifications. Counts come from the installable catalog used by `sauron list-skills`. Nested supporting skill files inside a selected skill are part of that skill, rather than separate entries. Four flagship capability pillars anchor the developer and agent experience:
+Sauron ships with 296 installable modular skills across 15 functional departments, plus 114 bundled command specifications. Counts come from the installable catalog used by `sauron list-skills`. Nested supporting skill files inside a selected skill are part of that skill, rather than separate entries. Four flagship capability pillars anchor the developer and agent experience:
 
 ---
 
@@ -279,9 +279,9 @@ Sauron embeds **Caveman Mode** as its flagship token conservation suite to cut f
 | `/caveman` (or `/caveman full`) | Terse fragments, no filler (default tier)                                 |
 | `/caveman lite`                 | Eliminates filler while preserving complete grammatical sentences         |
 | `/caveman ultra`                | Maximum compression with minimal words                                    |
-| `/caveman-commit`               | Generates strict Conventional Commits under 70 characters without padding |
-| `/caveman-review`               | Emits dense, one-line actionable PR review findings                       |
-| `/caveman-compress`             | Compresses Markdown documentation without losing technical requirements   |
+| `/write-short-commit`               | Generates strict Conventional Commits under 70 characters without padding |
+| `/write-short-review`               | Emits dense, one-line actionable PR review findings                       |
+| `/compress-docs`             | Compresses Markdown documentation without losing technical requirements   |
 | `/caveman off`                  | Restores standard conversational mode                                     |
 
 ---
@@ -321,7 +321,7 @@ open .sauron/graph/graph.html    # macOS
 
 Modern web applications require deliberate craft: cohesive color palettes, consistent spatial grids, fluid typography, and accessible keyboard navigation. Without explicit design constraints, automated code generation often defaults to unrefined templates—such as stark pitch-black surfaces, disconnected accent gradients, and missing interaction feedback.
 
-For developers and designers aiming for top-tier execution, Sauron provides an end-to-end **Design Engineering Suite** (`skills/frontend/design-engineering/`) that bridges the gap between design vision and production-grade Web standards. It combines `ui-ux-principles`, `html-css-principles`, `javascript-principles`, and `frontend-development` into a cohesive aesthetic and accessibility pipeline:
+For developers and designers aiming for top-tier execution, Sauron provides an end-to-end **Design Engineering Suite** (`skills/frontend/design-suite/`) that bridges the gap between design vision and production-grade Web standards. It combines `ui-ux-principles`, `html-css-principles`, `javascript-principles`, and `frontend-development` into a cohesive aesthetic and accessibility pipeline:
 
 #### The 6-Stage Design Engineering Pipeline:
 
@@ -376,7 +376,7 @@ Sauron supports agentic coding by connecting the AI directly to persistent, stru
   - **Mechanism**: Scaffolds 23 software engineering domains across 45 production specification templates covering disaster recovery, auth/RBAC matrices, rate limiting, audit logging, and observability thresholds.
   - **Output**: Establishes a comprehensive enterprise reference under `context/software-engineering/` to prevent AI agents from generating insecure or non-compliant patterns.
 
-- **`engineering-loop` (`/engineering-loop`) — Safe Feature Execution & Test Gates**:
+- **`engineering-loop` (`/engineering-loop-suite`) — Safe Feature Execution & Test Gates**:
   - **Overview**: Provides strict guardrails for routine feature development and refactoring without breaking existing codebase state.
   - **Mechanism**: Enforces the 5-stage engineering lifecycle (**Blueprint -> UI Tokens -> Code Inspection -> Context Checkpoint -> Failure Triage**).
   - **Output**: Blocks unverified code mutations. All changes route through an architectural blueprint and automated failure triage in `context/engineering-loop/`.
@@ -401,7 +401,7 @@ We welcome contributions from the community to expand the Sauron harness, runtim
 - [fellowship-contracts.md](./references/fellowship-contracts.md): Explicit authority boundaries and handoff protocols for the 9 sub-agents.
 - [anti-patterns.md](./references/anti-patterns.md): The 60 credit-killing patterns reference used to audit all skills.
 - [faq.md](./docs/01-getting-started/faq.md): Frequently asked questions, safety guarantees, and migration guide.
-- [writing-rules.md](./skills/workflow/writing-rules/SKILL.md): Style rules, truth protocol, and readability standards.
+- [writing-rules.md](./skills/content/writing-guide/SKILL.md): Style rules, truth protocol, and readability standards.
 
 ---
 
@@ -417,8 +417,8 @@ Sauron is available under your choice of one of these licenses:
 
 Use [Sauron Eye](docs/01-getting-started/eye.md) for bounded, read-only static evidence from
 builds, archives, captures and binary metadata. Targets never run. Reports expose unknowns.
-Use /folder-structure-advisor to propose a folder tree from context without creating app folders,
-and /llm-wiki to link immutable sources to a maintained wiki. Generated guides mention llm-wiki
+Use /propose-folder-structure to propose a folder tree from context without creating app folders,
+and /maintain-project-wiki to link immutable sources to a maintained wiki. Generated guides mention llm-wiki
 only when that skill is selected for installation.
 
 Adapter contributors: see [source layout and comments](docs/adapter-contributors.md).

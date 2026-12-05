@@ -2,7 +2,7 @@
 description: Completes one goal in a real browser with an observe, act, verify loop inside an allowed-domain list.
 ---
 
-Apply the Sauron browser-operator skill at `skills/workflow/browser-operator/SKILL.md` to: $ARGUMENTS
+Apply the Sauron browser-operator skill at `skills/workflow/operate-browser/SKILL.md` to: $ARGUMENTS
 
 1. Write the scope block first: goal, start URL, allowed domains, done condition, actions that need approval.
 2. Pick the browser tool with the selection order in `references/browser-loop.md`. If none exists, stop and say which tool to add.

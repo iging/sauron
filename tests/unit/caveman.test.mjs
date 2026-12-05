@@ -18,7 +18,7 @@ describe("Caveman Token Optimization Suite", () => {
   });
 
   it("verifies all 4 specialized sub-skills exist and have valid triggers", () => {
-    const subSkills = ["commit", "review", "compress", "help"];
+    const subSkills = ["write-short-commit", "write-short-review", "compress-docs", "show-caveman-help"];
     for (const sub of subSkills) {
       const subSkillPath = path.join(CAVEMAN_DIR, sub, "SKILL.md");
       assert.ok(
@@ -28,7 +28,7 @@ describe("Caveman Token Optimization Suite", () => {
 
       const content = fs.readFileSync(subSkillPath, "utf8");
       assert.ok(
-        content.includes(`triggerCommand: /caveman-${sub}`) ||
+        content.includes(`triggerCommand: /${sub}`) ||
           content.includes(`triggerCommand: /caveman`) ||
           content.includes(`triggerCommand:`),
         `Caveman sub-skill '${sub}' must declare triggerCommand in frontmatter`,
