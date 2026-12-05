@@ -161,6 +161,8 @@ export interface TranspileContext {
     agents: "fellowship" | "core" | "both" | "none";
     commands: boolean;
   };
+  /** Commands the project really defines. Empty when none can be read. */
+  commands?: readonly { label: string; command: string }[];
 }
 
 /**
@@ -173,6 +175,11 @@ export interface TranspileOutput {
   content: string;
   /** Structural format of the emitted output. */
   format: "markdown" | "json" | "yaml" | "text";
+  /**
+   * The user owns this file. Sauron creates it without markers, updates it only while
+   * it is unchanged, and never edits it after the user does.
+   */
+  userOwned?: boolean;
 }
 
 /**

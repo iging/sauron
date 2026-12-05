@@ -108,21 +108,26 @@ export class CopilotAdapter implements RuntimeAdapter {
         content: `${hookContent}\n`,
         format: "json",
       },
-      {
-        relativePath: ".github/instructions/sauron.instructions.md",
-        content: [
-          "---",
-          'applyTo: "**"',
-          `description: ${JSON.stringify(`Sauron v${context.version} baseline rules for ${context.projectName}`)}`,
-          "---",
-          "",
-          "# Sauron Baseline Rules",
-          "",
-          ...context.rules.map((rule) => `- ${rule}`),
-          "",
-        ].join("\n"),
-        format: "markdown",
-      },
+      // A path-scoped rule file only makes sense when the project supplies rules.
+      ...(context.rules.length > 0
+        ? [
+            {
+              relativePath: ".github/instructions/sauron.instructions.md",
+              content: [
+                "---",
+                'applyTo: "**"',
+                `description: ${JSON.stringify(`Sauron v${context.version} baseline rules for ${context.projectName}`)}`,
+                "---",
+                "",
+                "# Sauron Baseline Rules",
+                "",
+                ...context.rules.map((rule) => `- ${rule}`),
+                "",
+              ].join("\n"),
+              format: "markdown" as const,
+            },
+          ]
+        : []),
       ...SCAFFOLD_READMES.map((readme) => ({
         relativePath: `${readme.folder}/README.md`,
         content: formatReadme(readme),

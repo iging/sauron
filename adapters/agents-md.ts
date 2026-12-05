@@ -49,6 +49,7 @@ export class AgentsMdAdapter implements RuntimeAdapter {
         relativePath: "AGENTS.md",
         content: this.renderAgentsMd(context),
         format: "markdown",
+        userOwned: true,
       },
       {
         relativePath: ".agents/skills/README.md",
@@ -69,22 +70,28 @@ export class AgentsMdAdapter implements RuntimeAdapter {
   }
 
   private renderAgentsMd(context: TranspileContext): string {
-    const lines: string[] = [];
-    lines.push("<!--");
-    lines.push(
+    const install = context.claudeInstall;
+    const fellowship =
+      install === undefined ||
+      install.agents === "fellowship" ||
+      install.agents === "both";
+    const commands = context.commands ?? [];
+    const lines: string[] = [
+      "<!--",
       "  AGENTS.md: shared agent instructions standard (https://agents.md).",
-    );
-    lines.push(
       "  Read by Codex, Cursor, GitHub Copilot, Windsurf, Cline, OpenCode, Kiro, Zed, CodeBuddy, Pi, and omp.",
-    );
-    lines.push("-->");
-    lines.push("");
-    lines.push("# AGENTS.md");
-    lines.push("");
-    lines.push(
-      `> Governed by Sauron v${context.version}. Shared instructions for every AGENTS.md-aware coding agent.`,
-    );
-    lines.push("");
+      "-->",
+      "",
+      `# ${context.projectName}`,
+      "",
+      "<!--",
+      "  For the project owner: this file is yours. Sauron does not overwrite it after you",
+      "  change it. Add the stack, build commands, code style, folder rules, and boundaries.",
+      "  The `generate-agent-config` skill can draft them from your code.",
+      "-->",
+      "",
+    ];
+
     if (context.knowledgeWikiPath) {
       lines.push(
         "Knowledge wiki: read [" +
@@ -92,54 +99,36 @@ export class AgentsMdAdapter implements RuntimeAdapter {
           "](" +
           context.knowledgeWikiPath +
           ") for persistent, source-linked knowledge.",
+        "",
       );
+    }
+    if (commands.length > 0) {
+      lines.push("## Commands", "");
+      for (const { label, command } of commands) {
+        lines.push(`- ${label}: \`${command}\``);
+      }
       lines.push("");
     }
-    lines.push("## Project Overview");
-    lines.push("");
     lines.push(
-      context.projectDescription ||
-        "Universal AI agent workspace governed by Sauron.",
-    );
-    lines.push("");
-    lines.push("## Essential Commands");
-    lines.push("");
-    lines.push("- Build: `npm run build`");
-    lines.push("- Test All: `npm test`");
-    lines.push("- Typecheck: `npx tsc --noEmit`");
-    lines.push("");
-    lines.push("## Engineering Rules");
-    lines.push("");
-    for (const rule of context.rules) {
-      lines.push(`- ${rule}`);
-    }
-    lines.push("");
-    lines.push(...formatCavemanSection("##", context.cavemanMode));
-    lines.push("## Fellowship Sub-Agents");
-    lines.push("");
-    for (const agent of context.fellowship) {
-      lines.push(
-        `- **${agent.name}** (\`${agent.slashCommand}\`): ${agent.role}`,
-      );
-    }
-    lines.push("");
-    lines.push("## Anti-Pattern Guardrails");
-    lines.push("");
-    for (const ap of context.antiPatterns) {
-      lines.push(`- ${ap}`);
-    }
-    if (hasAntiPatternsDoc(context)) {
-      lines.push(
-        "- Full catalog: see `.agents/anti-patterns.md` before planning non-trivial work.",
-      );
-    }
-    lines.push("");
-    lines.push("## Skills");
-    lines.push("");
-    lines.push(
+      "## Sauron",
+      "",
       "- Shared Agent Skills live in `.agents/skills/<name>/SKILL.md`. See `.agents/skills/README.md`.",
     );
-    lines.push("");
+    if (hasAntiPatternsDoc(context)) {
+      lines.push(
+        "- Read `.agents/anti-patterns.md` before planning non-trivial work.",
+      );
+    }
+    if (fellowship) {
+      const slash = install?.commands ?? true;
+      for (const agent of context.fellowship) {
+        const invoke = slash
+          ? agent.slashCommand
+          : `@${agent.slashCommand.replace(/^\//, "")}`;
+        lines.push(`- **${agent.name}** (\`${invoke}\`): ${agent.role}`);
+      }
+    }
+    lines.push("", ...formatCavemanSection("##", context.cavemanMode));
 
     return lines.join("\n");
   }

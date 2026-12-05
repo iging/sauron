@@ -170,12 +170,14 @@ export class ClaudeAdapter implements RuntimeAdapter {
   public transpile(context: TranspileContext): TranspileOutput[] {
     const lines: string[] = [];
 
-    lines.push(`# CLAUDE.md`);
-    lines.push("");
     lines.push(
-      `> Managed by Sauron v${context.version}. Persistent instruction manual for Claude Code.`,
+      "# CLAUDE.md",
+      "",
+      "@AGENTS.md",
+      "",
+      "<!-- For the project owner: this file is yours. Sauron does not overwrite it after you change it. -->",
+      "",
     );
-    lines.push("");
     if (context.knowledgeWikiPath) {
       lines.push(
         "Knowledge wiki: read [" +
@@ -183,57 +185,29 @@ export class ClaudeAdapter implements RuntimeAdapter {
           "](" +
           context.knowledgeWikiPath +
           ") for persistent, source-linked knowledge.",
+        "",
       );
-      lines.push("");
     }
-    lines.push("## Where Things Live");
-    lines.push("");
-    lines.push(
-      "- Skills: `.claude/skills/` (invoke with `/<skill-name>`). Shared copy for other tools: `.agents/skills/`.",
-    );
-    lines.push(
-      "- Subagents: `.claude/agents/` (invoke with `@<agent-id>` or let Claude delegate).",
-    );
-    lines.push("- Slash commands: `.claude/commands/`.");
-    lines.push("- Anti-patterns reference: `.agents/anti-patterns.md`.");
-    lines.push(
-      "- Add your own project notes (build commands, architecture) outside the Sauron block in this file.",
-    );
-    lines.push("");
-    lines.push("## Code Style & Conventions");
-    lines.push("");
-    for (const rule of context.rules) {
-      lines.push(`- ${rule}`);
-    }
-    lines.push("");
     const install = context.claudeInstall ?? {
       agents: "fellowship",
       commands: true,
     };
-    const fellowshipInstalled =
-      install.agents === "fellowship" || install.agents === "both";
-    lines.push("## Fellowship Sub-Agents");
-    lines.push("");
-    if (fellowshipInstalled) {
-      for (const agent of context.fellowship) {
-        const id = agent.slashCommand.replace(/^\//, "");
-        const invoke = install.commands
-          ? `\`@${id}\` or \`${agent.slashCommand}\``
-          : `\`@${id}\``;
-        lines.push(`- **${agent.name}** (${invoke}): ${agent.role}`);
-      }
+    lines.push(
+      "## Claude Code",
+      "",
+      "- Skills: `.claude/skills/`, invoked with `/<skill-name>`.",
+    );
+    if (install.agents === "none") {
+      lines.push(
+        "- Subagents: Not installed in this project. Add them with `npx sauron-ai init --agents=fellowship`.",
+      );
     } else {
       lines.push(
-        "- Not installed in this project. Add them with `npx sauron-ai init --agents=fellowship`.",
+        "- Subagents: `.claude/agents/`, invoked with `@<agent-id>`.",
       );
     }
-    if (install.agents === "core" || install.agents === "both") {
-      lines.push(
-        "- Specialist subagents are installed in `.claude/agents/`. Invoke one with `@<agent-id>`.",
-      );
-    }
+    if (install.commands) lines.push("- Slash commands: `.claude/commands/`.");
     lines.push("");
-    lines.push(...formatCavemanSection("##", context.cavemanMode));
 
     const cavemanOn = (context.cavemanMode ?? "full") !== "off";
     const settings: Record<string, unknown> = {
@@ -263,6 +237,7 @@ export class ClaudeAdapter implements RuntimeAdapter {
         relativePath: "CLAUDE.md",
         content: lines.join("\n"),
         format: "markdown",
+        userOwned: true,
       },
       {
         relativePath: ".claude/README.md",

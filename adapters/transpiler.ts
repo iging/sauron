@@ -13,6 +13,8 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { ConflictManager } from "./conflict-manager.js";
+import { readProjectCommands } from "./project-facts.js";
+import { toOwnedGuide } from "./owned-guides.js";
 import { ClaudeAdapter } from "./claude.js";
 import { CursorAdapter } from "./cursor.js";
 import { WindsurfAdapter } from "./windsurf.js";
@@ -287,6 +289,7 @@ export class Transpiler {
       ...(antiPatternsDoc !== undefined ? { antiPatternsDoc } : {}),
       cavemanMode,
       ...(this.claudeInstall ? { claudeInstall: this.claudeInstall } : {}),
+      commands: readProjectCommands(this.workspaceRoot),
       projectName:
         configOverrides?.projectName || path.basename(this.workspaceRoot),
       projectDescription:
@@ -295,26 +298,9 @@ export class Transpiler {
       version: configOverrides?.version || "1.0.0",
       fellowship: this.loadFellowship(),
       skills: this.loadSkills(),
-      rules: [
-        "Present tense, active voice, English language exclusively.",
-        "Zero emojis across all code files, comments, and commit messages.",
-        "Prohibit Latin abbreviations: use 'for example', 'that is', 'and so forth'.",
-        "Prohibit em dashes: use colons, parentheses, or separate sentences.",
-        "Strict Red-Green-Refactor TDD required before touching production code.",
-        "Zero untyped boundary parameters: enforce runtime validation (Zod, Pydantic).",
-        "Zero hardcoded secrets, connection strings, or unredacted logging output.",
-        cavemanMode === "off"
-          ? "Token Conservation & Caveman Mode: off by default. Enable with '/caveman lite', '/caveman full', or '/caveman ultra'."
-          : `Token Conservation & Caveman Mode: active at tier '${cavemanMode}' from the first reply, no trigger needed. Preserve all code, commands, paths, and negations verbatim. Disable with '/caveman off'.`,
-      ],
-      antiPatterns: [
-        "AP-1 (Vague task verb) : Always decompose requests into concrete atomic tasks.",
-        "AP-6 (Monolithic prompt) : Never combine architecture, code, and test in one step.",
-        "AP-14 (Leaking secrets) : Zero credentials in version control.",
-        "AP-17 (Skipping tests) : Code without a prior failing test is unverified code.",
-        "AP-18 (Non-atomic commit) : One logical concern per commit.",
-        "AP-52 (Fake fix) : Masking errors with type casts or empty catch blocks is prohibited.",
-      ],
+      // Project rules come from the project owner. Sauron supplies none of its own.
+      rules: [...(configOverrides?.rules ?? [])],
+      antiPatterns: [...(configOverrides?.antiPatterns ?? [])],
     };
   }
 
@@ -342,10 +328,10 @@ export class Transpiler {
     const dryRun = options.dryRun ?? false;
     const context = this.buildContext();
     context.knowledgeWikiPath = options.extras?.find((file) =>
-      /^\.agents\/skills\/llm-wiki\/SKILL\.md$/.test(file.relativePath),
+      /^\.agents\/skills\/maintain-project-wiki\/SKILL\.md$/.test(file.relativePath),
     )?.relativePath;
     context.knowledgeWikiPath ??= options.extras?.find((file) =>
-      /^\.claude\/skills\/llm-wiki\/SKILL\.md$/.test(file.relativePath),
+      /^\.claude\/skills\/maintain-project-wiki\/SKILL\.md$/.test(file.relativePath),
     )?.relativePath;
     const results: WriteFileResult[] = [];
 
@@ -367,7 +353,25 @@ export class Transpiler {
 
         const outputs: TranspileOutput[] = adapter.transpile(context);
 
-        for (const out of outputs) {
+        for (const rendered of outputs) {
+          const owned = toOwnedGuide(rendered.relativePath, rendered.content);
+          const out =
+            owned === null
+              ? rendered
+              : { ...rendered, content: owned, userOwned: true };
+
+          if (out.userOwned) {
+            const handedOver = this.conflictManager.unwrapManagedBlock(
+              out.relativePath,
+              adapter.id,
+              dryRun,
+            );
+
+            if (handedOver) {
+              results.push(handedOver);
+              continue;
+            }
+          }
           // Enforce zero-destructive overwrites across every generated file.
           results.push(
             this.conflictManager.safeWrite(
@@ -375,6 +379,7 @@ export class Transpiler {
               out.content,
               adapter.id,
               dryRun,
+              { raw: out.userOwned === true },
             ),
           );
         }

@@ -11,12 +11,16 @@ The configuration file resides at the root of your project:
 ```text
 my-project/
 ├── sauron.config.yaml
+├── schema/
+│   └── sauron.schema.json
 ├── .sauron/
 │   └── manifest.json
 ```
 
-The repository schema lives at `schema/sauron.schema.json`. The CLI validates against its
-bundled copy at `config/schema/sauron.schema.json`, then checks runtime ids and skill selectors.
+`sauron init` installs the local editor schema at `schema/sauron.schema.json`, matching the
+reference in `sauron.config.yaml`. Sauron tracks this file with the other installed assets, so
+`sync` and `repair` restore it when it is missing. The CLI validates against its bundled copy at
+`config/schema/sauron.schema.json`, then checks runtime ids and skill selectors.
 See [Config v2 and migration](config-v2.md) before syncing an existing v1 project.
 
 ---

@@ -13,6 +13,16 @@ every file Sauron wrote and its checksum.
 | `missing` | The file is gone.                                                          |
 | `unsafe`  | The recorded path leaves the project folder. Sauron never touches it.      |
 
+## Your instruction files
+
+Sauron creates `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and each runtime instruction file (Cursor,
+Windsurf, Copilot, Cline, Trae, Zed, Qwen, Kimi, Kiro, Hermes, AdaL, CodeBuddy) without markers. It updates one only
+while it is unchanged. After you edit it, or if it exists before `init`, Sauron reports
+`SKIPPED` and leaves it alone. `AGENTS.md` lists only the commands found in `package.json`
+scripts. If an older version left `sauron:start` and `sauron:end` lines in one of these files,
+the next `init` or `sync` removes those two lines, keeps the text, and saves a backup.
+`uninstall` removes such a file only if Sauron created it and nobody changed it.
+
 ## `list-installed`
 
 Lists every recorded file by runtime, with its state. It writes nothing.

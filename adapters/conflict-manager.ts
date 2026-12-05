@@ -662,6 +662,74 @@ export class ConflictManager {
   }
 
   /**
+   * Hands a file from an older Sauron version over to the user: removes only the two
+   * marker lines, keeps every other line, backs the file up, and stops tracking it.
+   * A file Sauron wrote whole and nobody edited is left for a normal update.
+   *
+   * @param relativePath - Target file path relative to workspace root.
+   * @param runtime - Identifier of the runtime that owns the file.
+   * @param dryRun - When true, evaluates the change without modifying disk.
+   * @returns The result, or null when there is nothing to hand over.
+   */
+  public unwrapManagedBlock(
+    relativePath: string,
+    runtime: string,
+    dryRun: boolean = false,
+  ): WriteFileResult | null {
+    const targetPath = path.join(this.workspaceRoot, relativePath);
+
+    if (!fs.existsSync(targetPath)) return null;
+
+    const existing = fs.readFileSync(targetPath, "utf8");
+    const { start, end } = markersFor(relativePath);
+    const lines = existing.split("\n");
+    const isMarker = (line: string, marker: string): boolean =>
+      line.replace(/\r$/, "") === marker;
+    const startLine = lines.findIndex((line) => isMarker(line, start));
+    const endLine = lines.findIndex(
+      (line, index) => index > startLine && isMarker(line, end),
+    );
+
+    if (startLine < 0 || endLine < 0) return null;
+
+    const record = this.loadManifest().managedFiles.find(
+      (f) => f.path === relativePath,
+    );
+
+    if (
+      record !== undefined &&
+      record.merged !== true &&
+      record.checksum === this.computeChecksum(existing)
+    ) {
+      return null;
+    }
+
+    const result = (
+      action: WriteFileResult["action"],
+      backupPath: string | null = null,
+    ): WriteFileResult => ({
+      filePath: relativePath,
+      runtime,
+      action,
+      backupPath,
+    });
+
+    if (dryRun) return result("simulated");
+
+    const fullBackupPath = this.backupFile(relativePath, targetPath);
+    fs.writeFileSync(
+      targetPath,
+      lines
+        .filter((_, index) => index !== startLine && index !== endLine)
+        .join("\n"),
+      "utf8",
+    );
+    this.forgetFile(relativePath);
+
+    return result("updated", path.relative(this.workspaceRoot, fullBackupPath));
+  }
+
+  /**
    * Drops a file from the manifest without touching disk.
    *
    * @param relativePath - Target file path relative to workspace root.
