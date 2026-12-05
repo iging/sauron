@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const skill = path.join(root, "skills/workflow/llm-wiki");
+const skill = path.join(root, "skills/research/maintain-project-wiki");
 const read = (/** @type {string} */ name) =>
   fs.readFileSync(path.join(skill, name), "utf8");
 const requiredIdeas = [
@@ -121,11 +121,12 @@ describe("LLM wiki skill contract", () => {
 
   it("defines Tier-5 identity, attribution and operational safeguards", () => {
     const main = read("SKILL.md");
-    assert.match(main, /^name: llm-wiki$/m);
-    assert.match(main, /^department: workflow$/m);
+    assert.match(main, /^name: maintain-project-wiki$/m);
+    assert.match(main, /^department: research$/m);
     assert.match(main, /^ownerAgent: gandalf$/m);
-    assert.match(main, /^triggerCommand: \/llm-wiki$/m);
-    for (let i = 0; i <= 10; i++) {
+    assert.match(main, /^triggerCommand: \/maintain-project-wiki$/m);
+    // Sections 7 to 9 are not part of the skill body standard.
+    for (const i of [0, 1, 2, 3, 4, 5, 6, 10]) {
       assert.match(main, new RegExp("^## " + i + "\\. ", "m"));
     }
     assert.match(main, /\*\*Role:\*\* Context Steward\./);

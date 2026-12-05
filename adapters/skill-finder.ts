@@ -111,6 +111,13 @@ const SKILL_FILE = "SKILL.md";
 
 const TEMPLATE_DIR = "_template";
 
+/** Folders that never hold a rankable skill. */
+const SKIPPED_DIRS: ReadonlySet<string> = new Set([
+  TEMPLATE_DIR,
+  "node_modules",
+  "references",
+]);
+
 /**
  * Removes a doubled final consonant left behind by suffix stripping (debugg -> debug).
  */
@@ -138,6 +145,9 @@ function stem(word: string): string {
   }
   if (word.length > 5 && word.endsWith("ed")) {
     return undouble(word.slice(0, -2));
+  }
+  if (word.length > 4 && /(tch|rch|nch|sh|ss|x|zz)es$/.test(word)) {
+    return word.slice(0, -2);
   }
   if (word.length > 3 && word.endsWith("s") && !word.endsWith("ss")) {
     return word.slice(0, -1);
@@ -217,34 +227,56 @@ function readFrontmatter(block: string): Map<string, string> {
   return fields;
 }
 
+/** Splits one markdown table line into trimmed cells without the outer pipes. */
+function tableCells(line: string): string[] {
+  return line
+    .split("|")
+    .slice(1, -1)
+    .map((cell) => cell.trim());
+}
+
 /**
- * Extracts Trigger Matrix phrases whose decision cell reads YES.
+ * Extracts Trigger Matrix phrases. Decision tables keep rows that read YES.
+ * Router tables without a decision column keep the trigger or intent column.
  */
 function readTriggerPhrases(body: string): string[] {
   const section =
-    /^## 2\. Trigger Matrix\s*$([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(body);
+    /^## (?:\d+\. )?Trigger Matrix[^\n]*$([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(
+      body,
+    );
 
   if (section?.[1] === undefined) {
     return [];
   }
 
-  const phrases: string[] = [];
+  const rows = section[1]
+    .split(/\r?\n/)
+    .filter((line) => line.trim().startsWith("|"))
+    .map((line) => tableCells(line.trim()));
+  const [header, ...rest] = rows;
 
-  for (const line of section[1].split(/\r?\n/)) {
-    const cells = line.split("|").map((cell) => cell.trim());
-    const phrase = cells[1];
-    const decision = cells[2];
-
-    if (
-      phrase !== undefined &&
-      decision !== undefined &&
-      decision.toUpperCase() === "YES"
-    ) {
-      phrases.push(phrase.replace(/^["'`]+|["'`]+$/g, ""));
-    }
+  if (header === undefined) {
+    return [];
   }
 
-  return phrases;
+  const data = rest.filter(
+    (cells) => !cells.every((cell) => /^:?-+:?$/.test(cell)),
+  );
+  const isDecision = data.some((cells) =>
+    /^(yes|no)$/i.test(cells[1] ?? ""),
+  );
+  const column = isDecision
+    ? 0
+    : header.findIndex((cell) => /trigger|intent|i want to/i.test(cell));
+
+  if (column < 0) {
+    return [];
+  }
+
+  return data
+    .filter((cells) => !isDecision || cells[1]?.toUpperCase() === "YES")
+    .map((cells) => (cells[column] ?? "").replace(/^["'`]+|["'`]+$/g, ""))
+    .filter((phrase) => phrase !== "");
 }
 
 /**
@@ -288,7 +320,7 @@ export function parseSkillDocument(
 }
 
 /**
- * Recursively collects SKILL.md paths, skipping the template directory.
+ * Recursively collects SKILL.md paths, skipping template and reference folders.
  */
 function collectSkillFiles(directory: string): string[] {
   const found: string[] = [];
@@ -297,7 +329,7 @@ function collectSkillFiles(directory: string): string[] {
     const full = path.join(directory, entry.name);
 
     if (entry.isDirectory()) {
-      if (entry.name !== TEMPLATE_DIR && entry.name !== "node_modules") {
+      if (!SKIPPED_DIRS.has(entry.name)) {
         found.push(...collectSkillFiles(full));
       }
     } else if (entry.name === SKILL_FILE) {

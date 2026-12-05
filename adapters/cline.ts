@@ -130,13 +130,6 @@ export class ClineAdapter implements RuntimeAdapter {
       );
     }
     lines.push("");
-    lines.push("## Verification Gate Protocol");
-    lines.push(
-      "- Run tests and verify exit code 0 before marking any task complete.",
-    );
-    lines.push("- Never commit without passing linting and type checks.");
-    lines.push("- Never expose credentials or secret keys.");
-    lines.push("");
     lines.push("## Prohibited Anti-Patterns");
     for (const ap of context.antiPatterns) {
       lines.push(`- ${ap}`);

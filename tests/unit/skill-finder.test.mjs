@@ -93,6 +93,15 @@ describe("Skill finder", () => {
       ]);
     });
 
+    it("folds es plurals of sibilant endings", () => {
+      assert.deepEqual(tokenizeQuery("crashes fixes matches classes"), [
+        "crash",
+        "fix",
+        "match",
+        "class",
+      ]);
+    });
+
     it("returns an empty list for an empty or stop-word-only query", () => {
       assert.deepEqual(tokenizeQuery(""), []);
       assert.deepEqual(tokenizeQuery("the a of"), []);
@@ -109,6 +118,25 @@ describe("Skill finder", () => {
       assert.equal(doc.description, "Demo skill.");
       assert.equal(doc.triggerCommand, "/demo");
       assert.equal(doc.path, "skills/workflow/demo/SKILL.md");
+    });
+
+    it("reads router tables that have no decision column", () => {
+      const text = [
+        "---",
+        "name: hub",
+        "description: Hub.",
+        "---",
+        "",
+        "## Trigger Matrix",
+        "",
+        "| Domain | Trigger | Path |",
+        "| --- | --- | --- |",
+        "| Learning | Interview before building | `a/SKILL.md` |",
+        "",
+      ].join("\n");
+      assert.deepEqual(parseSkillDocument("skills/x/SKILL.md", text).triggerPhrases, [
+        "Interview before building",
+      ]);
     });
 
     it("keeps only trigger phrases marked YES", () => {

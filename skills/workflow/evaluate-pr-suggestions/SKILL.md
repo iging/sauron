@@ -1,13 +1,17 @@
 ---
 name: evaluate-pr-suggestions
-description: Evaluates automated PR bot code suggestions against the project's strict architecture and agent-spec anti-patterns to filter out hallucinations and generic advice. Execute this skill whenever the user pastes a PR comment, asks to review a code suggestion, or asks to evaluate automated feedback. Proactively execute this skill if you detect the user pasting an automated GitHub Actions bot comment containing code suggestions. Do NOT execute for manual code reviews between humans or general debugging requests.
+description: "Evaluates automated PR bot code suggestions against the project's strict architecture and agent-spec anti-patterns to filter out hallucinations and generic advice. Execute this skill whenever the user pastes a PR comment, asks to review a code suggestion, or asks to evaluate automated feedback. Proactively execute this skill if you detect the user pasting an automated GitHub Actions bot comment containing code suggestions. Do NOT execute for manual code reviews between humans or general debugging requests. Use when: User pastes a PR bot comment with code suggestions / Review this PR code suggestion."
 department: workflow
 ownerAgent: legolas
 triggerCommand: /evaluate-pr-suggestions
 antiPatternsPrevented:
   - AP-1
+  - AP-3
   - AP-6
+  - AP-16
   - AP-18
+  - AP-29
+  - AP-45
 ---
 
 # Evaluate PR Suggestions
@@ -112,22 +116,6 @@ antiPatternsPrevented:
 - **Over-triggering:** Do NOT execute this skill when the user asks to review a human co-worker's Pull Request. This skill is specifically tuned for catching generic hallucinations from automated bots.
 - **Under-triggering:** Execute this skill even if the user just pastes the bot comment without explicitly saying "review this".
 - **Calibration:** Every suggestion is cross-referenced against the project's own constraint documents, never evaluated on generic "best practice" merit alone.
-
-## 7. Anti-Pattern Compliance
-
-| Step                | Prevents AP                     | Mechanism                                                             |
-| ------------------- | ------------------------------- | --------------------------------------------------------------------- |
-| 2 (Load)            | AP-16 (context dump)            | Review sources are the bounded constraint set, not free-form context. |
-| 3 (Cross-Reference) | AP-1 (vague task verb)          | Architecture anti-pattern writing-rule checks are explicit.           |
-| 4 (Verdict)         | AP-3 (no success criteria)      | Three deterministic verdict buckets with quoted-rule evidence.        |
-| 5 (Output)          | AP-45 (no human review trigger) | User receives an actionable reply to paste back into the PR.          |
-| 5 (Output)          | AP-29 (ambiguous verb)          | Each verdict maps to exactly one action type.                         |
-
-## 8. Versioning & Changelog
-
-- **Version:** 2.0.0
-- **Changelog:**
-  - `2.0.0` (2026-08-09) - Elevated to Tier 5 per `docs/06-safety-and-governance/skill-standard.md`. **Parameterized:** replaced hardcoded project file paths (`context/ARCHITECTURE.md`, `DESIGN.md`, `SCHEMA.md`) with `references/REVIEW-SOURCES.md` (mandatory sources + adopters fill project-specific placeholders). Replaced the PillSync-specific example with a portable generic one. Added Identity, 9-Dimension Intent, Trigger Matrix, per-step Action/Input/Stop/Validation, Validation Gate, AP compliance map, Versioning, Portability Matrix.
 
 ## 9. Portability Matrix
 

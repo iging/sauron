@@ -151,6 +151,24 @@
         },
         "workflow": {
           "type": "boolean"
+        },
+        "business": {
+          "type": "boolean"
+        },
+        "career": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "boolean"
+        },
+        "content": {
+          "type": "boolean"
+        },
+        "prompting": {
+          "type": "boolean"
+        },
+        "research": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false

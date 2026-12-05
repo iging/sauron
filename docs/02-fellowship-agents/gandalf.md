@@ -35,11 +35,11 @@ Invoke Gandalf when:
 
 Gandalf commands these specialized planning skills:
 
-- `prd-generator`: Generates structured product requirement documents.
+- `write-product-requirements`: Generates structured product requirement documents.
 - `plan-feature`: Decomposes feature requests into deterministic technical phases.
-- `project-onboarding-audit`: Audits existing repositories and creates architectural orientation maps.
+- `audit-new-project`: Audits existing repositories and creates architectural orientation maps.
 - `define-enterprise-context`: Scaffolds engineering context files.
-- `write-a-skill`: Structures new capability skills according to standard specifications.
+- `draft-skill-from-description`: Structures new capability skills according to standard specifications.
 
 ---
 

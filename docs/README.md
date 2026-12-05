@@ -39,7 +39,7 @@ Browse the documentation by topic:
 
 ### [03. Skills Catalog](03-skills-catalog/overview.md)
 
-- [Skills Overview](03-skills-catalog/overview.md) : Standard SKILL.md format, trigger matrix conventions, and nine functional departments.
+- [Skills Overview](03-skills-catalog/overview.md) : Standard SKILL.md format, trigger matrix conventions, and 15 functional departments.
 - [Workflow Skills](03-skills-catalog/workflow-skills.md) : Autonomous development, 5-stage engineering loop, PRD generator, and project onboarding.
 - [Frontend Skills](03-skills-catalog/frontend-skills.md) : Design engineering, visual token extractors, accessibility auditing, and UI principles.
 - [Backend Skills](03-skills-catalog/backend-skills.md) : API endpoint generator, route validation, database principles, and language standards.
@@ -47,6 +47,14 @@ Browse the documentation by topic:
 - [Quality Skills](03-skills-catalog/quality-skills.md) : Automated test generation, testing pyramid discipline, and error handling.
 - [Security Skills](03-skills-catalog/security-skills.md) : Security auditor, Agent Guard shields, and incident response procedures.
 - [DevOps Skills](03-skills-catalog/devops-skills.md) : CI/CD deployment, Docker orchestration, and shell scripting principles.
+- [AI Engineering Skills](03-skills-catalog/ai-engineering-skills.md) : Retrieval, agents, tools, and evaluation.
+- [Architecture Skills](03-skills-catalog/architecture-skills.md) : System shape, API design, and decision records.
+- [Business Skills](03-skills-catalog/business-skills.md) : Meetings, email, negotiation, and spreadsheets.
+- [Career Skills](03-skills-catalog/career-skills.md) : Job search, cover letters, and offer checks.
+- [Content Skills](03-skills-catalog/content-skills.md) : Writing rules, voice, and drafting.
+- [Data Skills](03-skills-catalog/data-skills.md) : Checking analyses and reported numbers.
+- [Prompting Skills](03-skills-catalog/prompting-skills.md) : Prompts, skill authoring, and corrections.
+- [Research Skills](03-skills-catalog/research-skills.md) : Fact and citation checks, synthesis, and wikis.
 
 ### [04. Runtime Adapters](04-runtime-adapters/overview.md)
 

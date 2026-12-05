@@ -16,6 +16,14 @@ import {
 import { planFromConfig, resolvePlan } from "../../dist/adapters/init-plan.js";
 
 const ROOT = path.resolve(".");
+const SCHEMA = "schema/sauron.schema.json";
+/** Every plan installs the config schema. These tests count only agents.
+ * @param {string} root @param {Parameters<typeof buildInstallOutputs>[1]} plan
+ * @param {Parameters<typeof buildInstallOutputs>[2]} [options] */
+const agentOutputs = (root, plan, options) =>
+  buildInstallOutputs(root, plan, options).filter(
+    (file) => file.relativePath !== SCHEMA,
+  );
 /** @param {string} content */
 const frontmatter = (content) =>
   parseYaml(/^---\n([\s\S]*?)\n---/.exec(content)?.[1] ?? "");
@@ -44,7 +52,7 @@ describe("Codex and Copilot native agents", () => {
           ),
         skills: "none",
       });
-      const outputs = buildInstallOutputs(ROOT, plan);
+      const outputs = agentOutputs(ROOT, plan);
       assert.equal(outputs.length, Number(expected) * 2);
       assert.equal(
         new Set(outputs.map((file) => file.relativePath)).size,
@@ -64,7 +72,7 @@ describe("Codex and Copilot native agents", () => {
         expected,
       );
       assert.deepEqual(
-        buildInstallOutputs(ROOT, { ...plan, commands: false }),
+        agentOutputs(ROOT, { ...plan, commands: false }),
         outputs,
       );
     }
@@ -207,7 +215,12 @@ describe("Codex and Copilot native agents", () => {
           },
         },
       });
-      const outputs = buildInstallOutputs(
+      fs.mkdirSync(path.join(root, "config/schema"), { recursive: true });
+      fs.copyFileSync(
+        path.join(ROOT, "config/schema/sauron.schema.json"),
+        path.join(root, "config/schema/sauron.schema.json"),
+      );
+      const outputs = agentOutputs(
         root,
         resolvePlan({
           runtimes: ["codex", "copilot"],

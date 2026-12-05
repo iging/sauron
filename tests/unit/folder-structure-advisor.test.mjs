@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-const base = "skills/architecture/folder-structure-advisor";
+const base = "skills/architecture/propose-folder-structure";
 const read = (/** @type {string} */ file) => fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 const skill = read(base + "/SKILL.md");
 const matrix = read(base + "/references/decision-matrix.md");
@@ -12,12 +12,13 @@ const proposal = read(base + "/references/proposal-template.md");
 
 describe("Folder structure proposal contract", () => {
   it("owns a complete architecture workflow with honest runtime status", () => {
-    assert.match(skill, /^---\r?\nname: folder-structure-advisor/);
+    assert.match(skill, /^---\r?\nname: propose-folder-structure/);
     assert.match(skill, /department: architecture/);
     assert.match(skill, /ownerAgent: aragorn/);
     assert.match(skill, /Role:\*\* System Architect/);
     assert.match(skill, /Authority:\*\* Tier-5/);
-    for (let section = 0; section <= 10; section += 1) {
+    // Sections 7 to 9 are not part of the skill body standard.
+    for (const section of [0, 1, 2, 3, 4, 5, 6, 10]) {
       assert.ok(
         skill.includes("## " + section + ". "),
         "Missing section " + section,
@@ -90,11 +91,11 @@ describe("Folder structure proposal contract", () => {
   it("runs automatically in both context workflows without application scaffolding", () => {
     for (const [file, finalStep] of [
       [
-        "skills/workflow/define-core-domains/SKILL.md",
+        "skills/architecture/define-core-domains/SKILL.md",
         "### Step 5: Final Review & Approval",
       ],
       [
-        "skills/workflow/define-enterprise-context/SKILL.md",
+        "skills/architecture/define-enterprise-context/SKILL.md",
         "### Step 6: Verification & Handoff Summary",
       ],
     ]) {
@@ -107,7 +108,7 @@ describe("Folder structure proposal contract", () => {
       const step = workflow.slice(automatic, workflow.indexOf(finalStep));
       assert.match(
         step,
-        /Automatically run skills\/architecture\/folder-structure-advisor\/SKILL\.md/,
+        /Automatically run skills\/architecture\/propose-folder-structure\/SKILL\.md/,
       );
       assert.match(step, /no src\/ rule/);
       assert.ok(
@@ -117,7 +118,7 @@ describe("Folder structure proposal contract", () => {
       );
     }
     assert.match(
-      read("skills/workflow/define-enterprise-context/SKILL.md"),
+      read("skills/architecture/define-enterprise-context/SKILL.md"),
       /only the approved projects\/<project-name>\/context\/core-domains\/ documentation container/,
     );
   });

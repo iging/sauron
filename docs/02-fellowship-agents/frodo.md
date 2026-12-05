@@ -35,9 +35,9 @@ Invoke Frodo when:
 
 Frodo commands these execution workflows:
 
-- `engineering-loop`: 5-stage engineering loop covering blueprinting, UI tokens, code inspection, checkpointing, and triage.
-- `autonomous-dev`: 8-stage end-to-end autonomous development lifecycle.
-- `adapt-project`: Converts legacy repositories to standard modular layouts.
+- `engineering-loop-suite`: 5-stage engineering loop covering blueprinting, UI tokens, code inspection, checkpointing, and triage.
+- `autonomous-dev-suite`: 8-stage end-to-end autonomous development lifecycle.
+- `set-up-skills-for-project`: Converts legacy repositories to standard modular layouts.
 
 ---
 

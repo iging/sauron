@@ -1,6 +1,6 @@
 # Sauron 4.0.0 release overview
 
-Status: 4.0.0 release candidate. See the changelog and release verification notes.
+Published to npm and GitHub on 2026-11-14. Registry integrity and a fresh install pass.
 
 Sauron 4.0.0 lets teams configure 20 coding runtimes from one project config, choose
 individual skills, and manage what Sauron installs. It also adds tools to inspect
@@ -46,11 +46,10 @@ Migration backs up the original config and writes a report. See the
 See the [changelog](../../../CHANGELOG.md) for the full change list and the
 [CLI reference](../../01-getting-started/cli-reference.md) for commands.
 
-## Before publication
+## Release verification and follow-ups
 
-- Verify the npm release and record the landing rollout separately.
-- Run CI and install and smoke-test the exact 4.0.0 npm tarball. The earlier
-  successful tarball rehearsal used version 3.2.0.
+- CI and the installed 4.0.0 tarball smoke pass. A fresh public registry install passes.
+- Record the landing rollout separately.
 - Record the remaining real-tool checks, including OpenCode slash commands and
   Codex/Copilot agent behavior. The real Eye build and HAR checks are deferred
   until the input files are available. See [open items](open-items.md).

@@ -2,7 +2,7 @@
 description: Checks a seven-rung reuse ladder before writing code, or reviews a diff or folder for unnecessary code.
 ---
 
-Apply the Sauron lean-code skill at `skills/workflow/lean-code/SKILL.md` to: $ARGUMENTS
+Apply the Sauron lean-code skill at `skills/workflow/write-less-code/SKILL.md` to: $ARGUMENTS
 
 1. No argument or a coding task: build mode. Read the target file, its neighbors, and the dependency manifest first. Give each requirement a ladder rung before writing.
 2. `review`: check the current diff against the review checks. Report findings. Change nothing.

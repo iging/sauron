@@ -1,13 +1,18 @@
 ---
 name: plan-feature
-description: Focused task planning for a single feature or bug. Executes a Narrow to Broad research pattern to build a localized implementation plan without scanning the entire codebase. Execute this skill when the user requests a plan for a single feature, bug fix, or refactor, or asks "how would you approach" a localized change. Do NOT execute for bulk backlog generation, massive system architecture (use prd-generator), or writing the implementation itself.
+description: Focused task planning for a single feature or bug. Executes a Narrow to Broad research pattern to build a localized implementation plan without scanning the entire codebase. Execute this skill when the user requests a plan for a single feature, bug fix, or refactor, or asks "how would you approach" a localized change. Do NOT execute for bulk backlog generation, massive system architecture (use write-product-requirements), or writing the implementation itself.
 department: workflow
 ownerAgent: gandalf
 triggerCommand: /plan-feature
 antiPatternsPrevented:
   - AP-1
   - AP-6
+  - AP-16
   - AP-18
+  - AP-26
+  - AP-31
+  - AP-42
+  - AP-45
 ---
 
 # Plan Feature
@@ -18,7 +23,7 @@ antiPatternsPrevented:
 - **Role source:** Appendix A of `skills/_template/skill-name/SKILL.md` (Master Planner).
 - **Seniority bar:** Staff (Appendix B). Records why narrow-to-broad beats whole-repo scans (token frugality with precision, rejected context dumps) and why plans stop before implementation.
 - **Authority:** Owns the planning workflow only. Stops at the plan; never writes implementation code.
-- **Must not define:** Product requirements at scale (see `prd-generator`); full project foundation (see `define-core-domains`); implementation details beyond the plan.
+- **Must not define:** Product requirements at scale (see `write-product-requirements`); full project foundation (see `define-core-domains`); implementation details beyond the plan.
 - **Normative base:** `core/fellowship/gandalf.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and project-scoped context in `projects/<project-name>/context/core-domains/product-requirements.md` (or `context/core-domains/product-requirements.md`).
 - **Anti-pattern gate:** No step may trigger AP-1 (vague task verb), AP-26 (no scope boundary), or AP-42 (no target state). The plan always declares in-scope and out-of-scope boundaries before handoff.
 
@@ -43,8 +48,8 @@ antiPatternsPrevented:
 | "Plan this feature / bug fix / refactor"     | YES   | Core trigger.                                         |
 | "How would you approach [localized change]?" | YES   | Core trigger.                                         |
 | Single-file or single-component work         | YES   | Core trigger.                                         |
-| Bulk backlog generation                      | NO    | Use `prd-generator`.                                  |
-| Massive system architecture / greenfield     | NO    | Use `prd-generator`.                                  |
+| Bulk backlog generation                      | NO    | Use `write-product-requirements`.                                  |
+| Massive system architecture / greenfield     | NO    | Use `write-product-requirements`.                                  |
 | "Implement it now"                           | NO    | Plan then execute separately; stop at the plan first. |
 
 ## 3. Execution Workflow
@@ -106,22 +111,6 @@ Run before declaring completion:
 - **Over-execution threshold:** Writing code, modifying files, executing builds, or broadening into full-system architecture planning.
 - **Calibration default:** Err toward a tighter focus. When uncertain about scope, ask instead of expanding the search.
 
-## 7. Anti-Pattern Compliance
-
-| Step            | Prevents AP                     | Mechanism                                       |
-| --------------- | ------------------------------- | ----------------------------------------------- |
-| 1 (Identify)    | AP-1 (vague task verb)          | Domain forced before any file access.           |
-| 2 (Narrow load) | AP-16, AP-31 (context dump)     | Reads capped at target + direct dependencies.   |
-| 3 (Boundaries)  | AP-26 (no scope boundary)       | Includes/Excludes mandatory.                    |
-| 3 (Boundaries)  | AP-42 (no target state)         | Scope declaration defines the change precisely. |
-| 4 (Handoff)     | AP-45 (no human review trigger) | Plan approval gate before any execution.        |
-
-## 8. Versioning & Changelog
-
-- **Version:** 2.0.0
-- **Changelog:**
-  - `2.0.0` (2026-08-08) - Elevated to Tier 5 per `docs/06-safety-and-governance/skill-standard.md`. Added Identity, 9-Dimension Intent, Trigger Matrix, per-step Action/Input/Stop/Validation, Validation Gate, AP compliance map, Versioning, Portability Matrix.
-
 ## 9. Portability Matrix
 
 | Runtime              | Status   | Notes                          |
@@ -140,4 +129,4 @@ Run before declaring completion:
 
 **Output:** The agent reads ONLY `SpreadsheetTable.tsx` and its direct CSS/props. It does not scan the entire frontend. It outputs the Proposed Task template bounding the scope strictly to the table's width constraints.
 
-**Failure case:** The user says "also check every other table component and refactor them all". Refuse: that violates the single-feature scope of the skill (AP-2) and the NarrowBroad rule. Route the wider ask to `prd-generator`.
+**Failure case:** The user says "also check every other table component and refactor them all". Refuse: that violates the single-feature scope of the skill (AP-2) and the NarrowBroad rule. Route the wider ask to `write-product-requirements`.

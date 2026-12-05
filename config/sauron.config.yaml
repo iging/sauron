@@ -88,6 +88,12 @@ departments:
   quality: true
   security: true
   workflow: true
+  business: true
+  career: true
+  data: true
+  content: true
+  prompting: true
+  research: true
 
 # Token Optimization Engine (Caveman Mode)
 caveman:

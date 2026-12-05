@@ -35,9 +35,9 @@ Invoke Merry when:
 
 Merry commands these quality and testing skills:
 
-- `write-a-test`: Scaffolds deterministic unit, integration, and E2E tests using Vitest or Playwright.
-- `testing-principles`: Enforces testing pyramid discipline, user-facing locators, and mock isolation.
-- `error-handling`: Validates that error paths and edge conditions trigger expected exceptions.
+- `write-tests`: Scaffolds deterministic unit, integration, and E2E tests using Vitest or Playwright.
+- `testing-guide`: Enforces testing pyramid discipline, user-facing locators, and mock isolation.
+- `error-handling-guide`: Validates that error paths and edge conditions trigger expected exceptions.
 
 ---
 

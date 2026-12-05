@@ -22,7 +22,8 @@ files, skills, subagents, and commands of 20 AI coding runtimes.
 - `bin/sauron.mjs`: the CLI. Commands are in [[commands-and-stack]].
 - `core/`: Fellowship subagents (Gandalf, Aragorn, Legolas, Gimli, Boromir, Frodo, Samwise,
   Merry, Pippin) and the larger core agent set.
-- `skills/`: modular skills in departments (ai-engineering, architecture, backend, database,
+- `skills/`: modular skills in departments (ai-engineering, architecture, backend, business, career, content, prompting,
+  research, database,
   devops, frontend, quality, security, workflow).
 - `scripts/`: doc gate, security scan, skill ingest, graph generator.
 - `tests/`: Node test runner. Unit, integration, e2e, and sandbox.

@@ -76,7 +76,7 @@ export async function pickSkills(
     }
   }
 
-  // Choosing Pick from all starts with no departments, then checks each fresh department fully.
+  // Only saved choices start checked. A department opened for the first time starts empty.
   let selectedDepartments = [...selections.keys()];
 
   for (;;) {
@@ -94,10 +94,9 @@ export async function pickSkills(
       const options = listSkillChoices(sauronRoot, [department]);
       const available = options.map((option) => option.value);
       const previous = selections.get(department);
+      // "all" here means the saved config selects this whole department.
       const defaults =
-        previous === undefined || previous === "all"
-          ? available
-          : checked(previous, available);
+        previous === "all" ? available : checked(previous ?? [], available);
       const picked = await ui.skills(department, options, defaults);
 
       if (picked === "back") {

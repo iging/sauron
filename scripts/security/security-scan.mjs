@@ -2,8 +2,8 @@
 
 /**
  * Sauron Static Application Security Testing (SAST) & Secret Scanner
- * Implements directives from skills/security/sast-static-code-scanner/SKILL.md
- * and skills/security/agent-guard/SKILL.md.
+ * Implements directives from skills/security/scan-source-code/SKILL.md
+ * and skills/security/block-dangerous-commands/SKILL.md.
  */
 
 import { readdir, readFile, stat } from "node:fs/promises";
@@ -175,7 +175,12 @@ async function runSecurityAudit() {
   }
 }
 
-export { scanDirectory, SECRET_PATTERNS, UNSAFE_SINK_PATTERNS, runSecurityAudit };
+export {
+  scanDirectory,
+  SECRET_PATTERNS,
+  UNSAFE_SINK_PATTERNS,
+  runSecurityAudit,
+};
 
 // Run automatically only if executed directly
 if (process.argv[1] && process.argv[1].endsWith("security-scan.mjs")) {
@@ -184,4 +189,3 @@ if (process.argv[1] && process.argv[1].endsWith("security-scan.mjs")) {
     process.exit(1);
   });
 }
-

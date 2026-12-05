@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.6
 # ===================================================================
 # Sauron CLI Hardened Multi-Stage Container
-# Strictly adheres to skills/devops/docker-principles/SKILL.md
+# Strictly adheres to skills/devops/docker-guide/SKILL.md
 # ===================================================================
 
 # STAGE 1: Dependency Installation & Compilation

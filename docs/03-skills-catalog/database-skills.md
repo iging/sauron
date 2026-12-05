@@ -6,10 +6,10 @@ The Database domain houses skills that govern schema migrations, data modeling, 
 
 ## Core Database Skills
 
-### Database Migration (`database-migration`)
+### Database Migration (`migrate-database-schema`)
 
 - **Owner**: Gimli
-- **Trigger**: `/database-migration`
+- **Trigger**: `/migrate-database-schema`
 - **Identity**: Principal Database Administrator.
 - **Authority**: Owns schema change execution. Cannot modify production data without explicit, highlighted user approval for destructive operations.
 
@@ -28,3 +28,10 @@ When executing database migrations, Gimli enforces these non-negotiable rules:
 2. **Safe Column Defaults**: Adding non-nullable columns to populated tables requires default values to prevent table locking and migration failures.
 3. **Type-Sync Discipline**: Every migration run must immediately trigger TypeScript type generation (for example running `prisma generate` or `drizzle-kit generate`), keeping frontend and backend types synchronized.
 4. **Approval Gates**: Any drop table, drop column, or destructive data transformation command pauses execution until you explicitly approve it.
+
+## More Skills
+
+| Skill | Command | Purpose |
+| --- | --- | --- |
+| **database-guide** | `/database-guide` | Database architecture standards for relational schema design, 3NF normalization, index optimization, zero-downtime expand-contract migrations, and ACID transaction boundaries. |
+| **connect-database-safely** | `/connect-database-safely` | Confirm the target, limit the role, and prove restore before writes. |

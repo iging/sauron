@@ -2,7 +2,7 @@
 description: Turns on ADHD-friendly replies for the whole session. Action first, short numbered steps, one next step.
 ---
 
-Apply the Sauron skill at `skills/workflow/research-and-productivity/productivity/adhd-communication-adapter/SKILL.md` to every reply from now on.
+Apply the Sauron skill at `skills/workflow/reply-adhd-friendly/SKILL.md` to every reply from now on.
 
 1. Read that `SKILL.md` once. Follow its Step 1 to Step 5 on each reply.
 2. Keep the mode on for the whole session, across topic changes. Do not drop it after one reply.

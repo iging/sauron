@@ -12,9 +12,9 @@ Analyzes active Git workspace changes and writes a structured progress summary t
 
 This command applies the prompt specifications defined in:
 
-- `skills/workflow/prompt-engineering/prompts-by-category/dev-workflow/git-analyzer-and-progress-report-generator/SKILL.md`
-- `skills/workflow/prompt-engineering/prompts-by-category/dev-workflow/commit-message-generator/SKILL.md`
-- `skills/workflow/prompt-engineering/prompts-by-category/dev-workflow/pull-request-description-generator/SKILL.md`
+- `skills/workflow/write-progress-report/SKILL.md`
+- `skills/workflow/write-commit-message/SKILL.md`
+- `skills/workflow/write-pr-description/SKILL.md`
 
 ## Workflow Steps
 
@@ -39,9 +39,9 @@ Extract technical facts directly from the Git inspection output:
 Format the required sections according to the prompt specifications:
 
 - **Branch Name**: Suggest a Git branch name matching repository conventions (for example: `feature/short-description`, `fix/issue-description`, `docs/topic-name`, `refactor/scope`, or `chore/task`).
-- **Commit Commands**: Provide conventional commit commands formatted per `skills/workflow/prompt-engineering/prompts-by-category/dev-workflow/commit-message-generator/SKILL.md` (for example: `git commit -m "feat(scope): add progress report command"`).
-- **Pull Request Description**: Provide a PR description formatted per `skills/workflow/prompt-engineering/prompts-by-category/dev-workflow/pull-request-description-generator/SKILL.md` with a title under 70 characters (`category: brief description`) and a body summarizing changes, modified files, and compliance status. Enforce the PR ceiling of approximately 15 files and 500 lines of code.
-- **Google XYZ Progress Report**: Write accomplishment statements per `skills/workflow/prompt-engineering/prompts-by-category/dev-workflow/git-analyzer-and-progress-report-generator/SKILL.md` using the Google XYZ formula: "Accomplished [X] as measured by [Y], by doing [Z]" (or Option B fallback when metrics are absent).
+- **Commit Commands**: Provide conventional commit commands formatted per `skills/workflow/write-commit-message/SKILL.md` (for example: `git commit -m "feat(scope): add progress report command"`).
+- **Pull Request Description**: Provide a PR description formatted per `skills/workflow/write-pr-description/SKILL.md` with a title under 70 characters (`category: brief description`) and a body summarizing changes, modified files, and compliance status. Enforce the PR ceiling of approximately 15 files and 500 lines of code.
+- **Google XYZ Progress Report**: Write accomplishment statements per `skills/workflow/write-progress-report/SKILL.md` using the Google XYZ formula: "Accomplished [X] as measured by [Y], by doing [Z]" (or Option B fallback when metrics are absent).
 
 ### 4. File Output
 
@@ -49,10 +49,10 @@ Write the formatted results directly to `progress-report-result.md` in the repos
 
 ## References
 
-- `skills/workflow/prompt-engineering/prompts-by-category/dev-workflow/git-analyzer-and-progress-report-generator/SKILL.md`
-- `skills/workflow/prompt-engineering/prompts-by-category/dev-workflow/commit-message-generator/SKILL.md`
-- `skills/workflow/prompt-engineering/prompts-by-category/dev-workflow/pull-request-description-generator/SKILL.md`
-- `skills/workflow/writing-rules/SKILL.md`
+- `skills/workflow/write-progress-report/SKILL.md`
+- `skills/workflow/write-commit-message/SKILL.md`
+- `skills/workflow/write-pr-description/SKILL.md`
+- `skills/content/writing-guide/SKILL.md`
 - `references/anti-patterns.md`
 - `AGENTS.md`
 - `CLAUDE.md`

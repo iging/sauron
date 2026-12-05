@@ -24,6 +24,7 @@ import {
 } from "../dist/adapters/eye-features.js";
 import { serveEyeMcp } from "../dist/adapters/eye-mcp.js";
 import { Transpiler } from "../dist/adapters/transpiler.js";
+import { OWNED_GUIDE_PATHS } from "../dist/adapters/owned-guides.js";
 import {
   AGENT_SETS,
   InitPlanError,
@@ -830,7 +831,7 @@ async function promptSkillPickerArrows(clack, departments, initial) {
       process.stdin.on("keypress", onKeypress);
       try {
         const values = await clack.multiselect({
-          message: `Pick skills in ${department} (Backspace: Back to departments)`,
+          message: `Pick skills in ${department} (space: toggle, a: all, Backspace: back)`,
           options: [...options],
           initialValues: [...defaults],
           cursorAt: options[0]?.value,
@@ -1765,6 +1766,7 @@ async function executeInitCommand(options) {
 
   console.log("\nPlan:");
   console.log(`  Runtimes  : AGENTS.md + ${plan.runtimes.join(", ")}`);
+  console.log("  Config    : schema/sauron.schema.json (local editor schema)");
   console.log(
     `  Skills    : ${skillCount} into .agents/skills/${plan.runtimes.includes("claude") && skillCount > 0 ? " and .claude/skills/" : ""}`,
   );
@@ -1809,7 +1811,7 @@ async function executeInitCommand(options) {
   );
 
   console.log(
-    `\n[WRITING] AGENTS.md core + ${plan.runtimes.length} runtime(s) + ${extras.length} skill/agent/command file(s)...`,
+    `\n[WRITING] AGENTS.md core + ${plan.runtimes.length} runtime(s) + ${extras.length} additional file(s)...`,
   );
 
   const transpiler = new Transpiler({
@@ -1850,6 +1852,14 @@ async function executeInitCommand(options) {
     .join(", ");
   if (installSummary) {
     console.log(`  [INSTALL  ] skills, agents, commands -> ${installSummary}`);
+  }
+  // These files belong to the user, so a skipped one no longer receives updates.
+  for (const file of report.files) {
+    if (file.action === "skipped" && OWNED_GUIDE_PATHS.includes(file.filePath)) {
+      console.log(
+        `  [NOTICE   ] Kept your ${file.filePath}. Sauron does not change it. Run /generate-agent-config in your agent to refresh it.`,
+      );
+    }
   }
 
   console.log(

@@ -36,8 +36,8 @@ Invoke Samwise when:
 Samwise commands these state management skills:
 
 - `handoff`: Captures session state, active decisions, and handoff instructions.
-- `repo-reorganizer`: Cleans up cluttered repositories according to standardized folder rules.
-- `career-and-job-search`: 4-phase suite covering resume optimization, job targeting, interview preparation, and offer evaluation.
+- `reorganize-repository`: Cleans up cluttered repositories according to standardized folder rules.
+- `job-search-suite`: 4-phase suite covering resume optimization, job targeting, interview preparation, and offer evaluation.
 
 ---
 

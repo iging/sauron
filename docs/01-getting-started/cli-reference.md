@@ -53,7 +53,9 @@ With piped input, pass `--interactive` to answer the same questions line by line
 3. Native subagents also install for Codex and GitHub Copilot when selected. Their runtime
    checks remain beta. See [native agents](../02-fellowship-agents/codex-copilot-agents.md).
    With Claude Code selected: installs skills into `.claude/skills/`, subagents into `.claude/agents/`, slash commands into `.claude/commands/`, and the Caveman output style. With OpenCode selected: subagents into `.opencode/agents/` and commands into `.opencode/commands/`. With omp selected: subagents into `.omp/agents/` and commands into `.omp/prompts/`.
-4. Merges into existing files instead of replacing them (managed `sauron:start/end` blocks; JSON keys you set always win). Copied skills you edited are skipped. Every change is backed up to `.sauron/backups/`.
+4. Treats every instruction file as yours: no markers, no change once you edit it or if it exists
+   first. Folder README files and TOML settings use managed `sauron:start/end` blocks, and JSON keys
+   you set always win. Copied skills you edited are skipped. Every change is backed up to `.sauron/backups/`.
 5. Saves runtime toggles and skills at the top level of config v2, and agent/command choices
    under `init:`. Records managed files in `.sauron/manifest.json`.
    `init.nativeRuntimes` controls native-agent opt-in. Old configs preserve Claude-only native
@@ -88,7 +90,7 @@ In `CLAUDE.md`, the Fellowship list shows only what is installed: `@<id>` for ea
 Adds one or more skills from the bundled catalog.
 
 ```bash
-npx sauron-ai add plan-feature clean-architecture
+npx sauron-ai add plan-feature clean-architecture-guide
 npx sauron-ai add tdd-workflow --to .cursor/skills
 ```
 
@@ -112,7 +114,7 @@ node ./bin/sauron.mjs status
 - Harness version and header banner.
 - All 20 runtimes with target configuration paths and sync states.
 - Fellowship agents with assigned titles and roles.
-- 248 installable skills across nine departments.
+- 296 installable skills across 15 departments.
 
 ---
 
@@ -156,7 +158,7 @@ node ./bin/sauron.mjs list-skills
 ```
 
 **Output Structure:**
-Displays installable skills under nine departments, including AI Engineering. Nested supporting prompt files are excluded.
+Displays installable skills under 15 departments, including AI Engineering. Nested supporting prompt files are excluded.
 
 ---
 

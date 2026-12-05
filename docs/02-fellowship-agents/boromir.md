@@ -35,10 +35,10 @@ Invoke Boromir when:
 
 Boromir commands these defensive security skills:
 
-- `security-auditor`: Scans code against OWASP Top 10, supply chain risks, and assistant guardrails.
-- `agent-guard`: Enforces pre-execution hook verification and blocks dangerous terminal commands.
-- `incident-response`: Coordinates triage, isolation, and remediation steps during incidents.
-- `security-best-practices`: Establishes defense-in-depth conventions across application layers.
+- `audit-code-security`: Scans code against OWASP Top 10, supply chain risks, and assistant guardrails.
+- `block-dangerous-commands`: Enforces pre-execution hook verification and blocks dangerous terminal commands.
+- `respond-to-incident`: Coordinates triage, isolation, and remediation steps during incidents.
+- `security-guide`: Establishes defense-in-depth conventions across application layers.
 
 ---
 

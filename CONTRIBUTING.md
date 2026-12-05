@@ -53,7 +53,7 @@ Before contributing, please review our foundational tenets:
 
 All skills in Sauron reside under one of the 9 engineering departments in `skills/`:
 
-- `architecture/`, `backend/`, `database/`, `devops/`, `frontend/`, `quality/`, `security/`, `workflow/`.
+- `ai-engineering/`, `architecture/`, `backend/`, `business/`, `career/`, `content/`, `data/`, `database/`, `devops/`, `frontend/`, `prompting/`, `quality/`, `research/`, `security/`, `workflow/`.
 
 To add a new skill:
 
@@ -72,7 +72,7 @@ To add a new skill:
      - AP-4
    ---
    ```
-4. Verify your skill against [`skills/workflow/writing-rules/SKILL.md`](./skills/workflow/writing-rules/SKILL.md).
+4. Verify your skill against [`skills/content/writing-guide/SKILL.md`](./skills/content/writing-guide/SKILL.md).
 5. Run the validation check:
    ```bash
    npm run check-docs

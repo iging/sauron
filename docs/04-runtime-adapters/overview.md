@@ -27,7 +27,7 @@ Sauron supports 20 runtimes grouped into three operational categories:
    - omp / oh-my-pi (`AGENTS.md`, `.omp/mcp.json`, `.omp/{skills,prompts,agents}/`)
 
 3. **Web & Model Interfaces**:
-   - GitHub Copilot (`.github/copilot-instructions.md`, hooks, `.github/{instructions,prompts,agents,skills}/` with READMEs and a sample `sauron.instructions.md`)
+   - GitHub Copilot (`.github/copilot-instructions.md`, hooks, `.github/{instructions,prompts,agents,skills}/` with READMEs, plus `sauron.instructions.md` when the project supplies rules)
    - Google Gemini (`GEMINI.md`, `.gemini/settings.json`, `.gemini/README.md`)
    - Hermes (`.hermesrules`)
    - Moonshot Kimi (`.kimi/prompt.md`)

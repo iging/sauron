@@ -51,15 +51,22 @@ graph TD
      - `merry`: Test-Driven Development Specialist and Test Coverage Auditor.
      - `pippin`: Chaos Prober, Boundary Edge-Case Hunter, and Fuzzer.
 3. **Department Skill Layer (`skills/`):**
-   - Autonomous, self-contained capability suites organized into 8 functional departments:
+   - Autonomous, self-contained capability suites organized into 15 functional departments:
      - `skills/architecture/`: API design, ADRs, clean architecture, feature flags, function design, module organization, naming conventions.
      - `skills/backend/`: Backend development, caching principles, database principles, python principles, websocket management.
      - `skills/database/`: Database migration, postgres query planning, zero-downtime partitioning.
-     - `skills/devops/`: CI/CD deployment, docker principles, git bash, powershell, shell scripting, windows cmd, git reconciler.
+     - `skills/devops/`: CI/CD deployment, docker principles, git bash, powershell, shell scripting, windows batch.
      - `skills/frontend/`: HTML/CSS principles, javascript principles, nextjs principles, react principles, tailwind principles, typescript standards, mobile react native.
-     - `skills/quality/`: Testing principles, write-a-test, design principles, tech debt principles, flaky test resolution, pact contract testing, playwright visual fixtures, evaluation harness.
+     - `skills/quality/`: Testing guide, write tests, large file splitting, tech debt principles, flaky test resolution, pact contract testing, playwright visual fixtures, evaluation harness.
      - `skills/security/`: Agent guard, incident response, OWASP ASVS verification, SAST code scanner, SBOM generation, zero-trust identity.
-     - `skills/workflow/`: Engineering loop, career search, enterprise business, prompt engineering, research & productivity.
+     - `skills/ai-engineering/`: Retrieval, agent graphs, evaluations, and tracing.
+     - `skills/business/`: Business lifecycle, meetings, negotiation, and spreadsheets.
+     - `skills/career/`: Job search suite and cover letters.
+     - `skills/data/`: Checking data analyses.
+     - `skills/content/`: Writing rules, content suite, and drafting.
+     - `skills/prompting/`: Prompt writing, audits, and skill authoring.
+     - `skills/research/`: Research, project wiki, and investment research suite.
+     - `skills/workflow/`: Development suites, planning, handoffs, and git work.
 4. **Adapter and Transpiler Layer (`adapters/`):**
    - Transpiles unified definitions into target file formats using deterministic templates and regex-safe parsing.
 5. **Safety and Storage Layer (`.sauron/`):**

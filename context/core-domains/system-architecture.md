@@ -1,6 +1,6 @@
 # ARCHITECTURE — Technical Architecture & Component Boundaries
 
-> **Purpose:** Document high-level system topology, service boundaries, technology stack selections, data flow lifecycles, and cross-cutting architectural invariants so engineering decisions preserve system integrity. Tier-3 template — fill it in for your project.
+> **Purpose:** Define high-level topology, service and domain boundaries, technology choices, module rules, and architectural invariants. Keep scenario-level component interactions and detailed workflow sequences in system-design.md. Tier-3 template. Fill it in for your project.
 
 _Last updated: [DATE]_
 
@@ -70,9 +70,9 @@ src/
 
 ---
 
-## 4. Cross-Cutting Pipelines & Request Flow
+## 4. High-Level Pipeline Summary
 
-Standardized lifecycle for incoming requests, data mutations, and outgoing responses.
+Summarize the system-level path for one representative interaction. Put detailed workflow sequences, state transitions, and failure or recovery paths in system-design.md.
 
 ```mermaid
 sequenceDiagram

@@ -99,7 +99,7 @@ describe("Scripted arrow picker", () => {
       ["Pick departments", down.repeat(backendIndex) + " \r"],
       ["Pick skills in backend", "\u007f"],
       ["Pick departments", "\r"],
-      ["Pick skills in backend", (down + " ").repeat(choices.length - 1) + "\r"],
+      ["Pick skills in backend", " \r"],
       ["Continue skill selection?", "\r"],
       ["Write these files?", "\r"],
     ];

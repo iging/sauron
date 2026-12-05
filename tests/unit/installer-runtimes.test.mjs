@@ -25,12 +25,28 @@ import {
 const ROOT = path.resolve(".");
 const FELLOWSHIP = 9;
 const BUNDLED_COMMANDS = 114;
+const SCHEMA = "schema/sauron.schema.json";
+
+/**
+ * Every plan installs the config schema. These tests count only subagents and commands.
+ * @param {{ relativePath: string, content: string }[]} list
+ */
+const withoutSchema = (list) => list.filter((o) => o.relativePath !== SCHEMA);
+
+/** @param {string} root */
+const copySchema = (root) => {
+  const rel = "config/schema/sauron.schema.json";
+  fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, rel), path.join(root, rel));
+};
 
 /** @param {string[]} runtimes @param {object} [extra] */
 const outputs = (runtimes, extra = {}) =>
-  buildInstallOutputs(
-    ROOT,
-    resolvePlan({ runtimes, skills: "none", ...extra }),
+  withoutSchema(
+    buildInstallOutputs(
+      ROOT,
+      resolvePlan({ runtimes, skills: "none", ...extra }),
+    ),
   );
 
 /** @param {{ relativePath: string }[]} list @param {string} dir */
@@ -42,6 +58,17 @@ const contentOf = (list, rel) =>
   list.find((o) => o.relativePath === rel)?.content ?? "";
 
 describe("Native subagent and command install", () => {
+  it("installs the config schema even when nothing else is selected", () => {
+    const list = buildInstallOutputs(
+      ROOT,
+      resolvePlan({ runtimes: ["cursor"], skills: "none" }),
+    );
+    assert.deepEqual(
+      list.map((o) => o.relativePath),
+      [SCHEMA],
+    );
+  });
+
   it("every native runtime has an install target", () => {
     assert.deepEqual(
       Object.keys(NATIVE_TARGETS).sort(),
@@ -205,6 +232,7 @@ describe("Skill and command name collisions", () => {
       path.join(os.tmpdir(), "sauron-alias-collision-"),
     );
     try {
+      copySchema(root);
       fs.mkdirSync(path.join(root, "commands"), { recursive: true });
       fs.mkdirSync(path.join(root, "skills/workflow/caveman"), {
         recursive: true,

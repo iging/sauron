@@ -35,8 +35,8 @@ Invoke Pippin when:
 
 Pippin commands these exploratory skills:
 
-- `radon-mcp`: MCP tool integration suite covering log inspection, component trees, screenshot capture, and documentation querying.
-- `failure-triage`: Investigates complex, non-deterministic bugs and build failures.
+- `debug-react-native-with-radon`: MCP tool integration suite covering log inspection, component trees, screenshot capture, and documentation querying.
+- `triage-build-failure`: Investigates complex, non-deterministic bugs and build failures.
 
 ---
 

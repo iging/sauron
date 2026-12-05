@@ -20,8 +20,11 @@
     "docs",
     "!docs/handoffs",
     "!docs/sauron-second-brain",
+    "!docs/audits",
     "commands",
-    "scripts"
+    "scripts",
+    "!scripts/skills/apply-rename-map.mjs",
+    "!scripts/skills/rename-map.json"
   ],
   "scripts": {
     "build": "tsc",

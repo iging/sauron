@@ -1,8 +1,8 @@
 /// <reference types="node" />
 /**
  * @fileoverview Builds the extra files `sauron init` installs beyond the runtime
- * instruction files: skills, subagents, and slash commands. Reads Sauron's bundled
- * assets; never writes. Every output is written later through ConflictManager.
+ * instruction files: the config schema, skills, subagents, and slash commands. Reads
+ * Sauron's bundled assets; never writes. Every output is written later through ConflictManager.
  */
 
 import * as fs from "node:fs";
@@ -466,8 +466,8 @@ export function commandRetirements(
 }
 
 /**
- * Builds every extra file for a plan: shared skills, Claude Code's skill copy, and the
- * subagents and slash commands of each runtime in `plan.nativeRuntimes`.
+ * Builds every extra file for a plan: the local config schema, shared skills, Claude
+ * Code's skill copy, and the subagents and slash commands of each runtime.
  */
 export function buildInstallOutputs(
   sauronRoot: string,
@@ -475,6 +475,15 @@ export function buildInstallOutputs(
   context: Readonly<AgentContext> = DEFAULT_AGENT_CONTEXT,
 ): InstallOutput[] {
   const outputs: InstallOutput[] = [];
+
+  outputs.push({
+    relativePath: "schema/sauron.schema.json",
+    content: fs.readFileSync(
+      path.join(sauronRoot, "config/schema/sauron.schema.json"),
+      "utf8",
+    ),
+    raw: true,
+  });
 
   // Skills: shared copy for every runtime, plus Claude Code's own folder.
   const catalog = listSkills(sauronRoot, listDepartments(sauronRoot));

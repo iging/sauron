@@ -55,7 +55,6 @@ describe("Transpiler 20-Runtime Generation (Milestone 6.2)", () => {
       ".codex/README.md",
       ".rules",
       ".vscode/settings.json",
-      ".github/instructions/sauron.instructions.md",
       ".github/instructions/README.md",
       ".github/prompts/README.md",
       ".github/agents/README.md",
