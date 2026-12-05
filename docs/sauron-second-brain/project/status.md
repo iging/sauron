@@ -5,8 +5,8 @@ Updated: 2026-12-05. Current sources: [[phase-1-11-review]] and [[open-items]].
 ## Current work
 
 - 2026-12-05: the skills rename, user-owned instruction files, and new skills are
-  committed on refactor/skill-catalog-rename, not yet released. Build, typecheck, doc check, and
-  394 tests pass. A major release (5.0.0) is recommended and waits for approval.
+  merged to main and prepared as 5.0.0. Build, typecheck, doc check, and
+  394 tests pass. Check the npm registry for the publish state.
 - The 4.0.0 candidate and exact npm tarball pass build, typecheck, doc gates, 373 tests,
   and installed CLI smoke. npm latest is 4.0.0. Registry integrity matches the tested tarball.
   Fresh npm install and status pass after cached 404 expiry. GitHub tag v4.0.0 is live.

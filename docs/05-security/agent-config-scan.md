@@ -1,6 +1,6 @@
 # Review Agent Configuration
 
-Unreleased 4.0.0 command. Use a launcher from this checkout or a packed development build.
+Available since 4.0.0.
 
 ```sh
 sauron scan

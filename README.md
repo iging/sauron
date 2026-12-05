@@ -103,14 +103,14 @@ unchanged Sauron files with `sauron uninstall --yes`. See
 [Install Lifecycle](./docs/01-getting-started/install-lifecycle.md).
 
 Interactive Custom setup can [pick individual skills](./docs/01-getting-started/skill-picker.md)
-inside each department. New departments start fully checked. Revisit choices before confirming.
+inside each department. Newly opened departments start with nothing checked. Revisit choices before confirming.
 
 ### 2. Full Harness Synchronization (20 Runtimes & Fellowship)
 
-Codex and Copilot native agents are available in the unreleased 4.0.0 work.
+Codex and Copilot native agents are available since 4.0.0.
 See the [native agent guide](docs/02-fellowship-agents/codex-copilot-agents.md) for formats and limits.
 
-`init` asks a few questions (Recommended or Custom: runtimes, subagents, skills, Caveman tier), shows a plan, and writes nothing until you confirm. It generates the shared `AGENTS.md` core plus native files for the runtimes you pick (`CLAUDE.md` + `.claude/`, `.cursor/rules/`, `.windsurf/rules/`, `.cline/rules/`, and more), and merges into files you already have instead of replacing them:
+`init` asks a few questions (Recommended or Custom: runtimes, subagents, skills, Caveman tier), shows a plan, and writes nothing until you confirm. It generates the shared `AGENTS.md` core plus native files for the runtimes you pick (`CLAUDE.md` + `.claude/`, `.cursor/rules/`, `.windsurf/rules/`, `.cline/rules/`, and more), and keeps the instruction files you already have instead of replacing them:
 
 ```bash
 # Using NPX (zero-install, recommended)
@@ -131,7 +131,7 @@ git clone https://github.com/iging/sauron.git
 cd sauron && npm install && npm run build
 ```
 
-#### Persistent Project Memory (Unreleased 4.0.0)
+#### Persistent Project Memory
 
 Create a portable second brain from your project directory using the development launcher:
 
@@ -145,7 +145,7 @@ The starter includes a small startup read set, index, append-only log, status, o
 lessons. Every existing destination stays untouched. The vault survives runtime uninstall.
 See the [memory guide](docs/01-getting-started/memory-init.md) for paths, persistence, and limits.
 
-#### Agent Configuration Review (Unreleased 4.0.0)
+#### Agent Configuration Review
 
 ```sh
 sauron scan --json

@@ -7,7 +7,7 @@
 
 set -euo pipefail
 
-VERSION="4.0.0"
+VERSION="5.0.0"
 INSTALL_DIR="${HOME}/.local/bin"
 SAURON_HOME="${HOME}/.sauron"
 

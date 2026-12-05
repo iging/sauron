@@ -4,6 +4,8 @@ Notable changes to Sauron. Versions follow [Semantic Versioning](https://semver.
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-05
+
 ### Added
 
 - A `data` department with `check-data-analysis`.
@@ -41,8 +43,13 @@ Notable changes to Sauron. Versions follow [Semantic Versioning](https://semver.
 
 - Four duplicate prompt skills. The guide lists their replacements.
 
+### Dependencies
+
+- `@clack/prompts` 1.9.0 and `@types/node` 26.6.11.
+
 ### Fixed
 
+- `init` and `sync` install `schema/sauron.schema.json` so editors can validate the config.
 - The skill picker starts a newly opened department with nothing checked. Saved choices stay
   checked.
 - Skill search matches plural verbs such as "crashes", reads router tables, and skips

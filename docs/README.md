@@ -1,6 +1,6 @@
 # Sauron Documentation Portal
 
-> Universal AI Agent Harness for 20 runtimes. Upcoming 4.0.0 documentation. Package version stays 3.2.0 until release.
+> Universal AI Agent Harness for 20 runtimes. Documentation for 5.0.0.
 
 Welcome to the Sauron documentation portal. This directory provides complete, structured guides covering the Sauron architecture, Fellowship sub-agents, skill ecosystem, runtime adapters, token conservation engine, and safety mechanisms.
 

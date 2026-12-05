@@ -1,6 +1,6 @@
 # Quickstart Guide
 
-This guide applies to Sauron 4.0.0.
+This guide applies to Sauron 5.0.0.
 
 ## Prerequisites
 

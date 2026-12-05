@@ -1,7 +1,6 @@
 # Create Project Memory
 
-Available in the unreleased 4.0.0 work. Use a launcher from this checkout or a packed development
-build until release. Run the command from the project that should own the vault.
+Available since 4.0.0. Run the command from the project that should own the vault.
 
 ```sh
 sauron memory init --dry-run
