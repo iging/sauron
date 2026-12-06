@@ -4,6 +4,9 @@ Updated: 2026-12-05. Current sources: [[phase-1-11-review]] and [[open-items]].
 
 ## Current work
 
+- 2026-12-05: sauron-ai 5.0.0 is published. After it, the context skills moved to a flat
+  docs/context/ in the user's project (uncommitted, breaking). The context/ files stay as their
+  basis and now ship with the package.
 - 2026-12-05: the skills rename, user-owned instruction files, and new skills are
   merged to main and prepared as 5.0.0. Build, typecheck, doc check, and
   394 tests pass. Check the npm registry for the publish state.

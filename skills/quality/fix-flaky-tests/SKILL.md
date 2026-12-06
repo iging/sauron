@@ -22,7 +22,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why quarantine beats deletion (signal preserved while noise contained, rejected silent test removal), why event predicates beat sleep timers (determinism under load, rejected timing hope), and why 100-run proof beats single green runs.
 - **Authority:** Tier-5 normative skill for `skills/quality/fix-flaky-tests/`. Owns flake diagnosis guidance.
 - **Must not define:** Production business domain logic.
-- **Normative base:** `core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `context/core-domains/testing-strategy.md`.
+- **Normative base:** `core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `docs/context/testing-strategy.md`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-18 (timing leaks), AP-26 (no scope boundary), and AP-28 (no stop condition).
 
 ## 1. Intent (9 Dimensions)

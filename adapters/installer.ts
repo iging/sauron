@@ -116,9 +116,18 @@ function listFiles(root: string, rel = ""): string[] {
   return files;
 }
 
+/** Skills whose basis files live in the repository's `context/` folder. */
+const BASIS_FOLDERS: Readonly<Record<string, string>> = Object.freeze({
+  "define-core-domains": "core-domains",
+  "define-enterprise-context": "software-engineering",
+  "engineering-loop-suite": "engineering-loop",
+});
+
 /**
  * Builds verbatim outputs for every file of one skill folder, once per base
- * directory (for example `.agents/skills` and `.claude/skills`).
+ * directory (for example `.agents/skills` and `.claude/skills`). A skill with
+ * basis files also gets them under `references/<folder>/`. A missing basis
+ * folder fails the install.
  */
 export function skillFileOutputs(
   skillDir: string,
@@ -126,16 +135,30 @@ export function skillFileOutputs(
   baseDirs: readonly string[],
 ): InstallOutput[] {
   const outputs: InstallOutput[] = [];
+  const sources: { dir: string; prefix: string }[] = [
+    { dir: skillDir, prefix: "" },
+  ];
+  const basis = BASIS_FOLDERS[skillName];
 
-  for (const file of listFiles(skillDir)) {
-    const content = fs.readFileSync(path.join(skillDir, file), "utf8");
+  if (basis) {
+    // skillDir is <sauronRoot>/skills/<department>/<skill>.
+    sources.push({
+      dir: path.resolve(skillDir, "../../..", "context", basis),
+      prefix: `references/${basis}/`,
+    });
+  }
 
-    for (const base of baseDirs) {
-      outputs.push({
-        relativePath: `${base}/${skillName}/${file}`,
-        content,
-        raw: true,
-      });
+  for (const { dir, prefix } of sources) {
+    for (const file of listFiles(dir)) {
+      const content = fs.readFileSync(path.join(dir, file), "utf8");
+
+      for (const base of baseDirs) {
+        outputs.push({
+          relativePath: `${base}/${skillName}/${prefix}${file}`,
+          content,
+          raw: true,
+        });
+      }
     }
   }
 

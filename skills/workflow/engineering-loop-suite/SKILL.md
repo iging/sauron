@@ -19,19 +19,19 @@ antiPatternsPrevented:
 - **Role:** Pipeline Builder. Owns staged engineering topology with blueprint-first sequencing.
 - **Role source:** Appendix A of `skills/_template/skill-name/SKILL.md` (Pipeline Builder).
 - **Seniority bar:** Staff (Appendix B). Records why blueprint-first sequencing beats code-first speed (uninspected code compounds drift, rejected direct implementation) and why stage gates precede every handoff.
-- **Authority:** Normative group orchestrator for `skills/workflow/engineering-loop-suite/`. Manages execution lifecycle and context generation from templates in `context/engineering-loop/`.
+- **Authority:** Normative group orchestrator for the five stage skills. Manages execution lifecycle and context generation from templates in `references/engineering-loop/`.
 - **Must not define:** Direct implementation code or individual stage rules; delegates execution sequentially to loop sub-skills.
-- **Normative base:** `core/fellowship/frodo.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and templates in `context/engineering-loop/`.
+- **Normative base:** `core/fellowship/frodo.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, basis files in `references/engineering-loop/`, and [the output contract](references/output-contract.md).
 
 ## 1. Intent (9 Dimensions)
 
 | #   | Dimension        | Value                                                                                                                                            |
 | --- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | Task             | Sequence and dispatch engineering requests across the 5 stages of the engineering loop into `projects/<project-name>/context/engineering-loop/`. |
+| 1   | Task             | Sequence and dispatch engineering requests across the 5 stages of the engineering loop into `docs/context/`. |
 | 2   | Target Tool      | Any agent runtime: Claude Code, Cursor, Copilot, Windsurf, Kiro, Cline, raw API.                                                                 |
 | 3   | Output Format    | Structured routing decision and execution handoff to stage sub-skills, saving artifacts in project-scoped context folder.                        |
 | 4   | Constraints      | Router executes no stage tasks directly. Always enforce pre-coding blueprinting before execution. Zero root clutter.                             |
-| 5   | Input            | User feature request, UI specification, code change, or failure diagnosis task; native templates from `context/engineering-loop/`.               |
+| 5   | Input            | User feature request, UI specification, code change, or failure diagnosis task; native templates from `references/engineering-loop/`.               |
 | 6   | Context          | Prevents architectural drift, uninspected code, root sprawl, and unrecoverable session states (AP-1, AP-4, AP-18, AP-26, AP-42, AP-44).          |
 | 7   | Audience         | Autonomous developer agents and software engineers.                                                                                              |
 | 8   | Success Criteria | Clean transitions between stages with explicit developer confirmation and isolated project context artifacts.                                    |
@@ -41,11 +41,11 @@ antiPatternsPrevented:
 
 | Stage   | Name               | Trigger                                              | Target Skill File Path                                         |
 | ------- | ------------------ | ---------------------------------------------------- | -------------------------------------------------------------- |
-| Stage 1 | Blueprint Session  | Feature planning, pre-coding architectural alignment | `skills/workflow/engineering-loop-suite/plan-blueprint/SKILL.md`  |
-| Stage 2 | UI Snapshot Tokens | Visual design translation, UI token extraction       | `skills/workflow/engineering-loop-suite/extract-ui-tokens/SKILL.md` |
-| Stage 3 | Code Inspection    | Code audit against blueprint, quality review         | `skills/workflow/engineering-loop-suite/inspect-new-code/SKILL.md`    |
-| Stage 4 | Context Checkpoint | Long-running session state save and restore          | `skills/workflow/engineering-loop-suite/save-session-context/SKILL.md` |
-| Stage 5 | Failure Triage     | Build failures, runtime error diagnosis, flaky tests | `skills/workflow/engineering-loop-suite/triage-build-failure/SKILL.md`     |
+| Stage 1 | Blueprint Session  | Feature planning, pre-coding architectural alignment | `plan-blueprint/SKILL.md`  |
+| Stage 2 | UI Snapshot Tokens | Visual design translation, UI token extraction       | `extract-ui-tokens/SKILL.md` |
+| Stage 3 | Code Inspection    | Code audit against blueprint, quality review         | `inspect-new-code/SKILL.md`    |
+| Stage 4 | Context Checkpoint | Long-running session state save and restore          | `save-session-context/SKILL.md` |
+| Stage 5 | Failure Triage     | Build failures, runtime error diagnosis, flaky tests | `triage-build-failure/SKILL.md`     |
 
 ## 3. Execution Workflow
 

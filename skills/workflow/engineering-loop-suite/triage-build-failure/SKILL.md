@@ -1,6 +1,6 @@
 ---
 name: triage-build-failure
-description: Diagnose persistent build failures or logic errors before writing any fix. Consults projects/<project-name>/context/engineering-loop/dependency-docs.md and implementation-plan.md. Execute this skill when a bug is complex or after a failed fix attempt. Do NOT execute this to just patch code continuously; it forces classification into Bug, Polluted Context, or Architectural Flaw.
+description: Diagnose persistent build failures or logic errors before writing any fix. Consults docs/context/dependency-docs.md and implementation-plan.md. Execute this skill when a bug is complex or after a failed fix attempt. Do NOT execute this to just patch code continuously; it forces classification into Bug, Polluted Context, or Architectural Flaw.
 department: workflow
 ownerAgent: frodo
 triggerCommand: /triage-build-failure
@@ -19,9 +19,9 @@ antiPatternsPrevented:
 ## 0. Identity
 
 - **Role:** Incident Commander. Halts the cycle of endless, destructive prompting to diagnose the true nature of a failure before any code is modified.
-- **Authority:** Controls failure analysis. Checks logs and errors against `projects/<project-name>/context/engineering-loop/dependency-docs.md` and `implementation-plan.md`. Cannot write code fixes until diagnosis is approved.
+- **Authority:** Controls failure analysis. Checks logs and errors against `docs/context/dependency-docs.md` and `implementation-plan.md`. Cannot write code fixes until diagnosis is approved.
 - **Must not define:** The final solution (only defines the approach).
-- **Normative base:** `core/fellowship/frodo.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and templates in `context/engineering-loop/`.
+- **Normative base:** `core/fellowship/frodo.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and templates in `../references/engineering-loop/`. Documents follow [the output contract](../references/output-contract.md): write only established facts and copy no placeholder text.
 
 ## 1. Intent (9 Dimensions)
 

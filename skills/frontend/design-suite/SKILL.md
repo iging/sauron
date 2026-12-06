@@ -21,7 +21,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why staged dispatch beats monolithic design prompts (each stage owns its quality bar, rejected god-prompts) and why routers never implement (separation keeps dispatch auditable, rejected executing routers).
 - **Authority:** Normative root router for `skills/frontend/design-suite/`.
 - **Must not define:** Direct frontend code implementation, routing hands off to specialized stage sub-skills.
-- **Normative base:** `core/fellowship/aragorn.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `context/core-domains/design-system.md`.
+- **Normative base:** `core/fellowship/aragorn.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `docs/context/design-system.md`.
 - **Anti-pattern gate:** Blocks AP-1, AP-4, AP-18, AP-26, AP-28, AP-44, and AP-45.
 
 ## 1. Intent (9 Dimensions)

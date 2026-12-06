@@ -1,6 +1,6 @@
 ---
 name: define-core-domains
-description: Act as Principal Systems Architect and Product Manager to translate a founder's initial brain dump into production-ready project core domain files within a project-scoped context directory (for example projects/<project-name>/context/core-domains/). Execute this skill when the user provides an unstructured project idea or asks to establish project foundation specs, PRD, architecture, schemas, and task breakdown.
+description: "Turn a project idea or brain dump into accurate foundation documents in the project's own docs/context folder: requirements, architecture, domain and data model, and only what else the project needs, with nothing invented. Use when: Here is my idea / Define core domains or project foundation specs / Write the PRD, architecture, schema, and task breakdown."
 department: architecture
 ownerAgent: gandalf
 triggerCommand: /define-core-domains
@@ -21,150 +21,111 @@ antiPatternsPrevented:
 
 ## 0. Identity
 
-- **Role:** Master Planner. Owns decomposition of raw ideas into sequenced domain specifications with approval gates.
+- **Role:** Master Planner. Owns the path from a raw idea to approved foundation documents.
 - **Role source:** Appendix A of `skills/_template/skill-name/SKILL.md` (Master Planner).
-- **Seniority bar:** Staff (Appendix B). Records why interview-first grounding beats code-first speed (unbuilt wrong things cost more, rejected premature implementation) and why scoped domains precede architecture.
-- **Authority:** Owns the project core domain foundation workflow. Populates structured domain files from native templates under `context/core-domains/`. Cannot mutate global rules or framework core outside the target project folder.
-- **Must not define:** Direct implementation code; IDE loading adapters (`runtime/`); global rule configurations (`rules/`).
-- **Normative base:** `core/fellowship/gandalf.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and directory templates in `context/core-domains/`.
-- **Anti-pattern gate:** No step may trigger AP-1 (vague task), AP-3 (no success criteria), AP-26 (no scope boundary), AP-28 (no stop condition), AP-44 (unlocked filesystem), or AP-45 (no human review trigger). Never write to `context/core-domains/` before ambiguity is destroyed.
+- **Seniority bar:** Staff (Appendix B). Asks before writing because a wrong document is copied into every later decision.
+- **Authority:** Creates and updates documents in `docs/context/` of the user's project. Changes nothing else without approval.
+- **Must not define:** Application code, runtime adapters, or global rules.
+- **Normative base:** `core/fellowship/gandalf.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, [the output contract](references/output-contract.md), and the basis files in `references/core-domains/` (`context/core-domains/` in the Sauron repository).
+- **Anti-pattern gate:** Blocks vague tasks, missing success criteria, missing scope boundaries, and writing without human review.
 
 ## 1. Intent (9 Dimensions)
 
-| #   | Dimension        | Value                                                                                                                                                            |
-| --- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Task             | Convert a brain dump into structured domain specifications in `projects/<project-name>/context/core-domains/` using native Sauron core domain templates.         |
-| 2   | Target Tool      | Any agent runtime reading markdown skills: Claude Code, Cursor, Copilot, Windsurf, Kiro, Cline, raw API.                                                         |
-| 3   | Output Format    | Clean markdown domain files generated in a dedicated project directory, written in Spartan voice. Summary in chat; never dump entire file texts into chat.       |
-| 4   | Constraints      | Never write before the 3-round interview completes. Store files in a dedicated project folder (`projects/<project-name>/context/core-domains/`). No root sprawl. |
-| 5   | Input            | User's initial idea or brain dump; project name; native templates from `context/core-domains/`.                                                                  |
-| 6   | Context          | Prevents ambiguity-driven hallucination, scope creep, and unorganized project workspace sprawl (AP-1, AP-12, AP-26, AP-42).                                      |
-| 7   | Audience         | The project creator/founder (approval gate) and downstream engineering fellowship agents building the application.                                               |
-| 8   | Success Criteria | All ambiguity resolved via 3-round interview; project folder created; core domain files populated; user approves the summary.                                    |
-| 9   | Examples         | See Section 10.                                                                                                                                                  |
+| #   | Dimension        | Value                                                                              |
+| --- | ---------------- | ---------------------------------------------------------------------------------- |
+| 1   | Task             | Turn an idea into foundation documents that state only what is established.         |
+| 2   | Target Tool      | Any agent runtime that reads Markdown skills.                                      |
+| 3   | Output Format    | Topic files in `docs/context/` and a short summary in chat.                        |
+| 4   | Constraints      | No invented facts, placeholders, or unneeded sections. Approval before writing.    |
+| 5   | Input            | The user's idea, answers, and any existing project files.                          |
+| 6   | Context          | Later work treats these documents as the source of truth.                          |
+| 7   | Audience         | The project owner and the agents who build the product.                            |
+| 8   | Success Criteria | Every statement has a source, open points are listed, and the owner approves.      |
+| 9   | Examples         | See Section 10.                                                                    |
 
 ## 2. Trigger Matrix
 
-| Trigger                                                                 | Fire? | Notes                                                   |
-| ----------------------------------------------------------------------- | ----- | ------------------------------------------------------- |
-| "Here is my idea: [brain dump]"                                         | YES   | Core trigger.                                           |
-| "Establish the project foundation / define core domains / PRD / schema" | YES   | Core trigger.                                           |
-| "Turn this idea into a buildable project specification"                 | YES   | Core trigger.                                           |
-| `/define-core-domains` or `/define-foundation`                          | YES   | Core trigger.                                           |
-| Incremental feature work on an existing project                         | NO    | Route to feature planning / implementation skills.      |
-| "Design the UI mockups / aesthetic tuning"                              | NO    | Route to `skills/frontend/design-suite/SKILL.md`. |
+| Trigger                                                    | Fire? | Notes                                         |
+| ---------------------------------------------------------- | ----- | --------------------------------------------- |
+| "Here is my idea: [brain dump]"                            | YES   | Core trigger.                                 |
+| "Define core domains / project foundation / PRD / schema"  | YES   | Core trigger.                                 |
+| "Turn this idea into a buildable project specification"    | YES   | Core trigger.                                 |
+| `/define-core-domains` or `/define-foundation`             | YES   | Core trigger.                                 |
+| Feature work on a project that already has its documents   | NO    | Route to `engineering-loop-suite`.            |
+| Production hardening and enterprise standards              | NO    | Route to `define-enterprise-context`.         |
+| "Design the UI mockups"                                    | NO    | Route to `design-suite`.                      |
 
 ## 3. Execution Workflow
 
-### Step 1: Project Scope & Core Goal Extraction
+### Step 1: Read What Exists
 
-- **Action:** Request or confirm the target project name (kebab-case, for example `my-project`). Extract the core objective from the user's initial brain dump. Restate the goal in one sentence and present it for confirmation.
-- **Input:** User initial prompt and project name.
-- **Stop Condition:** If no project name is provided or the objective is incoherent, stop and ask the user to clarify.
-- **Validation:** Target project directory established (`projects/<project-name>/context/core-domains/`) and one-sentence goal confirmed.
+- **Action:** Read the [output contract](references/output-contract.md). Confirm the project root. Read `docs/context/`, instruction files, manifests, and relevant code. Report older context locations.
+- **Input:** The user's message and the workspace.
+- **Stop Condition:** Ask which root to use when the workspace holds several projects.
+- **Validation:** Known facts are listed with their sources.
 
-### Step 2: The Grilling Phase (3-Round Interview)
+### Step 2: Fill the Gaps
 
-- **Action:** Execute the rigorous 3-round interview before drafting any specifications:
-  - **Round 1 (Goal and Scope):** Primary problem solved, target user persona, core features vs out-of-scope capabilities.
-  - **Round 2 (Constraints & Stack):** Tech stack preferences, database requirements, performance non-negotiables, external third-party API dependencies.
-  - **Round 3 (Boundaries & Metrics):** MVP vs V2 cutoff line, key metric definitions, release criteria, security and compliance constraints.
-- **Input:** Confirmed project goal and stack notes.
-- **Stop Condition:** If the user attempts to skip a round, refuse and complete the interview. If critical dimensions remain ambiguous, ask targeted follow-up questions.
-- **Validation:** All 3 interview rounds completed with zero unresolved ambiguities.
+- **Action:** Go through every basis file in `references/core-domains/`, decide which apply, and use the applicable ones to find missing facts. Follow the [interview protocol](references/interview-protocol.md).
+- **Input:** The known facts and the gaps.
+- **Stop Condition:** Wait after each batch of questions.
+- **Validation:** The files to be written have what they need, and the rest is listed as open.
 
-### Step 3: Project Folder Creation & Domain File Generation
+### Step 3: Agree the File List
 
-- **Action:** Ensure directory `projects/<project-name>/context/core-domains/` exists. Read corresponding templates from `context/core-domains/` and populate them with verified project facts:
-  - **Core Foundation Tier (Mandatory):**
-    - `product-requirements.md` - Target personas, MVP user stories, V2 scope boundaries, success metrics.
-    - `system-architecture.md` - System topology, component boundaries, layer isolation, tech stack.
-    - `system-design.md` - Runtime component responsibilities, trust boundaries, critical workflow sequences, and failure paths.
-      Generate it for cross-process or cross-service workflows, non-trivial trust boundaries,
-      asynchronous coordination, or external provider integrations. Otherwise omit it and record
-      the reason in the final review. Keep topology, ownership, stack, and module rules in
-      system-architecture.md. Reference contract and policy files instead of copying them.
-    - `database-schema.md` - Data models, entity relationships, fields, indexing constraints.
-    - `task-backlog.md` - Numbered, single-line executable implementation tasks tracing directly to MVP stories.
-    - `engineering-rules.md` - Non-negotiable technical invariants, testing thresholds, error handling standards.
-    - `design-system.md` - Visual tokens, typography hierarchy, responsive breakpoints, component states.
-    - `glossary.md` - Ubiquitous domain language, entity definitions, acronyms.
-  - **Extended & Operations Tier (As applicable):**
-    - `api-contracts.md`, `testing-strategy.md`, `security-policies.md`, `infrastructure-config.md`, `deployment-workflows.md`, etc.
-- **Input:** Interview answers; templates from `context/core-domains/`.
-- **Stop Condition:** If a required domain template is missing, report the missing template. If any task in `task-backlog.md` does not map to an MVP story in `product-requirements.md`, resolve the discrepancy.
-- **Validation:** All files written cleanly inside `projects/<project-name>/context/core-domains/`. Root directory remains uncluttered.
+- **Action:** Name each file to create or update (named by the contract's merge map), why this project needs it, which sections it will have, which basis files do not apply, and what stays open.
+- **Input:** The gathered facts.
+- **Stop Condition:** Wait for approval before writing.
+- **Validation:** No file or section is on the list without evidence.
 
-### Step 4: Automatic Folder Structure Proposal
+### Step 4: Write the Documents
 
-- **Action:** Automatically run skills/architecture/propose-folder-structure/SKILL.md after the domain files are ready. Reuse the confirmed context, product stage, team size and ownership, app surfaces, domain language, and stack. Include these decision inputs in the existing interview rounds rather than guessing them at the end.
-- **Input:** Generated project context and its existing core-domains documentation directory.
-- **Stop Condition:** Ask a targeted clarification only when a missing fact changes the proposed pattern. Never create application folders, source files, or move existing files. The no src/ rule remains in force.
-- **Validation:** Write only projects/<project-name>/context/core-domains/folder-structure.md. The tree is a proposal with reasons, alternatives, and a brownfield adoption path when needed. Include it in the final review.
+- **Action:** Write the approved files into `docs/context/` following the contract, and update `docs/context/README.md`.
+- **Input:** The approved list.
+- **Stop Condition:** Ask before replacing or removing existing content.
+- **Validation:** No placeholders, empty sections, or unsourced statements. Each file ends with its sources.
 
-### Step 5: Final Review & Approval
+### Step 5: Automatic Folder Structure Proposal
 
-- **Action:** Present a concise summary of the generated project context files and request human approval. Output file paths and structural bullet points; do not flood chat with raw file dumps.
-- **Input:** Generated files under `projects/<project-name>/context/core-domains/`.
-- **Stop Condition:** If the user requests modifications, adjust the specific domain files and re-present.
-- **Validation:** Human approval recorded before skill completes.
+- **Action:** Run [propose-folder-structure](../propose-folder-structure/SKILL.md) when the product will have application code and its stack is established. Pass the confirmed facts.
+- **Input:** The documents in `docs/context/`.
+- **Stop Condition:** Ask only when a missing fact changes the proposed layout. The no src/ rule remains in force: create no application folders or source files.
+- **Validation:** Only `docs/context/folder-structure.md` is written. When the step does not apply or the skill is not installed, say so in the review.
+
+### Step 6: Final Review and Approval
+
+- **Action:** List the files, the main points, and the open questions. Offer the one-line pointer for `AGENTS.md`.
+- **Input:** The written files.
+- **Stop Condition:** Adjust and present again when the user asks for changes.
+- **Validation:** Approval is recorded.
 
 ## 4. Output Specification
 
 ```markdown
-# Core Domains Summary: [project-name]
+# Foundation Summary: [project]
 
-Target Path: projects/[project-name]/context/core-domains/
-
-## product-requirements.md
-
-- MVP Stories: [count] | V2 Stories: [count] | Core Metrics: [list]
-
-## system-architecture.md
-
-## system-design.md (when applicable)
-
-- Components: [runtime components and owners] | Critical workflows: [MVP story or task IDs]
-
-- Stack: [frontend, backend, database] | Topology: [monolith/microservices/serverless]
-
-## database-schema.md
-
-- Entities: [count] | Primary relations: [summary]
-
-## task-backlog.md
-
-- Total Executable Tasks: [count] | Traced to MVP: 100%
-
-## Additional Domain Files Generated:
-
-- engineering-rules.md, design-system.md, glossary.md, [api-contracts.md...]
-- folder-structure.md: chosen pattern, annotated tree, reasons, alternatives, and brownfield adoption path when needed. Proposed application paths are text only.
+- **Location:** docs/context/
+- **Written:** [file and what it records]
+- **Not written:** [topic and why it does not apply]
+- **Open questions:** [question and the file that needs it]
 ```
 
 ## 5. Validation Gate
 
-Run before declaring completion:
-
-- [ ] Dedicated project directory created (`projects/<project-name>/context/core-domains/`).
-- [ ] 3-round interview completed without skipped rounds.
-- [ ] All generated domain files populate native templates from `context/core-domains/`.
-- [ ] Generate system-design.md when its complexity criteria apply. If omitted, record why.
-      Keep it aligned with system-architecture.md and the owning API, database, security, state,
-      error, telemetry, performance, and deployment files.
-- [ ] Every line item in `task-backlog.md` traces to an MVP story in `product-requirements.md`.
-- [ ] Zero uncontained file sprawl in repository root.
-- [ ] Automatic folder-structure-advisor step writes the proposal only, without application scaffolding or moves.
+- [ ] Existing files and manifests were read before the first question.
+- [ ] Every statement traces to the user, a project file, or the code.
+- [ ] Only files and sections with real content exist.
+- [ ] All files are directly inside `docs/context/`.
+- [ ] Open points are listed, not guessed.
 - [ ] User approval recorded.
 
 ## 6. Anti-Triggers and Calibration
 
-- **Under-execution threshold:** Writing domain files before completing the 3 interview rounds, dumping files directly in the root without a project folder, or using generic unstructured markdown.
-- **Over-execution threshold:** Generating application source code (`src/`) or UI components during the domain definition phase.
-- **Calibration default:** Keep domain files strictly scoped within the target project's context directory.
+- **Under-execution threshold:** Writing from an idea without confirming what is missing.
+- **Over-execution threshold:** Producing a full document set for a small idea, or writing code.
+- **Calibration default:** Fewer accurate files over many thin ones.
 
 ## 10. Examples
 
-**Input:** "Turn this idea into core domains: a real-time multiplayer whiteboard app called colab-canvas."
-
-**Output:** Creates `projects/colab-canvas/context/core-domains/` containing `product-requirements.md`, `system-architecture.md`, `system-design.md`, `database-schema.md`, `task-backlog.md`, `engineering-rules.md`, `design-system.md`, and `glossary.md` derived from `context/core-domains/` templates.
+**Input:** "I want a command line tool that renames my photos by date."
+**Output:** A few questions about file types and conflicts, then `product-requirements.md`, a short `architecture.md`, and the index. No data model, API, or design system.

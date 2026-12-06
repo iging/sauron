@@ -1,6 +1,6 @@
 ---
 name: extract-ui-tokens
-description: "Extract core visual tokens (colors, padding, radii) from a built component and record them in projects/<project-name>/context/engineering-loop/design-tokens.md and ui-component-registry.md so future components perfectly match the project's visual identity. Run this immediately after building any frontend component. Do NOT execute on backend code. Use when: Run ui-snapshot on this component / Record these UI styles."
+description: "Extract core visual tokens (colors, padding, radii) from a built component and record them in docs/context/design-tokens.md and ui-component-registry.md so future components perfectly match the project's visual identity. Run this immediately after building any frontend component. Do NOT execute on backend code. Use when: Run ui-snapshot on this component / Record these UI styles."
 department: workflow
 ownerAgent: frodo
 triggerCommand: /extract-ui-tokens
@@ -19,9 +19,9 @@ antiPatternsPrevented:
 ## 0. Identity
 
 - **Role:** Design System Enforcer. Reads a newly built UI component, extracts visual properties, and updates project-scoped design token registries to maintain global consistency.
-- **Authority:** Controls the extraction of visual tokens. Updates `design-tokens.md`, `ui-component-registry.md`, and `ui-ux-rules.md` in `projects/<project-name>/context/engineering-loop/`. Cannot alter the component code.
+- **Authority:** Controls the extraction of visual tokens. Updates `design-tokens.md`, `ui-component-registry.md`, and `ui-ux-rules.md` in `docs/context/`. Cannot alter the component code.
 - **Must not define:** The underlying design philosophy, only enforces it.
-- **Normative base:** `core/fellowship/frodo.md`, `core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and templates in `context/engineering-loop/`.
+- **Normative base:** `core/fellowship/frodo.md`, `core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and templates in `../references/engineering-loop/`. Documents follow [the output contract](../references/output-contract.md): write only established facts and copy no placeholder text.
 
 ## 1. Intent (9 Dimensions)
 
@@ -29,7 +29,7 @@ antiPatternsPrevented:
 | --- | ---------------- | ----------------------------------------------------------------------------------------------------- |
 | 1   | Task             | Extract visual tokens from a UI component and update the design registry.                             |
 | 2   | Target Tool      | Any agent runtime.                                                                                    |
-| 3   | Output Format    | Appended entries in `projects/<project-name>/context/engineering-loop/design-tokens.md`.              |
+| 3   | Output Format    | Appended entries in `docs/context/design-tokens.md`.              |
 | 4   | Constraints      | Extract only visual tokens (colors, radii, spacing). Ignore structural tokens (flex, grid, position). |
 | 5   | Input            | Filepath to the newly built component; target project context folder.                                 |
 | 6   | Context          | Enforces UI consistency across isolated agent sessions without root directory clutter.                |
@@ -63,7 +63,7 @@ antiPatternsPrevented:
 
 ### Step 3: Registry Update
 
-- **Action:** Open `projects/<project-name>/context/engineering-loop/design-tokens.md` (derived from `context/engineering-loop/design-tokens.md`). Append the extracted tokens under a clear heading for the component type (for example, "Card", "Button") and update `ui-component-registry.md`.
+- **Action:** Open `docs/context/design-tokens.md` (derived from `../references/engineering-loop/design-tokens.md`). Append the extracted tokens under a clear heading for the component type (for example, "Card", "Button") and update `ui-component-registry.md`.
 - **Input:** Extracted tokens.
 - **Stop Condition:** None.
 - **Validation:** File is written successfully.
@@ -80,7 +80,7 @@ antiPatternsPrevented:
 ```markdown
 # Snapshot Complete
 
-Recorded the following tokens for **[Component Name]** into `projects/[project-name]/context/engineering-loop/design-tokens.md`:
+Recorded the following tokens for **[Component Name]** into `docs/context/design-tokens.md`:
 
 - Background: [token]
 - Border Radius: [token]
@@ -93,7 +93,7 @@ Future components of this type will adhere to these properties.
 
 - [ ] Target file was confirmed as UI code.
 - [ ] Only visual tokens (not structural) were extracted.
-- [ ] `projects/<project-name>/context/engineering-loop/design-tokens.md` was appended to, not overwritten entirely.
+- [ ] `docs/context/design-tokens.md` was appended to, not overwritten entirely.
 - [ ] Zero uncontained file sprawl in repository root.
 
 ## 6. Anti-Triggers and Calibration
@@ -104,4 +104,4 @@ Future components of this type will adhere to these properties.
 ## 10. Examples
 
 **Input:** "Snapshot `Button.tsx`"
-**Output:** Extracts `bg-blue-500`, `rounded-md`, `px-4 py-2` and appends to `DESIGN.md`.
+**Output:** Extracts `bg-blue-500`, `rounded-md`, `px-4 py-2` and appends to `docs/context/design-tokens.md`.

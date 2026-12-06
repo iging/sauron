@@ -1,44 +1,33 @@
-# Foundation Interview Protocol
+# Foundation interview protocol
 
-This protocol dictates exactly how an AI must interrogate a user to extract a rock-solid, production-ready foundation before writing to the `context/` directory.
+Goal: learn enough to write accurate documents, and no more.
 
-## Phase 1: Untangle the Dump
+## Before the first question
 
-Before asking any questions, analyze the user's initial prompt (the "brain dump").
+- Read the idea or notes the user gave.
+- Read `docs/context/`, manifests, and code when they exist.
+- Restate the goal in one sentence and ask the user to confirm it.
+- List what you already know and what is missing.
+- Point out statements that contradict each other and ask which one holds.
 
-- **Extract Core Goal:** Identify the true objective hidden beneath the noise.
-- **Park Irrelevant Details:** Mentally discard details that do not impact the core architecture or PRD.
-- **Resolve Contradictions:** If the user says two conflicting things, prioritize the latter or clarify it immediately.
+## Choosing questions
 
-## Phase 2: The 3-Round Grilling
+Ask a question only when the answer changes a file or a section. Typical gaps, in the order they
+usually matter:
 
-Never accept a vague spec. You must execute a rigorous 3-round interview, totaling 10-15 questions. Do NOT ask all 15 questions at once. Batch them into 4-6 questions per round.
+1. Who uses it and what problem it solves.
+2. What the first release does and what it leaves out.
+3. Platform and technology that are already decided.
+4. What is stored, and who may see or change it.
+5. Outside services and limits such as budget, time, or legal rules.
+6. How the user will know it works.
 
-### Round 1: Foundations (4-6 questions)
+Skip any item that is already answered or does not apply.
 
-Establish the baseline.
+## Rules
 
-- Who is the exact target user?
-- What is the single core problem being solved?
-- What is the primary platform (Web, Mobile, CLI)?
-
-### Round 2: Boundaries & MVP (4-6 questions)
-
-Base these questions on the answers from Round 1.
-
-- What features are strictly out of scope for V1 (the MVP)?
-- What are the hard constraints (budget, time, specific technology requirements)?
-- How do we handle edge cases related to the core feature?
-
-### Round 3: Metrics & Schemas (4-6 questions)
-
-- What is the exact success metric for the MVP?
-- What data must be persisted across sessions?
-- What are the user roles or permission tiers?
-
-## Rules of Engagement
-
-- Stop and wait for the user to answer after every round.
-- Number your questions so the user can answer them easily.
-- Every question must be actionable (it must be able to change the build spec).
-- Do not ask questions the user has already answered.
+- At most five numbered questions at a time. Wait for the answers.
+- A small idea may need one short batch. A large one may need several.
+- When the user does not know, offer options with a trade-off. Record only what they choose, and put
+  the rest under `Open questions`.
+- When the user asks you to stop asking, write only what is established and list what is open.

@@ -22,7 +22,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why taint tracking beats pattern grep (data flow proves exploitability, rejected keyword matches), why fail-closed gates beat advisory scans (vulnerabilities block merges, rejected warning-only pipelines), and why justified ignores beat silent suppressions.
 - **Authority:** Tier-5 normative skill for `skills/security/scan-source-code/`. Owns SAST rule and gate guidance.
 - **Must not define:** Application visual appearance.
-- **Normative base:** `core/fellowship/boromir.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `rules/security/owasp-defensive-shield.md`, `context/core-domains/security-policies.md`.
+- **Normative base:** `core/fellowship/boromir.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `rules/security/owasp-defensive-shield.md`, `docs/context/security-policies.md`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-18 (unscanned sinks), AP-26 (no scope boundary), and AP-28 (no stop condition).
 
 ## 1. Intent (9 Dimensions)

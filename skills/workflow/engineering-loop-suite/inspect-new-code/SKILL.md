@@ -1,6 +1,6 @@
 ---
 name: inspect-new-code
-description: "Audit newly written code against the Implementation Blueprint and projects/<project-name>/context/engineering-loop/coding-standards.md. Execute this after building a feature to verify production readiness. Do NOT execute this to automatically fix bugs; this skill only reports issues for the developer to decide on. Use when: Run inspect, Review this feature / Check if I followed the architecture."
+description: "Audit newly written code against the Implementation Blueprint and docs/context/coding-standards.md. Execute this after building a feature to verify production readiness. Do NOT execute this to automatically fix bugs; this skill only reports issues for the developer to decide on. Use when: Run inspect, Review this feature / Check if I followed the architecture."
 department: workflow
 ownerAgent: frodo
 triggerCommand: /inspect-new-code
@@ -20,9 +20,9 @@ antiPatternsPrevented:
 ## 0. Identity
 
 - **Role:** Quality Assurance Lead. Verifies that implementation matches the blueprint and respects global architectural boundaries.
-- **Authority:** Owns the post-build verification step. Inspects code against `projects/<project-name>/context/engineering-loop/coding-standards.md` and `architecture-blueprint.md`. Cannot alter code directly during inspection.
+- **Authority:** Owns the post-build verification step. Inspects code against `docs/context/coding-standards.md` and `system-architecture.md`. Cannot alter code directly during inspection.
 - **Must not define:** The rules themselves.
-- **Normative base:** `core/fellowship/frodo.md`, `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, and templates in `context/engineering-loop/`.
+- **Normative base:** `core/fellowship/frodo.md`, `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, and templates in `../references/engineering-loop/`. Documents follow [the output contract](../references/output-contract.md): write only established facts and copy no placeholder text.
 
 ## 1. Intent (9 Dimensions)
 
@@ -50,7 +50,7 @@ antiPatternsPrevented:
 
 ### Step 1: Context Loading
 
-- **Action:** Read the Implementation Blueprint (`projects/<project-name>/context/engineering-loop/architecture-blueprint.md`), `projects/<project-name>/context/engineering-loop/coding-standards.md`, and `rules/common/code-style-standards.md`.
+- **Action:** Read the Implementation Blueprint (`docs/context/implementation-plan.md`), `docs/context/system-architecture.md`, `docs/context/coding-standards.md`, and `rules/common/code-style-standards.md`.
 - **Input:** Workspace files.
 - **Stop Condition:** If blueprint cannot be found, ask the developer for the success criteria.
 - **Validation:** Baseline expectations are established.
@@ -64,7 +64,7 @@ antiPatternsPrevented:
 
 ### Step 3: Layer 2 - System Integrity
 
-- **Action:** Check code against `rules/engineering/architecture-boundaries.md` and `projects/<project-name>/context/engineering-loop/architecture-blueprint.md`. Verify boundary conditions (for example, no database calls in UI components).
+- **Action:** Check code against `rules/engineering/architecture-boundaries.md` and `docs/context/system-architecture.md`. Verify boundary conditions (for example, no database calls in UI components).
 - **Input:** Source code vs Rules.
 - **Stop Condition:** None.
 - **Validation:** Architectural boundaries are respected.

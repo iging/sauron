@@ -23,7 +23,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why parameterized queries beat string building (injection dies at construction, rejected interpolation), why memory-hard hashing beats fast hashes (cracking economics favor defenders, rejected MD5 legacies), and why AI guardrails gate destructive tool calls.
 - **Authority:** Tier-5 normative skill for application security under `skills/security/security-guide/`.
 - **Must not define:** Direct application UI rendering templates or visual styles.
-- **Normative base:** `core/fellowship/boromir.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `rules/security/owasp-defensive-shield.md`, `context/core-domains/security-policies.md`.
+- **Normative base:** `core/fellowship/boromir.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `rules/security/owasp-defensive-shield.md`, `docs/context/security-policies.md`.
 - **Anti-pattern gate:** Blocks AP-4 (over-permissive execution), AP-26 (leaking secrets in logs/code), and AP-44 (unlocked security boundaries).
 
 ## 1. Intent (9 Dimensions)

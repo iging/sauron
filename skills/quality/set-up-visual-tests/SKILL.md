@@ -22,7 +22,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why frozen environments beat live pages (animations and fonts lie, rejected flaky baselines), why tight tolerances beat loose ones (real regressions hide in noise budgets, rejected 5 percent allowances), and why mocked networks beat live APIs in snapshots.
 - **Authority:** Tier-5 normative skill for `skills/quality/set-up-visual-tests/`. Owns visual fixture guidance.
 - **Must not define:** Backend database migrations.
-- **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `context/core-domains/testing-strategy.md`.
+- **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `docs/context/testing-strategy.md`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-18 (flaky snapshots), AP-26 (no scope boundary), and AP-28 (no stop condition).
 
 ## 1. Intent (9 Dimensions)

@@ -1,8 +1,8 @@
 # 23 Enterprise Software Engineering Context Domains
 
-This normative reference details the 23 software engineering context domains and 45 specification templates located under `context/software-engineering/`.
+This index lists the 23 domains and their 45 basis files. They install under `references/software-engineering/` (`context/software-engineering/` in the Sauron repository).
 
-Managed by `skills/architecture/define-enterprise-context/`. All output context files must be provisioned inside `projects/<project-name>/context/software-engineering/`.
+A domain is documented only when it applies to the project. Output files go directly into `docs/context/`, named by the contract's merge map. Follow [output-contract.md](output-contract.md).
 
 ---
 
@@ -95,7 +95,7 @@ Managed by `skills/architecture/define-enterprise-context/`. All output context 
 
 ## 5. Dynamic Enterprise Expansion Protocol
 
-The 45 specification templates in `context/software-engineering/` define the **foundational baseline taxonomy**. Because complex enterprise architectures regularly demand domain-specific depth, `define-enterprise-context` dynamically discovers and generates additional specialized specification files under the appropriate domain directory whenever requirements emerge during the grilling interview:
+The basis files are a starting taxonomy. When a requirement established in the interview needs more depth than they give, add a section, or one clearly named file in `docs/context/`. The names below are examples, not files to create.
 
 ### Common Enterprise Expansion Examples:
 
@@ -124,9 +124,7 @@ The 45 specification templates in `context/software-engineering/` define the **f
 
 ## 6. Domain Audit & Health Rubric
 
-When auditing an existing enterprise codebase:
-
-- **HEALTHY:** File exists in `projects/<project-name>/context/software-engineering/`, contains verified facts, has 0 unresolved placeholders, and aligns with current production architecture.
-- **EXPANDED:** File exists as an enterprise addition beyond baseline 45 templates, strictly housed under its parent domain folder, adhering to standard markdown structure.
-- **DRIFTED:** File exists but contains stale data contradicting actual implementation or unresolved `[PLACEHOLDER]` text.
-- **MISSING:** Domain document or folder is absent from the project context directory.
+- **HEALTHY:** The file in `docs/context/` states facts that match the code and the latest decisions.
+- **DRIFTED:** A statement contradicts the code or a newer decision.
+- **UNSUPPORTED:** A statement has no source, or placeholder text remains.
+- **MISSING:** A domain applies and nothing records it.

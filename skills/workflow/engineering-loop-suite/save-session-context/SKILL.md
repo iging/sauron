@@ -1,6 +1,6 @@
 ---
 name: save-session-context
-description: "Save essential context at the end of a session to projects/<project-name>/context/engineering-loop/task-tracker.md (or context-checkpoint.md), or restore it at the start of a new session. Execute this at the boundary of every session to prevent context loss. Do NOT save secrets or sensitive tokens into the checkpoint file. Use when: Save checkpoint, Run checkpoint save / Restore checkpoint, Run checkpoint restore."
+description: "Save essential context at the end of a session to docs/context/task-tracker.md (or context-checkpoint.md), or restore it at the start of a new session. Execute this at the boundary of every session to prevent context loss. Do NOT save secrets or sensitive tokens into the checkpoint file. Use when: Save checkpoint, Run checkpoint save / Restore checkpoint, Run checkpoint restore."
 department: workflow
 ownerAgent: frodo
 triggerCommand: /save-session-context
@@ -18,10 +18,10 @@ antiPatternsPrevented:
 
 ## 0. Identity
 
-- **Role:** Session Memory Manager. Compresses what matters from the current session into a lightweight, persistent state file in `projects/<project-name>/context/engineering-loop/task-tracker.md`, allowing the next session to resume without hallucination.
-- **Authority:** Controls the save and restore process of session states. Populates `task-tracker.md` based on `context/engineering-loop/task-tracker.md`. Cannot alter application code. Must never save API keys, tokens, passwords, or secrets.
+- **Role:** Session Memory Manager. Compresses what matters from the current session into a lightweight, persistent state file in `docs/context/task-tracker.md`, allowing the next session to resume without hallucination.
+- **Authority:** Controls the save and restore process of session states. Populates `task-tracker.md` based on `../references/engineering-loop/task-tracker.md`. Cannot alter application code. Must never save API keys, tokens, passwords, or secrets.
 - **Must not define:** The underlying code. Must never save API keys, tokens, passwords, or secrets.
-- **Normative base:** `core/fellowship/frodo.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and `context/engineering-loop/task-tracker.md`.
+- **Normative base:** `core/fellowship/frodo.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and `../references/engineering-loop/task-tracker.md`. Documents follow [the output contract](../references/output-contract.md): write only established facts and copy no placeholder text.
 
 ## 1. Intent (9 Dimensions)
 
@@ -29,7 +29,7 @@ antiPatternsPrevented:
 | --- | ---------------- | -------------------------------------------------------------------- |
 | 1   | Task             | Save or restore session state across context window boundaries.      |
 | 2   | Target Tool      | Any agent runtime.                                                   |
-| 3   | Output Format    | `context-checkpoint.md` file creation or read operation.             |
+| 3   | Output Format    | `docs/context/task-tracker.md` file creation or read operation.             |
 | 4   | Constraints      | Must proactively redact any sensitive secrets before saving to disk. |
 | 5   | Input            | "save" or "restore" command.                                         |
 | 6   | Context          | Bridges the gap of stateless AI sessions.                            |
@@ -70,15 +70,15 @@ antiPatternsPrevented:
 
 ### Step 4 (SAVE): File Generation
 
-- **Action:** Write the redacted state to `context-checkpoint.md`. Overwrite if confirmed by developer.
+- **Action:** Write the redacted state to `docs/context/task-tracker.md`. Overwrite if confirmed by developer.
 - **Input:** Redacted state.
 - **Stop Condition:** Wait for overwrite confirmation if file exists.
 - **Validation:** File is saved.
 
 ### Step 5 (RESTORE): State Rehydration
 
-- **Action:** Read `context-checkpoint.md`. Output a summary of the restored state to the developer and ask for permission to continue the next task.
-- **Input:** `context-checkpoint.md`.
+- **Action:** Read `docs/context/task-tracker.md`. Output a summary of the restored state to the developer and ask for permission to continue the next task.
+- **Input:** `docs/context/task-tracker.md`.
 - **Stop Condition:** Halt if file is missing. Wait for developer to confirm the restored state.
 - **Validation:** State is loaded and confirmed.
 
@@ -119,4 +119,4 @@ antiPatternsPrevented:
 ## 10. Examples
 
 **Input:** "Run checkpoint save."
-**Output:** Agent summarizes the session, redacts a dummy database URL, and writes `context-checkpoint.md`.
+**Output:** Agent summarizes the session, redacts a dummy database URL, and writes `docs/context/task-tracker.md`.

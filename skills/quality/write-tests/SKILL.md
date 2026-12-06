@@ -22,7 +22,7 @@ antiPatternsPrevented:
 - **Role source:** Appendix A of `skills/_template/skill-name/SKILL.md` (Test Strategist).
 - **Seniority bar:** Staff (Appendix B). Records why user-facing locators beat implementation selectors (refactor-proof tests, rejected brittle queries), why auto-retry assertions beat fixed sleeps (determinism under load, rejected arbitrary timeouts), and why references precede test code.
 - **Authority:** Owns the automated-test writing workflow only. Never applies manual-testing or QA-checklist patterns.
-- **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `context/core-domains/testing-strategy.md`.
+- **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `docs/context/testing-strategy.md`.
 
 ## 1. Intent (9 Dimensions)
 
@@ -58,7 +58,7 @@ antiPatternsPrevented:
 
 ### Step 2: Consult References (MANDATORY)
 
-- **Action:** Read the relevant documentation in `context/core-domains/testing-strategy.md` and `rules/engineering/testing-pyramid-standards.md`. For E2E tests, rely on user-facing locators (`getByRole`, `getByLabel`). For Unit tests apply isolated mocking strategies.
+- **Action:** Read the relevant documentation in `docs/context/testing-strategy.md` and `rules/engineering/testing-pyramid-standards.md`. For E2E tests, rely on user-facing locators (`getByRole`, `getByLabel`). For Unit tests apply isolated mocking strategies.
 - **Input:** Layer.
 - **Stop Condition:** If testing principles were not consulted before writing code, stop and review them - alignment is mandatory before writing code.
 - **Validation:** Testing strategy consulted.

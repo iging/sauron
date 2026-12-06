@@ -1,7 +1,7 @@
 # Reuse Ladder Reference
 
 > **Purpose:** Detail for each rung of the ladder in `skills/workflow/write-less-code/SKILL.md`, the list of code that is never cut, and the checks for review and audit modes.
-> **Sources:** Principles cite the verified index in `skills/architecture/apply-design-patterns/references/research-sources.md` (S04, S05, S06, S08). Platform features named below are standard, documented APIs. Confirm the version in the target project before use.
+> **Sources:** Principles cite the verified index in [the source list](pattern-sources.md) (S04, S05, S06, S08). Platform features named below are standard, documented APIs. Confirm the version in the target project before use.
 
 ---
 
@@ -35,6 +35,10 @@ Rung 1 never removes these. They are requirements, not extras.
 | Tests            | The test that proves the requirement. Lean applies to production code and to test count, never to the existence of a test |
 | Reading          | Lean applies to what is written. It never applies to how much of the surrounding code is read first                       |
 
+Handling is for what can happen. Input from users, files, the network, or another service is always
+validated and its failures handled. Add no branch for a state that the code's own types or an
+earlier check already rule out.
+
 ## 3. Examples of rungs 3 and 4
 
 Common hand-written code that a platform already provides. Verify against the project's versions.
@@ -55,16 +59,18 @@ Common hand-written code that a platform already provides. Verify against the pr
 
 Apply to a diff. Report only what the diff shows.
 
-| Finding                                            | Evidence to quote                                                         | Suggested rung      |
-| :------------------------------------------------- | :------------------------------------------------------------------------ | :------------------ |
-| Presumed feature                                   | A parameter, option, or branch with no caller in the diff or the codebase | 1                   |
-| Duplicate of existing code                         | The new function and the existing export, side by side                    | 2                   |
-| Reimplemented standard or platform feature         | The new function and the built-in call that replaces it                   | 3 or 4              |
-| New dependency for something an installed one does | The manifest line and the installed alternative                           | 5                   |
-| Wrapper that forwards unchanged (Middle Man, S08)  | The wrapper body                                                          | 6                   |
-| Abstraction with one implementation                | The interface and its single implementer                                  | 6                   |
-| Configuration with one value in use                | The option and its only call site                                         | 1                   |
-| Shared helper with a flag per caller (S04)         | The flag parameter and the branches                                       | Inline into callers |
+| Finding                                            | Evidence to quote                                                           | Suggested rung      |
+| :------------------------------------------------- | :-------------------------------------------------------------------------- | :------------------ |
+| Presumed feature                                   | A parameter, option, or branch with no caller in the diff or the codebase   | 1                   |
+| Duplicate of existing code                         | The new function and the existing export, side by side                      | 2                   |
+| Reimplemented standard or platform feature         | The new function and the built-in call that replaces it                     | 3 or 4              |
+| New dependency for something an installed one does | The manifest line and the installed alternative                             | 5                   |
+| Wrapper that forwards unchanged (Middle Man, S08)  | The wrapper body                                                            | 6                   |
+| Abstraction with one implementation                | The interface and its single implementer                                    | 6                   |
+| Configuration with one value in use                | The option and its only call site                                           | 1                   |
+| Shared helper with a flag per caller (S04)         | The flag parameter and the branches                                         | Inline into callers |
+| Handling for an impossible state                   | The branch and the type or earlier check that already rules it out          | 1                   |
+| More structure than the requirement needs          | The requirement, and the shorter shape an experienced reviewer would expect | 7                   |
 
 ## 5. Audit mode limits
 

@@ -32,7 +32,7 @@ antiPatternsPrevented:
 | --- | ---------------- | ------------------------------------------------------------------------------------------------------------- |
 | 1   | Task             | Produce an evidence-backed folder proposal after domain or enterprise context definition.                     |
 | 2   | Target Tool      | Any agent runtime with Markdown reading and scoped document writing.                                          |
-| 3   | Output Format    | projects/<project-name>/context/core-domains/folder-structure.md.                                             |
+| 3   | Output Format    | docs/context/folder-structure.md.                                             |
 | 4   | Constraints      | Proposal only. No application directories, source files, file moves, or empty placeholders.                   |
 | 5   | Input            | Approved context, stack, product stage, team size/ownership, app surfaces, and domain language.               |
 | 6   | Context          | Align project shape with current complexity without imposing a framework by habit.                            |
@@ -56,7 +56,7 @@ antiPatternsPrevented:
 ### Step 1: Lock the proposal boundary
 
 - **Action:** Resolve one project name and the exact output path. Read its local agent guides before choosing names or public entry points.
-- **Input:** Existing projects/<project-name>/context/core-domains/ and any approved context under projects/<project-name>/context/software-engineering/.
+- **Input:** Existing approved documents in docs/context/.
 - **Stop Condition:** If the project or output parent is missing, return the expected path to the caller. This skill does not create directories. The parent context workflow prepares its approved documentation container first.
 - **Validation:** Only folder-structure.md is writable. Reject traversal and paths outside the named project's context. Preserve any existing proposal through a reviewed, backed update.
 
@@ -90,7 +90,7 @@ antiPatternsPrevented:
 
 ## 4. Output Specification
 
-Write one document at projects/<project-name>/context/core-domains/folder-structure.md using references/proposal-template.md.
+Write one document at docs/context/folder-structure.md using references/proposal-template.md.
 
 The document contains:
 
@@ -134,7 +134,7 @@ The document contains:
 
 **Decision:** Start flat with progressive nesting. Feature modules remain a revisit option when a use case gains several collaborating files. Reject a monorepo because there is one deployable surface and no separate package ownership. Reject a four-layer tree because the current implementation slice does not need those boundaries.
 
-**Output:** projects/orders/context/core-domains/folder-structure.md proposes a text-only tree:
+**Output:** docs/context/folder-structure.md proposes a text-only tree:
 
 ```text
 src/

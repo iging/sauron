@@ -4,6 +4,30 @@ Notable changes to Sauron. Versions follow [Semantic Versioning](https://semver.
 
 ## [Unreleased]
 
+### Added
+
+- `write-less-code` includes guidance on settling a request before coding, verifiable goals, and
+  surgical changes to existing code.
+- `write-less-code` carries its own design references: code design, functions, naming, modules,
+  design patterns, splitting files, and error handling.
+
+### Changed
+
+- **Breaking:** `define-core-domains`, `define-enterprise-context`, `engineering-loop-suite`, and
+  `propose-folder-structure` write to a flat `docs/context/` folder in your project instead of
+  `projects/<name>/context/`.
+- To migrate, move your documents from `projects/<name>/context/` or `context/core-domains/` into
+  `docs/context/`, with no subfolders. Merge files that cover the same topic. The three context
+  skills offer to do this and move nothing without your approval. Run `sauron add` again for each
+  skill you added that way, because `sync` does not update it.
+- The three context skills treat the files in `context/` as their basis. They write only files and
+  sections that apply, from established facts, and ask instead of assuming.
+
+### Fixed
+
+- The basis files now ship in the npm package and release bundle, and install with their skill under
+  `references/`. Earlier packages did not include them.
+
 ## [5.0.0] - 2026-12-05
 
 ### Added
@@ -63,7 +87,6 @@ Notable changes to Sauron. Versions follow [Semantic Versioning](https://semver.
 - Expand adapter source spacing and parser declarations, preserving comments and executable syntax.
 - Document evidence contracts, parser boundaries and contributor conventions in focused comments.
 
-
 - Use config v2 runtime toggles and top-level skill selections as the install source of truth.
 - Require existing v1 projects to run `sauron upgrade` before `init` or `sync`.
 - Preselect saved choices when interactive `init` runs again.
@@ -84,8 +107,6 @@ Notable changes to Sauron. Versions follow [Semantic Versioning](https://semver.
 - Pin the graph library CDN assets to vis-network 10.1.5.
 - Fall back to Windows PowerShell for installer checks when pwsh is unavailable.
 
-
-
 - Align all installers with Node 20.12.0 and use one CLI-only Docker Compose configuration.
 - Select the user-project mount with SAURON_WORKSPACE, lock Docker installs to npm ci, invoke
   Node directly on Windows clones, and exclude local state and worktrees from build contexts.
@@ -96,8 +117,6 @@ Notable changes to Sauron. Versions follow [Semantic Versioning](https://semver.
 - Keep normalized npm executable paths without a leading `./`.
 
 ### Added
-
-
 
 - Add Sauron Eye with bounded static parsers, evidence ledgers, diff/export/reuse and MCP stdio.
 - Add folder-structure-advisor and its proposal step after both context workflows.

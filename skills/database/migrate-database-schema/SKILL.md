@@ -24,7 +24,7 @@ antiPatternsPrevented:
 - **Role source:** Appendix A of `skills/_template/skill-name/SKILL.md` (Data Modeler).
 - **Seniority bar:** Staff (Appendix B). Records why multi-phase expand-contract beats big-bang alters (broken changes deploy safely in stages, rejected single-shot rewrites) and why dependent type sync ships with the migration, never after.
 - **Authority:** Owns schema change execution. Cannot modify production data without explicit, highlighted user approval for destructive operations.
-- **Must not define:** The data model itself (see project `context/core-domains/database-schema.md`); application business rules (see `rules/common/general-rules.md`); ORM configuration specifics (project may use Prisma, Drizzle, or Dexie local-first schema).
+- **Must not define:** The data model itself (see project `docs/context/database-schema.md`); application business rules (see `rules/common/general-rules.md`); ORM configuration specifics (project may use Prisma, Drizzle, or Dexie local-first schema).
 - **Normative base:** `core/fellowship/aragorn.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`.
 - **Anti-pattern gate:** No step may trigger AP-44 (unlocked filesystem) - destructive commands are always approval-gated. No step may leave dependent types desynced (AP-29, no target state).
 
@@ -36,10 +36,10 @@ antiPatternsPrevented:
 | 2   | Target Tool      | Any agent runtime reading markdown skills and executing CLI migration commands: Claude Code, Cursor, Copilot, Windsurf, Kiro, Cline.                                                                                          |
 | 3   | Output Format    | Schema diff + migration commands per 4. Destructive operations are paused for approval before any command.                                                                                                                    |
 | 4   | Constraints      | Never execute destructive commands without explicit, highlighted approval. Always check default values for new columns on populated tables. Never leave frontend types desynced. Default to multi-phase for breaking changes. |
-| 5   | Input            | Schema-change request; current schema per `context/core-domains/database-schema.md`; ORM/DB tooling in the project.                                                                                                           |
+| 5   | Input            | Schema-change request; current schema per `docs/context/database-schema.md`; ORM/DB tooling in the project.                                                                                                           |
 | 6   | Context          | Prevents data loss, downtime, and type-sync drift in production databases.                                                                                                                                                    |
 | 7   | Audience         | The requesting developer and any agent that consumes the synced types afterward.                                                                                                                                              |
-| 8   | Success Criteria | Migration generated; destructive ops approved; dependent types synced; schema diff matches `context/core-domains/database-schema.md` contracts.                                                                               |
+| 8   | Success Criteria | Migration generated; destructive ops approved; dependent types synced; schema diff matches `docs/context/database-schema.md` contracts.                                                                               |
 | 9   | Examples         | See 10.                                                                                                                                                                                                                       |
 
 ## 2. Trigger Matrix
@@ -57,14 +57,14 @@ antiPatternsPrevented:
 
 ### Step 1: Define Goal
 
-- **Action:** Understand the business entity changing. Record the current schema state from `context/core-domains/database-schema.md` and the ORM.
-- **Input:** User request; `context/core-domains/database-schema.md`.
-- **Stop Condition:** If the change contradicts `context/core-domains/database-schema.md`, stop and surface the contradiction before proceeding.
+- **Action:** Understand the business entity changing. Record the current schema state from `docs/context/database-schema.md` and the ORM.
+- **Input:** User request; `docs/context/database-schema.md`.
+- **Stop Condition:** If the change contradicts `docs/context/database-schema.md`, stop and surface the contradiction before proceeding.
 - **Validation:** Clear statement of the entity, field, index, or relation changing.
 
 ### Step 2: Draft Schema
 
-- **Action:** Update the ORM schema (for example, Prisma, Drizzle, or local-first Dexie schema) with the new fields, indices, and relations. Keep branded-ID and union-literal conventions per `context/core-domains/coding-standards.md`.
+- **Action:** Update the ORM schema (for example, Prisma, Drizzle, or local-first Dexie schema) with the new fields, indices, and relations. Keep branded-ID and union-literal conventions per `docs/context/coding-standards.md`.
 - **Input:** Current schema.
 - **Stop Condition:** If the draft requires a decision not in the request (for example, nullability, relation style), stop and ask the user.
 - **Validation:** Draft schema parses; references existing models correctly.
@@ -116,7 +116,7 @@ Run before declaring completion:
 - [ ] New columns on populated tables have defaults or are nullable.
 - [ ] Migration commands generated; no unapproved destructive command included.
 - [ ] Dependent frontend types and Zod schemas synced; zero stale references.
-- [ ] `context/core-domains/database-schema.md` contracts respected (branded IDs, union literals).
+- [ ] `docs/context/database-schema.md` contracts respected (branded IDs, union literals).
 
 ## 6. Anti-Triggers and Calibration
 

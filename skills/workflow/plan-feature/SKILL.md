@@ -24,7 +24,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why narrow-to-broad beats whole-repo scans (token frugality with precision, rejected context dumps) and why plans stop before implementation.
 - **Authority:** Owns the planning workflow only. Stops at the plan; never writes implementation code.
 - **Must not define:** Product requirements at scale (see `write-product-requirements`); full project foundation (see `define-core-domains`); implementation details beyond the plan.
-- **Normative base:** `core/fellowship/gandalf.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and project-scoped context in `projects/<project-name>/context/core-domains/product-requirements.md` (or `context/core-domains/product-requirements.md`).
+- **Normative base:** `core/fellowship/gandalf.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and project-scoped context in `docs/context/product-requirements.md`.
 - **Anti-pattern gate:** No step may trigger AP-1 (vague task verb), AP-26 (no scope boundary), or AP-42 (no target state). The plan always declares in-scope and out-of-scope boundaries before handoff.
 
 ## 1. Intent (9 Dimensions)
@@ -48,8 +48,8 @@ antiPatternsPrevented:
 | "Plan this feature / bug fix / refactor"     | YES   | Core trigger.                                         |
 | "How would you approach [localized change]?" | YES   | Core trigger.                                         |
 | Single-file or single-component work         | YES   | Core trigger.                                         |
-| Bulk backlog generation                      | NO    | Use `write-product-requirements`.                                  |
-| Massive system architecture / greenfield     | NO    | Use `write-product-requirements`.                                  |
+| Bulk backlog generation                      | NO    | Use `write-product-requirements`.                     |
+| Massive system architecture / greenfield     | NO    | Use `write-product-requirements`.                     |
 | "Implement it now"                           | NO    | Plan then execute separately; stop at the plan first. |
 
 ## 3. Execution Workflow

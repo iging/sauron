@@ -22,7 +22,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why consumer-driven contracts beat provider-assumed compatibility (expectations live with callers, rejected handshake hope), why broker gates beat E2E suites for compatibility (cheap per deploy, rejected heavy integration runs), and why state handlers beat static fixtures.
 - **Authority:** Tier-5 normative skill for `skills/quality/verify-api-contracts/`. Owns contract lifecycle guidance.
 - **Must not define:** Internal service unit test implementations.
-- **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `context/core-domains/api-contracts.md`.
+- **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `docs/context/api-contracts.md`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-18 (untested boundaries), AP-26 (no scope boundary), and AP-28 (no stop condition).
 
 ## 1. Intent (9 Dimensions)
