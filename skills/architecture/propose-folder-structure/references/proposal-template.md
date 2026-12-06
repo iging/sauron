@@ -1,7 +1,7 @@
 # Folder Structure Proposal: <project-name>
 
 Status: Proposed, pending human review.
-Target: projects/<project-name>/context/core-domains/folder-structure.md
+Target: docs/context/folder-structure.md
 Scope: This document proposes a tree. It creates no application folders or files.
 
 ## Input evidence

@@ -59,7 +59,7 @@ describe("Folder structure proposal contract", () => {
   it("restricts output to a reviewable proposal and defers migration execution", () => {
     assert.ok(
       skill.includes(
-        "projects/<project-name>/context/core-domains/folder-structure.md",
+        "docs/context/folder-structure.md",
       ),
     );
     assert.match(skill, /Only folder-structure\.md is writable/);
@@ -92,11 +92,11 @@ describe("Folder structure proposal contract", () => {
     for (const [file, finalStep] of [
       [
         "skills/architecture/define-core-domains/SKILL.md",
-        "### Step 5: Final Review & Approval",
+        "### Step 6: Final Review and Approval",
       ],
       [
         "skills/architecture/define-enterprise-context/SKILL.md",
-        "### Step 6: Verification & Handoff Summary",
+        "### Step 7: Verification and Handoff Summary",
       ],
     ]) {
       const workflow = read(file);
@@ -108,19 +108,15 @@ describe("Folder structure proposal contract", () => {
       const step = workflow.slice(automatic, workflow.indexOf(finalStep));
       assert.match(
         step,
-        /Automatically run skills\/architecture\/propose-folder-structure\/SKILL\.md/,
+        /Run \[propose-folder-structure\]\(\.\.\/propose-folder-structure\/SKILL\.md\)/,
       );
       assert.match(step, /no src\/ rule/);
       assert.ok(
         step.includes(
-          "projects/<project-name>/context/core-domains/folder-structure.md",
+          "docs/context/folder-structure.md",
         ),
       );
     }
-    assert.match(
-      read("skills/architecture/define-enterprise-context/SKILL.md"),
-      /only the approved projects\/<project-name>\/context\/core-domains\/ documentation container/,
-    );
   });
 
   it("ships a sample tree for every pattern, add-on, and platform", () => {

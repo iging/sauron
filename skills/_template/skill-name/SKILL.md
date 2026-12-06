@@ -20,7 +20,7 @@ antiPatternsPrevented:
 - **Prime rule:** [Optional, discipline skills only. One absolute sentence the skill enforces when the agent is under time, cost, or authority pressure.]
 - **Authority:** [Normative tier level and exact ownership boundaries within Sauron]
 - **Must not define:** [Clear boundaries of what this skill does not own; cross-references to other skills/rules]
-- **Normative base:** `core/fellowship/[ownerAgent].md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and applicable project context in `projects/<project-name>/context/`.
+- **Normative base:** `core/fellowship/[ownerAgent].md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and applicable project context in `docs/context/`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-3 (no success criteria), AP-26 (no scope boundary), AP-28 (no stop condition), AP-44 (unlocked filesystem), and AP-45 (no human review trigger).
 
 ## 1. Intent (9 Dimensions)
@@ -90,7 +90,7 @@ antiPatternsPrevented:
 ## 5. Validation Gate
 
 - [ ] All inputs validated before execution.
-- [ ] No uncontained files written outside project-scoped directories (`projects/<project-name>/`).
+- [ ] No uncontained files written outside project-scoped directories (`docs/context/` for project context).
 - [ ] Zero em dashes, banned words, or conversational padding in deliverables.
 - [ ] Deliverable conforms strictly to Section 4 format.
 - [ ] Explicit user confirmation recorded prior to destructive modifications.

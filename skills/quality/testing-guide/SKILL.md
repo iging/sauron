@@ -24,7 +24,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why 70/20/10 allocation beats E2E-heavy suites (fast feedback compounds daily, rejected slow brittle pyramids), why isolation beats shared fixtures (order independence, rejected state bleeding), and why auto-retry beats fixed sleeps.
 - **Authority:** Tier-5 normative skill for automated testing across repositories under `skills/quality/testing-guide/`.
 - **Must not define:** Application UI styles or backend persistence schemas.
-- **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `context/core-domains/testing-strategy.md`.
+- **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `docs/context/testing-strategy.md`.
 - **Anti-pattern gate:** Blocks AP-1 (unbounded test suites), AP-9 (declaring success without verification), and AP-16 (leaking shared state between test runs).
 
 ## 1. Intent (9 Dimensions)

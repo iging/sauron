@@ -124,3 +124,10 @@ Release procedure: [[release-and-publish]].
 - Skill gap report: 11 candidates are built. The rest wait for the owner.
 - Six more skills are built. Four of 12 first-time router sentences miss them.
 
+## Project context skills (2026-12-05)
+
+- define-core-domains was walked through once on a sample idea by its own author. An independent
+  run, and runs of the enterprise and engineering loop skills, are still open.
+- `sauron add` does not save the skill to the config, so a later `sync` does not update it.
+- Follow-up: set-up-skills-for-project, scripts/agents/scaffold-agents.mjs, and the business and
+  content suites still use context/ or projects/<name>/ layouts.

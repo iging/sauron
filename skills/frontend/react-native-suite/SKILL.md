@@ -20,7 +20,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why explicit routing tables beat implicit dispatch (every request resolves deterministically, rejected fuzzy matching) and why routers never execute (separation keeps dispatch auditable, rejected god-router implementations).
 - **Authority:** Tier-5 normative root skill for `skills/frontend/react-native-suite/`.
 - **Must not define:** Direct component code, scaffolding execution, or tool configuration; delegates to sub-skills.
-- **Normative base:** `core/fellowship/aragorn.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `context/core-domains/design-system.md`.
+- **Normative base:** `core/fellowship/aragorn.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `docs/context/design-system.md`.
 
 ## 1. Intent (9 Dimensions)
 

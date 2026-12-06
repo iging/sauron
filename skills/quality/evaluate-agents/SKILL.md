@@ -24,7 +24,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why evals precede code (acceptance defined before implementation, rejected build-then-measure), why code graders beat model graders where verifiable (exit codes over opinions, rejected LLM judges for checkable outcomes), and why pass^k governs critical paths.
 - **Authority:** Tier-5 normative skill for `skills/quality/evaluate-agents/`. Owns eval design guidance.
 - **Must not define:** Application UI components or database table schemas.
-- **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `context/core-domains/testing-strategy.md`.
+- **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `docs/context/testing-strategy.md`.
 - **Anti-pattern gate:** Blocks AP-3 (unclear success criteria), AP-9 (declaring success without verified execution), and AP-53 (blind tool confidence).
 
 ## 1. Intent (9 Dimensions)

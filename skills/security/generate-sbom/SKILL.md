@@ -22,7 +22,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why signed SBOMs beat manifest lists (cryptographic proof travels with artifacts, rejected trust-me inventories), why transitive capture beats direct-only scans (most risk hides transitively, rejected shallow audits), and why license gates ride the same pipeline.
 - **Authority:** Tier-5 normative skill for `skills/security/generate-sbom/`. Owns SBOM generation guidance.
 - **Must not define:** Application layout or UX features.
-- **Normative base:** `core/fellowship/boromir.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `rules/security/supply-chain-integrity.md`, `context/core-domains/dependency-governance.md`.
+- **Normative base:** `core/fellowship/boromir.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `rules/security/supply-chain-integrity.md`, `docs/context/dependency-governance.md`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-18 (hidden transitive risk), AP-26 (no scope boundary), and AP-28 (no stop condition).
 
 ## 1. Intent (9 Dimensions)

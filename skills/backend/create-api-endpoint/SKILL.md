@@ -23,7 +23,7 @@ antiPatternsPrevented:
 - **Role source:** Appendix A of `skills/_template/skill-name/SKILL.md` (Service Builder).
 - **Seniority bar:** Staff (Appendix B). Records why validation-first scaffolds beat code-first speed (contract errors surface at the boundary, rejected unvalidated generators) and why typed errors beat string errors.
 - **Authority:** Owns the endpoint/handler scaffolding workflow. Cannot change database schema (that is `migrate-database-schema`'s domain) or frontend state architecture.
-- **Must not define:** The data model (see `context/core-domains/database-schema.md`); authentication strategy beyond the route boundary (project-owned); frontend state architecture (see `frontend/.agents/skills/`).
+- **Must not define:** The data model (see `docs/context/database-schema.md`); authentication strategy beyond the route boundary (project-owned); frontend state architecture (see `frontend/.agents/skills/`).
 - **Normative base:** `core/fellowship/frodo.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`.
 - **Anti-pattern gate:** No step may trigger AP-53 (tool trust without validation) - never trust client payloads without runtime validation. No step may leak internal errors (AP-18). No step may hallucinate framework APIs (AP-41); bind to the actual backend framework in use.
 
@@ -35,7 +35,7 @@ antiPatternsPrevented:
 | 2   | Target Tool      | Any agent runtime reading markdown skills and executing code-generation tasks: Claude Code, Cursor, Copilot, Windsurf, Kiro, Cline.                                                |
 | 3   | Output Format    | Route implementation and matching test file in complete, deployable code blocks.                                                                                                   |
 | 4   | Constraints      | Never trust client data; always validate with Zod. Never leak internal database errors or stack traces. Default to `.strict()` schemas. Bind to the real framework in the project. |
-| 5   | Input            | Endpoint request; existing contracts in `context/core-domains/database-schema.md`; backend framework conventions.                                                                  |
+| 5   | Input            | Endpoint request; existing contracts in `docs/context/database-schema.md`; backend framework conventions.                                                                          |
 | 6   | Context          | Prevents injection, malformed-payload bugs, and stack-trace leakage in production APIs.                                                                                            |
 | 7   | Audience         | The requesting developer and downstream agents that call or test the endpoint.                                                                                                     |
 | 8   | Success Criteria | Route scaffolds with Zod validation; 400 on validation failure; no internal error leakage; tests cover success and failure paths.                                                  |
@@ -49,16 +49,16 @@ antiPatternsPrevented:
 | "Add API contract for [feature]"              | YES   | Core trigger.                                          |
 | Server-side validation or error-boundary work | YES   | Core trigger.                                          |
 | Frontend-only component work                  | NO    | Route to frontend skills.                              |
-| Database schema change                        | NO    | Use `migrate-database-schema`.                              |
+| Database schema change                        | NO    | Use `migrate-database-schema`.                         |
 | Server Component data fetching                | NO    | Native fetch in Server Components; use `plan-feature`. |
 
 ## 3. Execution Workflow
 
 ### Step 1: Define Contract
 
-- **Action:** Define the exact expected request payload, query parameters, and response shape against `context/core-domains/database-schema.md` and the project's API conventions.
-- **Input:** User request; `context/core-domains/database-schema.md`.
-- **Stop Condition:** If the contract contradicts `context/core-domains/database-schema.md` or the framework conventions, stop and surface the contradiction.
+- **Action:** Define the exact expected request payload, query parameters, and response shape against `docs/context/database-schema.md` and the project's API conventions.
+- **Input:** User request; `docs/context/database-schema.md`.
+- **Stop Condition:** If the contract contradicts `docs/context/database-schema.md` or the framework conventions, stop and surface the contradiction.
 - **Validation:** Contract recorded; request/response shapes explicit.
 
 ### Step 2: Generate Schema
@@ -113,7 +113,7 @@ type Payload = z.infer<typeof PayloadSchema>;
 
 Run before declaring completion:
 
-- [ ] Contract defined and matches `context/core-domains/database-schema.md`.
+- [ ] Contract defined and matches `docs/context/database-schema.md`.
 - [ ] Zod schema present and `.strict()` by default.
 - [ ] 400 returned on validation failure; no untyped payload access.
 - [ ] No raw database errors or stack traces leak in 500 responses.

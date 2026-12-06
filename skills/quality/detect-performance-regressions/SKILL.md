@@ -23,7 +23,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why statistical budgets beat eyeball comparisons (noise acquits real regressions, rejected single-run verdicts), why isolated runners beat shared CI (neighbor noise convicts innocent code, rejected noisy baselines), and why allocation deltas ride alongside latency.
 - **Authority:** Tier-5 normative skill for `skills/quality/detect-performance-regressions/`. Owns benchmark gate guidance.
 - **Must not define:** Static code formatting rules.
-- **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `context/core-domains/performance-budgets.md`.
+- **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `docs/context/performance-budgets.md`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-3 (no success criteria), AP-18 (noisy measurements), and AP-28 (no stop condition).
 
 ## 1. Intent (9 Dimensions)

@@ -23,7 +23,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why native semantics beat ARIA overlays (built-in behavior needs no repair, rejected div-soup with roles), why manual screen-reader passes beat automated-only scans (tools catch a third of issues, rejected green-badge complacency), and why focus traps never break.
 - **Authority:** Owns the accessibility audit and remediation workflow. Cannot modify code outside the audited component scope.
 - **Must not define:** Visual design language (see `skills/frontend/design-suite/SKILL.md`); application state architecture; general UX principles (see `skills/frontend/ui-ux-guide/SKILL.md`).
-- **Normative base:** `core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `context/core-domains/accessibility-i18n.md`.
+- **Normative base:** `core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `docs/context/accessibility-i18n.md`.
 - **Anti-pattern gate:** No step may trigger AP-53 (tool trust without validation) - accessibility claims must be verified against the actual rendered markup. Never break a focus trap.
 
 ## 1. Intent (9 Dimensions)

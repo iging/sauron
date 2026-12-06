@@ -10,7 +10,7 @@ The canonical yardstick for elevating skills to enterprise, production-grade, cr
 
 - **Role:** Defines the minimum structural and behavioral requirements for every skill in Sauron, and the repeatable pipeline for elevating skills to compliance.
 - **Authority:** Normative for all `skills/` content. Supersedes ad-hoc skill formats.
-- **Must not define:** Application code standards (see `rules/languages/` and `rules/engineering/`). Fellowship agent roles (see `core/fellowship/`). Project-specific rules (see `projects/<project-name>/context/`).
+- **Must not define:** Application code standards (see `rules/languages/` and `rules/engineering/`). Fellowship agent roles (see `core/fellowship/`). Project-specific rules (see `docs/context/`).
 - **Normative base:** `core/fellowship/gandalf.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and `skills/_template/skill-name/SKILL.md`.
 
 ---
@@ -92,7 +92,7 @@ Stage 4: Execution Workflow Verification
   ↳ Ensure validation criteria are binary and testable (prevents AP-3).
 
 Stage 5: Path & Reference Integrity
-  ↳ Target project contexts strictly to projects/<project-name>/context/.
+  ↳ Target project contexts strictly to docs/context/ in the user's project.
   ↳ Cross-skill references must point to existing skills in skills/[dept]/[name]/SKILL.md.
   ↳ Rule references must point to valid rules/ files.
 

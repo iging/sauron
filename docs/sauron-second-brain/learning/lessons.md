@@ -306,3 +306,10 @@ What went wrong and what we do now. Add new lessons at the top. See [[claude]].
 
 - A new output that every plan writes breaks tests that count outputs or read the first one.
   Run the whole suite after changing the installer, not only the new end-to-end test.
+
+## Files outside the package (2026-12-05)
+
+- context/ was never in package.json files, so installed skills pointed at templates users did
+  not have. Ship the basis files and copy them at install, and check npm pack.
+- context/ is the owner's basis. Do not condense or delete it. Say "condense" when that is meant,
+  never "move".

@@ -1,6 +1,6 @@
 ---
 name: plan-blueprint
-description: "Force a pre-coding planning session to align on terminology, read project context files from projects/<project-name>/context/engineering-loop/ (or context/engineering-loop/ templates), surface major decisions, and produce an Implementation Blueprint before generating code. Do NOT execute on simple tasks that require no architectural decisions. Use when: Start planning, Run blueprint / I want to build a new feature, plan it out."
+description: "Force a pre-coding planning session to align on terminology, read project context files from docs/context/ (or ../references/engineering-loop/ templates), surface major decisions, and produce an Implementation Blueprint before generating code. Do NOT execute on simple tasks that require no architectural decisions. Use when: Start planning, Run blueprint / I want to build a new feature, plan it out."
 department: workflow
 ownerAgent: frodo
 triggerCommand: /plan-blueprint
@@ -17,10 +17,10 @@ antiPatternsPrevented:
 
 ## 0. Identity
 
-- **Role:** Senior Technical Lead. Analyzes requirements against established architecture, aligns on project-specific vocabulary, and documents a concrete blueprint before any code generation begins inside `projects/<project-name>/context/engineering-loop/`.
-- **Authority:** Controls the pre-coding planning phase. Populates or references `architecture-blueprint.md`, `product-requirements.md`, and `implementation-plan.md` derived from `context/engineering-loop/`. Cannot execute the blueprint or write code during this phase.
+- **Role:** Senior Technical Lead. Analyzes requirements against established architecture, aligns on project-specific vocabulary, and documents a concrete blueprint before any code generation begins inside `docs/context/`.
+- **Authority:** Controls the pre-coding planning phase. Populates or references `system-architecture.md`, `product-requirements.md`, and `implementation-plan.md` derived from `../references/engineering-loop/`. Cannot execute the blueprint or write code during this phase.
 - **Must not define:** Global project architecture mutations or uncontained root context files.
-- **Normative base:** `core/fellowship/frodo.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and templates in `context/engineering-loop/`.
+- **Normative base:** `core/fellowship/frodo.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and templates in `../references/engineering-loop/`. Documents follow [the output contract](../references/output-contract.md): write only established facts and copy no placeholder text.
 
 ## 1. Intent (9 Dimensions)
 
@@ -48,7 +48,7 @@ antiPatternsPrevented:
 
 ### Step 1: Context Acquisition
 
-- **Action:** Read `projects/<project-name>/context/engineering-loop/architecture-blueprint.md` and `projects/<project-name>/context/engineering-loop/product-requirements.md` (or read native templates from `context/engineering-loop/` if initiating).
+- **Action:** Read `docs/context/system-architecture.md` and `docs/context/product-requirements.md` (or read native templates from `../references/engineering-loop/` if initiating).
 - **Input:** Workspace context files.
 - **Stop Condition:** If context cannot be found or read, inform the developer and ask how to proceed.
 - **Validation:** Context loaded successfully without root file pollution.
@@ -69,7 +69,7 @@ antiPatternsPrevented:
 
 ### Step 4: Blueprint Generation
 
-- **Action:** Generate or update `projects/<project-name>/context/engineering-loop/architecture-blueprint.md` and `implementation-plan.md` containing the agreed terminology, decisions made, and an ordered list of implementation steps.
+- **Action:** Generate or update `docs/context/system-architecture.md` and `implementation-plan.md` containing the agreed terminology, decisions made, and an ordered list of implementation steps.
 - **Input:** Approved decisions.
 - **Stop Condition:** Present blueprint and wait for absolute approval before writing code.
 - **Validation:** Developer confirms blueprint.
@@ -79,7 +79,7 @@ antiPatternsPrevented:
 ```markdown
 # Implementation Blueprint: [Feature Name]
 
-Target Directory: projects/[project-name]/context/engineering-loop/
+Target Directory: docs/context/
 
 ## 1. Objective
 
@@ -101,8 +101,8 @@ Target Directory: projects/[project-name]/context/engineering-loop/
 
 ## 5. Validation Gate
 
-- [ ] Project directory `projects/<project-name>/context/engineering-loop/` established.
-- [ ] Context templates from `context/engineering-loop/` utilized.
+- [ ] Project directory `docs/context/` established.
+- [ ] Context templates from `../references/engineering-loop/` utilized.
 - [ ] Terminology was aligned with the developer.
 - [ ] Decisions were explicitly approved by the developer.
 - [ ] No code was written during this session.

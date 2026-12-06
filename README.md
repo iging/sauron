@@ -360,26 +360,31 @@ Autonomous AI agents must operate inside strict safety boundaries. Sauron embeds
 
 ---
 
-### 5. Anti-Vibe-Coding Context Engine (`context/`)
+### 5. Anti-Vibe-Coding Context Engine (`docs/context/`)
 
 **Vibe coding is a recipe for disaster.** Prompting AI agents to build production features without architectural blueprints, state invariants, or test criteria leads to catastrophic technical debt, security breaches, and unmaintainable spaghetti code that breaks the moment it scales.
 
-Sauron supports agentic coding by connecting the AI directly to persistent, structured specifications under `context/`. Three core workflow skills enforce this discipline:
+Sauron connects the agent to written project context. Three skills create and use documents in
+`docs/context/` at the root of **your** project. The folder is flat, with one file per topic.
 
-- **`define-core-domains` (`/define-core-domains`) — Grounding Ideas into Architecture**:
-  - **Overview**: Prevents AI from prematurely writing implementation code from raw ideas or unstructured notes.
-  - **Mechanism**: Conducts a structured 3-round alignment interview clarifying core entities, user journeys, and module boundaries.
-  - **Output**: Generates a verified PRD (`prd.md`), domain models (`domains.md`), and system architecture blueprints in `context/core-domains/` before writing any application code.
+- Each skill works from its basis files in `context/`, which install with the skill. Basis files on the same topic feed one output file.
+- Only what your project needs is written. A small tool does not get a database or disaster recovery document.
+- Every statement comes from your answers, your files, or your code. Unknown facts are asked, or listed as open questions.
+- Existing documents are updated only after you approve the change.
 
-- **`define-enterprise-context` (`/define-enterprise-context`) — Production Hardening & Standards**:
-  - **Overview**: Ensures the system meets enterprise production standards rather than remaining an unhardened MVP.
-  - **Mechanism**: Scaffolds 23 software engineering domains across 45 production specification templates covering disaster recovery, auth/RBAC matrices, rate limiting, audit logging, and observability thresholds.
-  - **Output**: Establishes a comprehensive enterprise reference under `context/software-engineering/` to prevent AI agents from generating insecure or non-compliant patterns.
+The skills:
 
-- **`engineering-loop` (`/engineering-loop-suite`) — Safe Feature Execution & Test Gates**:
-  - **Overview**: Provides strict guardrails for routine feature development and refactoring without breaking existing codebase state.
-  - **Mechanism**: Enforces the 5-stage engineering lifecycle (**Blueprint -> UI Tokens -> Code Inspection -> Context Checkpoint -> Failure Triage**).
-  - **Output**: Blocks unverified code mutations. All changes route through an architectural blueprint and automated failure triage in `context/engineering-loop/`.
+- **`define-core-domains` (`/define-core-domains`): Grounding Ideas into Architecture**
+  - Uses `context/core-domains/`. Asks about gaps in your idea, then writes files such as
+    `product-requirements.md`, `system-architecture.md`, and `database-schema.md` when they apply.
+- **`define-enterprise-context` (`/define-enterprise-context`): Production Standards**
+  - Uses `context/software-engineering/`. Checks which of its 23 domains apply, records the
+    confirmed facts in files such as `security-policies.md`, and audits for drift.
+- **`engineering-loop` (`/engineering-loop-suite`): Feature Execution**
+  - Uses `context/engineering-loop/`. Runs blueprint, UI tokens, code inspection, checkpoint,
+    and failure triage. `implementation-plan.md` and `task-tracker.md` are working files.
+
+These are instructions to a model. Review the generated documents.
 
 ## Project Foundation and Specifications
 

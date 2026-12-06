@@ -22,7 +22,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why interview depth beats assumption speed (wrong PRDs cost quarters, rejected premature writing) and why codebase verification precedes every assertion.
 - **Authority:** Owns requirement extraction, feature scoping, and PRD artifact generation.
 - **Must not define:** Direct application implementation code; PRD does not include specific file paths or code snippets.
-- **Normative base:** `core/fellowship/gandalf.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and native template in `context/core-domains/product-requirements.md`.
+- **Normative base:** `core/fellowship/gandalf.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and the project's `docs/context/product-requirements.md`, when present.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-3 (no success criteria), AP-16 (context dump), AP-28 (no stop condition), and AP-45 (no human review trigger).
 
 ## 1. Intent (9 Dimensions)

@@ -22,7 +22,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why deny-by-default beats allowlists (unlisted access fails closed, rejected permissive defaults), why tenant checks ride every query (isolation proven per statement, rejected trust-the-caller), and why zero high-or-critical gates releases.
 - **Authority:** Tier-5 normative skill for `skills/security/verify-owasp-asvs/`. Owns ASVS verification guidance.
 - **Must not define:** Application UI layouts or stylistic choices.
-- **Normative base:** `core/fellowship/boromir.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `rules/security/owasp-defensive-shield.md`, `context/core-domains/security-policies.md`.
+- **Normative base:** `core/fellowship/boromir.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `rules/security/owasp-defensive-shield.md`, `docs/context/security-policies.md`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-18 (unverified controls), AP-26 (no scope boundary), and AP-28 (no stop condition).
 
 ## 1. Intent (9 Dimensions)

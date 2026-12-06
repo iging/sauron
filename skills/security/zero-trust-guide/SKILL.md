@@ -22,7 +22,7 @@ antiPatternsPrevented:
 - **Seniority bar:** Staff (Appendix B). Records why attested identity beats network location (compromised networks lie, rejected perimeter trust), why short-lived credentials beat static secrets (theft windows shrink to minutes, rejected eternal tokens), and why every packet authenticates.
 - **Authority:** Tier-5 normative skill for `skills/security/zero-trust-guide/`. Owns identity architecture guidance.
 - **Must not define:** Application UI theme tokens.
-- **Normative base:** `core/fellowship/boromir.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `rules/security/owasp-defensive-shield.md`, `context/core-domains/security-policies.md`.
+- **Normative base:** `core/fellowship/boromir.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`, `rules/security/owasp-defensive-shield.md`, `docs/context/security-policies.md`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-18 (implicit trust), AP-26 (no scope boundary), and AP-28 (no stop condition).
 
 ## 1. Intent (9 Dimensions)

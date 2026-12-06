@@ -1,6 +1,6 @@
 ---
 name: define-enterprise-context
-description: "Execute a deep multi-phase enterprise interview to scaffold, populate, and maintain the 23 Enterprise Software Engineering Context domains (45 specification templates) into projects/<project-name>/context/software-engineering/. Run when establishing enterprise-grade agentic context, auditing documentation drift, or initializing production infrastructure and architectural specifications. Use when: Define enterprise context / scaffold enterprise architecture / setup 23 domains / Bootstrap enterprise project context / audit documentation drift across 45 specs."
+description: "Record the production standards a system really needs in the project's docs/context folder: security, deployment, recovery, observability, compliance, and other concerns that apply, and audit existing documents for drift. Use when: Define enterprise context / Document enterprise architecture and production standards / Bootstrap enterprise project context / audit documentation drift."
 department: architecture
 ownerAgent: gandalf
 triggerCommand: /define-enterprise-context
@@ -20,144 +20,117 @@ antiPatternsPrevented:
 
 ## 0. Identity
 
-- **Role:** Master Planner. Owns enterprise discovery sequencing with approval gates before production hardening specs.
+- **Role:** Master Planner. Owns discovery of production concerns with approval gates.
 - **Role source:** Appendix A of `skills/_template/skill-name/SKILL.md` (Master Planner).
-- **Seniority bar:** Staff (Appendix B). Records why interview depth beats template filling (missed domains become incidents, rejected checkbox coverage) and why hardening follows discovery, never precedes it.
-- **Authority:** Owns the enterprise context generation and audit lifecycle. Scaffolds verified templates from `context/software-engineering/` into `projects/<project-name>/context/software-engineering/`. Cannot mutate global framework rules or commit uncontained files to repository root.
-- **Must not define:** Direct application feature code; global framework core files.
-- **Normative base:** `core/fellowship/gandalf.md`, `core/fellowship/aragorn.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, and native templates in `context/software-engineering/`.
-- **Anti-pattern gate:** Blocks AP-1 (vague task), AP-3 (no success criteria), AP-11 (forgotten context), AP-26 (no scope boundary), AP-44 (unlocked filesystem), and AP-45 (no human review trigger). Never write files to disk before the multi-phase deep interview protocol is executed and confirmed.
+- **Seniority bar:** Staff (Appendix B). Judges which concerns apply, because covering irrelevant ones hides the missing ones.
+- **Authority:** Creates, updates, and audits documents in `docs/context/` of the user's project.
+- **Must not define:** Application code, infrastructure code, migrations, or global rules.
+- **Normative base:** `core/fellowship/gandalf.md`, `core/fellowship/aragorn.md`, `rules/engineering/architecture-boundaries.md`, `references/anti-patterns.md`, [the output contract](references/output-contract.md), and the basis files in `references/software-engineering/` (`context/software-engineering/` in the Sauron repository).
+- **Anti-pattern gate:** Blocks vague tasks, missing scope boundaries, and writing without human review.
 
 ## 1. Intent (9 Dimensions)
 
-| #   | Dimension        | Value                                                                                                                                               |
-| --- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Task             | Conduct deep architectural interview, discover enterprise stack, and scaffold the 23 software engineering domains into project context.             |
-| 2   | Target Tool      | Any agent runtime reading markdown skills: Claude Code, Cursor, Copilot, Windsurf, Kiro, Cline, raw API.                                            |
-| 3   | Output Format    | Structured project-scoped context tree (`projects/<project-name>/context/software-engineering/`) and executive audit summary in chat.               |
-| 4   | Constraints      | Execute deep interview protocol via references. Require explicit confirmation before writing files. Zero root directory pollution.                  |
-| 5   | Input            | User architectural requirements; codebase manifests; native templates from `context/software-engineering/`.                                         |
-| 6   | Context          | Eliminates agent hallucination, architectural drift, security blindspots, and lack of domain governance in enterprise systems (AP-1, AP-26, AP-44). |
-| 7   | Audience         | Enterprise architects, engineering leads, founders, and downstream fellowship agents building complex systems.                                      |
-| 8   | Success Criteria | Multi-phase interview completed; 23 domain directories scaffolded with verified facts; user approval recorded.                                      |
-| 9   | Examples         | See Section 10.                                                                                                                                     |
+| #   | Dimension        | Value                                                                           |
+| --- | ---------------- | ------------------------------------------------------------------------------- |
+| 1   | Task             | Document the production standards that apply to this system, and nothing else.  |
+| 2   | Target Tool      | Any agent runtime that reads Markdown skills.                                   |
+| 3   | Output Format    | Topic files in `docs/context/` and a short summary in chat.                     |
+| 4   | Constraints      | No invented targets, vendors, or controls. Approval before writing.             |
+| 5   | Input            | User answers, manifests, infrastructure and pipeline files, existing documents. |
+| 6   | Context          | A standard that nobody agreed to misleads every agent that reads it.            |
+| 7   | Audience         | Architects, leads, owners, and the agents who build from these documents.       |
+| 8   | Success Criteria | Every applicable concern is recorded or listed as open, with sources.           |
+| 9   | Examples         | See Section 10.                                                                 |
 
 ## 2. Trigger Matrix
 
-| Trigger                                                                            | Fire? | Notes                                                    |
-| ---------------------------------------------------------------------------------- | ----- | -------------------------------------------------------- |
-| "Define enterprise context / scaffold enterprise architecture / setup 23 domains"  | YES   | Core trigger.                                            |
-| "Bootstrap enterprise project context / audit documentation drift across 45 specs" | YES   | Core trigger.                                            |
-| `/define-enterprise-context` or `/scaffold-enterprise-context`                     | YES   | Core trigger.                                            |
-| Basic MVP brain dump for a simple app                                              | NO    | Route to `skills/architecture/define-core-domains/SKILL.md`. |
-| Feature planning on an already scaffolded codebase                                 | NO    | Route to `skills/workflow/engineering-loop-suite/SKILL.md`.    |
+| Trigger                                                          | Fire? | Notes                              |
+| ---------------------------------------------------------------- | ----- | ---------------------------------- |
+| "Define enterprise context / document enterprise architecture"   | YES   | Core trigger.                      |
+| "Bootstrap enterprise project context / audit documentation drift" | YES | Core trigger.                      |
+| `/define-enterprise-context` or `/scaffold-enterprise-context`   | YES   | Core trigger.                      |
+| A first idea for a simple app                                    | NO    | Route to `define-core-domains`.    |
+| Feature planning on a documented codebase                        | NO    | Route to `engineering-loop-suite`. |
 
 ## 3. Execution Workflow
 
-### Step 1: Project Scope & Repository Audit
+### Step 1: Read What Exists
 
-- **Action:** Request or confirm the target project name (`projects/<project-name>/`). For existing (brownfield) repositories, inspect manifests (`package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`) and directory layout to detect existing stack components.
-- **Input:** Target project name and workspace files.
-- **Stop Condition:** If project name cannot be determined, halt and ask the user.
-- **Validation:** Target directory established (`projects/<project-name>/context/software-engineering/`).
+- **Action:** Read the [output contract](references/output-contract.md). Confirm the project root. Read `docs/context/`, instruction files, manifests, infrastructure and pipeline files. Report older context locations.
+- **Input:** The workspace.
+- **Stop Condition:** Ask which root to use when the workspace holds several projects.
+- **Validation:** Known facts are listed with their sources.
 
-### Step 2: Enterprise Deep Interview Protocol
+### Step 2: Decide What Applies
 
-- **Action:** Execute the structured 4-phase interview per `skills/architecture/define-enterprise-context/references/interview-protocol.md`:
-  - **Phase 1:** Project Identity & Core Architecture Tier (`architecture/`, `backend/`, `database/`, `decisions/`).
-  - **Phase 2:** Platform, Cloud & Infrastructure Tier (`infrastructure/`, `deployment/`, `deployment-platform/`, `development/`, `developer-experience/`).
-  - **Phase 3:** Security, Governance & Resilience Tier (`security/`, `governance-and-policy/`, `quality-and-compliance/`, `disaster-recovery/`, `cost-and-finops/`).
-  - **Phase 4:** Extended Operations, AI & Data Tier (`data-engineering/`, `ai-and-ml/`, `integrations/`, `observability/`, `performance/`, `frontend/`, `mobile/`, `roadmap/`, `testing/`).
-- **Input:** User responses to phase interview questions.
-- **Stop Condition:** Do not skip phases. If answers are ambiguous, ask targeted follow-up questions before advancing.
-- **Validation:** All relevant enterprise tiers clarified and confirmed.
+- **Action:** Mark each of the 23 domains in the [domain index](references/context-domains.md) as applies, does not apply, or unknown. For applicable domains, read their basis files in `references/software-engineering/<domain>/`. Show the result for correction.
+- **Input:** The known facts.
+- **Stop Condition:** Wait for the user's correction.
+- **Validation:** Every unknown has a question or an open entry.
 
-### Step 3: Synthesis & Scaffolding Blueprint Gate
+### Step 3: Fill the Gaps
 
-- **Action:** Present an executive blueprint summarizing the confirmed architecture, stack selections, and list of domain folders to be provisioned, and the folder-structure.md proposal under the project's core-domains context. Request explicit user approval.
-- **Input:** Gathered facts from Step 2.
-- **Stop Condition:** Halt and wait for user confirmation before writing or modifying any context files.
-- **Validation:** Explicit human review recorded (AP-45 compliance).
+- **Action:** Follow the [interview protocol](references/interview-protocol.md) for applicable gaps only.
+- **Input:** Applicable concerns with missing facts.
+- **Stop Condition:** Wait after each batch of questions.
+- **Validation:** Answers are recorded as given, and deferred items are open.
 
-### Step 4: Template Provisioning & Dynamic Expansion
+### Step 4: Agree the File List
 
-- **Action:** Ensure `projects/<project-name>/context/software-engineering/` directory structure exists. Read native specification templates from `context/software-engineering/` and populate verified facts:
-  - Inject confirmed architecture decisions, topology diagrams, models, and SLAs.
-  - Strictly preserve `[PLACEHOLDER: ...]` markers for any open or undecided details.
-  - **Dynamic Enterprise Expansion:** If the grilling interview surfaced specialized enterprise requirements (for example, multi-tenant isolation, fine-grained RBAC/ABAC matrices, gRPC contracts, horizontal sharding, or multi-region failover), dynamically generate and populate those specialized specification files under the corresponding domain directory per `references/context-domains.md` §5.
-- **Input:** Approved blueprint, native baseline templates from `context/software-engineering/`, and confirmed enterprise expansion specs.
-- **Stop Condition:** Stop if attempting to write outside `projects/<project-name>/context/`.
-- **Validation:** All selected domain folders, baseline specs, and dynamic enterprise expansion files written cleanly inside the project directory.
+- **Action:** Name the files to create or update, their sections, the concerns judged not applicable, and the open questions.
+- **Input:** The gathered facts.
+- **Stop Condition:** Halt and wait for confirmation before writing or changing any document.
+- **Validation:** Explicit human review is recorded.
 
-### Step 5: Automatic Folder Structure Proposal
+### Step 5: Write or Audit
 
-- **Action:** Automatically run skills/architecture/propose-folder-structure/SKILL.md after the enterprise specifications are ready. Reuse product stage, team size and ownership, app surfaces, domain language, and stack from the existing interview. Capture these decision inputs during that interview. If necessary, the parent workflow prepares only the approved projects/<project-name>/context/core-domains/ documentation container. The advisor itself creates no directories.
-- **Input:** Approved software-engineering context and any existing core-domain foundation files.
-- **Stop Condition:** Ask a targeted clarification only when a missing decision input changes the pattern. Do not create proposed application folders, src/ files, packages, infrastructure, or perform moves. The no src/ rule remains in force.
-- **Validation:** Write only projects/<project-name>/context/core-domains/folder-structure.md as the additional proposal. Include its chosen pattern, alternatives, reasons, and brownfield migration path in the handoff summary. No proposed tree is provisioned.
+- **Action:** Write the approved files into `docs/context/` following the contract, and update the index. For an audit, report drifted and unsupported statements with their location and change them only after approval.
+- **Input:** The approved list.
+- **Stop Condition:** Do not write outside `docs/context/`.
+- **Validation:** No placeholders or empty sections. Each file ends with its sources.
 
-### Step 6: Verification & Handoff Summary
+### Step 6: Automatic Folder Structure Proposal
 
-- **Action:** Present the completion summary detailing scaffolded domain folders, total baseline specs, dynamic enterprise expansion specs created, remaining placeholders to populate, and recommended fellowship agents to proceed with development.
-- **Input:** Provisioned directory state.
-- **Stop Condition:** Output summary and await developer commands.
-- **Validation:** Output matches Section 4 specification.
+- **Action:** Run [propose-folder-structure](../propose-folder-structure/SKILL.md) when the system has application code and no approved layout is recorded.
+- **Input:** The documents in `docs/context/`.
+- **Stop Condition:** Ask only when a missing fact changes the proposed layout. The no src/ rule remains in force: create no folders, source files, or moves.
+- **Validation:** Only `docs/context/folder-structure.md` is written. When the step does not apply or the skill is not installed, say so.
+
+### Step 7: Verification and Handoff Summary
+
+- **Action:** Present the summary and offer the one-line pointer for `AGENTS.md`.
+- **Input:** The written files.
+- **Stop Condition:** Wait for the developer's next instruction.
+- **Validation:** Output matches Section 4.
 
 ## 4. Output Specification
 
 ```markdown
-# Enterprise Context Summary: [project-name]
+# Enterprise Context Summary: [project]
 
-Target Path: projects/[project-name]/context/software-engineering/
-Audited Domains: 23 Total | Baseline Specs: [N]/45 | Enterprise Expanded Specs: [N]
-
-## Provisioned Domain Folders:
-
-- architecture/ ([system-architecture.md, component-topology.md, data-flow-and-runtime.md, + dynamic expansion specs])
-- backend/ ([api-design-and-contracts.md, service-boundaries-and-logic.md, + dynamic expansion specs])
-- database/ ([schema-and-data-models.md, data-lifecycle-and-integrity.md, + dynamic expansion specs])
-- security/ ([auth-and-data-protection.md, security-and-threat-model.md, + dynamic expansion specs])
-- [Additional provisioned domain directories...]
-
-## Enterprise Expansion Specifications Generated:
-
-- [domain]/[custom-enterprise-spec].md: [Purpose and architecture role]
-
-## Folder Structure Proposal:
-
-Path: projects/[project-name]/context/core-domains/folder-structure.md
-Chosen pattern: [Pattern and reasons]
-Alternatives and adoption: [Rejected options and brownfield path when needed]
-No proposed application folders or files are created.
-
-## Locked Architectural Invariants:
-
-- Topology: [e.g., Event-Driven Modular Monolith]
-- Compute Runtime: [e.g., AWS EKS / Kubernetes]
-- Recovery Targets: RTO: [< 1h] | RPO: [< 5m]
-
-## Remaining Placeholders:
-
-- [domain/spec.md]: [PLACEHOLDER details requiring further team sign-off]
+- **Location:** docs/context/
+- **Written or updated:** [file and what changed]
+- **Concerns that do not apply:** [concern and reason]
+- **Drift found:** [location and statement, for an audit]
+- **Open questions:** [question and the file that needs it]
 ```
 
 ## 5. Validation Gate
 
-- [ ] Project-scoped directory established (`projects/<project-name>/context/software-engineering/`).
-- [ ] 4-phase interview protocol from `skills/architecture/define-enterprise-context/references/interview-protocol.md` completed.
-- [ ] Explicit user approval received prior to writing context files.
-- [ ] All 23 domain directories utilize native templates from `context/software-engineering/`.
-- [ ] Undecided facts retain exact `[PLACEHOLDER: ...]` syntax without fabricated data.
-- [ ] Automatic folder-structure-advisor step writes only its proposal and creates no proposed application layout.
-- [ ] Zero uncontained context sprawl in repository root.
+- [ ] Each concern was judged for relevance.
+- [ ] Every statement traces to the user, a project file, or the code.
+- [ ] No file exists for a concern that does not apply.
+- [ ] All files are directly inside `docs/context/`.
+- [ ] Open points are listed, not guessed.
+- [ ] Explicit user approval received before writing.
 
 ## 6. Anti-Triggers and Calibration
 
-- **Under-execution threshold:** Writing context files without conducting the deep interview protocol, or writing flat files in the root.
-- **Over-execution threshold:** Generating application source code (`src/`), database migration scripts, or IaC terraform files during context definition.
-- **Calibration default:** Keep all enterprise specifications contained within the target project's context directory.
+- **Under-execution threshold:** Skipping a concern that clearly applies because nobody mentioned it.
+- **Over-execution threshold:** Documenting disaster recovery or compliance the system does not have.
+- **Calibration default:** Raise a possibly relevant concern as a question, not as a document.
 
 ## 10. Examples
 
-**Input:** "/define-enterprise-context for a multi-tenant fintech banking API called apex-pay."
-**Output:** Agent triggers Phase 1 of `skills/architecture/define-enterprise-context/references/interview-protocol.md`, collects security, compliance (SOC2/PCI-DSS), database, and compute requirements, receives confirmation, and provisions the 23 domain directories in `projects/apex-pay/context/software-engineering/`.
+**Input:** "/define-enterprise-context for our multi-tenant billing API."
+**Output:** The agent reads the repository, lists which concerns apply, asks about tenant isolation, recovery targets, and compliance, then writes only the confirmed files such as `security.md` and `deployment.md` with the open questions listed.
