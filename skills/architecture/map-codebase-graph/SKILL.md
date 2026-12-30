@@ -92,11 +92,13 @@ All generated artifacts adhere to:
 | `graph-report.md` | Quantitative architecture analysis and circularity checks | `.sauron/graph/graph-report.md` |
 | `graph.html`      | Interactive in-browser visual dependency exploration      | `.sauron/graph/graph.html`      |
 
-**`graph.html` layout (galaxy view):**
+**How to read `graph.html`:**
 
-- Each top-level department (`backend`, `frontend`, `packages`, and so on) is its own spiral galaxy, with hub modules in the bright core. The galaxies are spread across a wide "multiverse", so a large codebase never collapses into one round blob. The layout is deterministic and needs no physics. The Physics toggle starts paused.
-- Imports inside a department are lines in that galaxy's color. Imports between departments are dashed amber "timeline branches".
+- Each top-level folder (`backend`, `frontend`, `packages`, and so on) is its own world, drawn as a small universe. Each file is a tower on it. Taller towers have more lines, and more lit windows mean more files import it.
+- The worlds drift together slowly when the page opens. Three guardians fly in from their own small universe and hold them with an open gap between the grounds. Anchor draws the ionosphere into a curtain that joins the air of both worlds around the gap, Loom releases glass hoops into every gap, where they grow and close into a standing globe, and then Tide swims from inside one world to the next and draws a turning column of sea through the globe. Each step starts when the one before it is complete. The hold lasts about 30 seconds and then starts to weaken. Towers break where they are hit. The guardians and the damage are only a picture and say nothing about the code. Ember then comes to the middle of the largest gap without a call. **Separate the worlds** calls Ember sooner. The wave of light pushes every world away over about 30 seconds and repairs the towers. The other three keep holding until every world is apart, and only then fly home. If someone presses **Start the incursion** after Ember has come, the worlds can crash, and Ember returns for the ruins. Labels then show how many imports run between each pair of folders. **Start the incursion** lets them collide again.
+- "Between folders" in the panel lists which folder uses which. Pick a pair to see only those imports and the files they reach.
+- Pick a file to see what it imports (white lines) and what imports it (orange lines). Press Esc or **Reset view** to clear.
+- Deep link: `graph.html#world=backend` opens on that folder. Older `#galaxy=backend` links still work.
+- The page is one offline file. It loads no library, font, or image, and needs a browser with WebGL2. With reduced motion turned on, the worlds start apart and still.
 - Imports are resolved from relative paths, from `tsconfig.json` or `jsconfig.json` `paths` aliases (for example `@/components/x`, the nearest config above the file), and from workspace package names (for example `@acme/shared`, found in `package.json` files one or two levels below the root).
-- Department chips have an active state. Click a chip to highlight that galaxy, zoom to it, and dim the rest. Click it again, press Esc, or use Reset to clear.
-- Deep link: `graph.html#galaxy=backend` opens with that galaxy active.
 - Agent worktree copies under `.claude/worktrees/` are skipped when scanning. So are framework build outputs and caches (`.next`, `.nuxt`, `.svelte-kit`, `.astro`, `.output`, `.vercel`, `.turbo`, `.expo`, `.angular`, `.cache`, `__pycache__`, `.venv`, `venv`, `target`, and others), because they hold generated code, not source.
