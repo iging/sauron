@@ -108,6 +108,6 @@ export type CreateUserRequest = z.infer<typeof CreateUserRequestSchema>;
 
 ## Related Skills
 
-- [plan-feature.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/architecture/plan-feature.md)
-- [aragorn.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/fellowship/aragorn.md)
-- [security-audit.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/security/security-audit.md)
+- [plan-feature.md](plan-feature.md)
+- [aragorn.md](../../fellowship/aragorn.md)
+- [security-audit.md](../security/security-audit.md)

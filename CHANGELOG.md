@@ -4,15 +4,40 @@ Notable changes to Sauron. Versions follow [Semantic Versioning](https://semver.
 
 ## [Unreleased]
 
+### Upgrading
+
+- `sauron upgrade` now rewrites skill IDs that were renamed or retired, using a table that ships in
+  the package, and reports skill folders, guide text, documents, and context folders that an older
+  install left behind. `--prune` removes unchanged leftover skill folders with a backup. See
+  `docs/01-getting-started/upgrading.md`.
+- `sauron add` saves the skill in `sauron.config.yaml`, so `sync` keeps it.
+- `context.dir` in the config sets the context folder, and `sauron context check` finds
+  placeholders, missing sources, empty sections, broken links, and nested folders. `sauron doctor`
+  mentions the result.
+- **Breaking:** Node.js 22 or newer. Node 20 reached end of life.
+
 ### Added
 
+- `sauron status --json` prints the runtimes, agents, and skill count in a stable shape.
+- Published schemas for agent specs and trace events, in `schema/`. See
+  `docs/01-getting-started/building-on-core.md`.
 - `write-less-code` includes guidance on settling a request before coding, verifiable goals, and
   surgical changes to existing code.
 - `write-less-code` carries its own design references: code design, functions, naming, modules,
   design patterns, splitting files, and error handling.
+- `design-suite` has five anti-slop core rules for any design: hierarchy, simple layout, typography,
+  removing what does not belong, and brand consistency. Sixteen of its skills load them.
+- `design-suite` has a CSS units guide that says when to use `rem`, `%`, `px`, `vw`, and `em`. Twelve
+  of its skills load it for web work, and `lint-ui-code` reports three unit mistakes.
 
 ### Changed
 
+- The page from `sauron graph` is redesigned. Each folder is a world, each file is a tower, and the
+  worlds slowly close in on each other. Four original guardians, Anchor, Tide, Loom, and Ember, hold
+  them apart with the ionosphere, a globe of glass hoops, and a turning column of sea in each gap. Towers
+  break where they are hit. When the three tire, or when you press a button, Ember comes to the
+  middle and pushes every world apart. The others hold on until that is done. The page then labels
+  the imports between folders. It works offline, with no library or web font.
 - **Breaking:** `define-core-domains`, `define-enterprise-context`, `engineering-loop-suite`, and
   `propose-folder-structure` write to a flat `docs/context/` folder in your project instead of
   `projects/<name>/context/`.
@@ -25,6 +50,22 @@ Notable changes to Sauron. Versions follow [Semantic Versioning](https://semver.
 
 ### Fixed
 
+- `sauron graph` on a subfolder such as `src` now resolves aliases from the `tsconfig.json` or
+  `jsconfig.json` above it.
+- 64 brand preset `DESIGN.md` files have valid YAML again. Their text styles and components had lost
+  their nesting.
+- `sauron scan` covers a full install for every runtime. Limits are now 4000 files and 32 MiB.
+- `build-excel-spreadsheet` no longer calls a script that was never included. It checks formulas with
+  LibreOffice.
+- The Excel guide in `build-excel-spreadsheet` is rewritten. The old one carried a license that did not
+  match this package.
+- Old details across the guides, agent files, and project specs: Node version, skill and department
+  counts, runtime file paths, and skill names from before 5.0.0. `docker/README.md` used a skill name
+  that no longer exists.
+- Notes in `core/skills/` linked to files on one developer's computer. They now use relative links.
+- `design-suite` works from a plain request such as "enhance this page". Its links pointed to folders
+  that exist only in the Sauron repository, so installed copies could not open them. It now names the
+  skill it picked, reads the references that skill requires, and lists what it read.
 - The basis files now ship in the npm package and release bundle, and install with their skill under
   `references/`. Earlier packages did not include them.
 

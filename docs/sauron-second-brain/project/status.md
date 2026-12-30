@@ -1,9 +1,24 @@
 # Status
 
-Updated: 2026-12-05. Current sources: [[phase-1-11-review]] and [[open-items]].
+Updated: 2026-12-31. Current sources: [[phase-1-11-review]] and [[open-items]].
 
 ## Current work
 
+- 2026-12-31: the landing page has new depth, scroll motion, a tool picker, and the eye cursor, merged as landing PR 4 from
+  `feat/landing-redesign`. Its checks, build, and six screen widths pass. The backup is
+  `sauron-backup-2026-12-04/landing-before-depth-2026-12-31/`.
+- 2026-12-31: full handoff for the 6.0 work, the landing redesign, and the graph page is in
+  `docs/handoffs/2026-12-31-sauron-6-landing-and-graph.md`. After it, Theme C was merged by hand and all 6.0
+  work was committed by theme on `feature/sauron-6-0` for one pull request. Version is still 5.0.0.
+- 2026-12-30: the `sauron graph` page is redesigned as a slow 3D incursion in
+  `scripts/graph/incursion/`, with four original guardians, on feature/sauron-6-0.
+  The hold has an open gap, towers break on impact, and the guardians fly with real limits. 454 tests pass.
+- 2026-12-30: old details corrected across guides, agent files, project specs, and core skill notes,
+  on feature/sauron-6-0.
+- 2026-12-06: 6.0 work on feature/sauron-6-0. Done: Node 22 minimum,
+  `add` saves the skill, `upgrade` rewrites skill IDs and reports leftovers (`--prune`), `context.dir`,
+  `context check`, doctor mention. 431 tests pass. Theme C (schemas, `status --json`) was built in a separate
+  worktree.
 - 2026-12-05: sauron-ai 5.0.0 is published. After it, the context skills moved to a flat
   docs/context/ in the user's project (uncommitted, breaking). The context/ files stay as their
   basis and now ship with the package.

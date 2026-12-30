@@ -107,6 +107,6 @@ describe("calculateDiscountedTotal", () => {
 
 ## Related Skills
 
-- [edge-fuzzer.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/qa/edge-fuzzer.md)
-- [merry.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/fellowship/merry.md)
-- [plan-feature.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/architecture/plan-feature.md)
+- [edge-fuzzer.md](edge-fuzzer.md)
+- [merry.md](../../fellowship/merry.md)
+- [plan-feature.md](../architecture/plan-feature.md)

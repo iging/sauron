@@ -4,7 +4,7 @@
 
 ## Project Guidelines
 
-- **Environment**: Node.js 20+, TypeScript 5.5+, ESM.
+- **Environment**: Node.js 22+, TypeScript 7+, ESM.
 - **Import Standard**: Explicit `.js` extension for all internal imports. Zero barrel files.
 - **File Mutation**: Route all writes through `ConflictManager` to maintain audit trail and backups.
 - **Writing Standard**: Present tense, active voice, English language exclusively. 0 emojis, 0 Latin abbreviations, 0 em dashes.

@@ -4,7 +4,7 @@
 
 ## Operational Mandates
 
-- **Stack**: Node.js 20+, TypeScript 5.5+, ESM (`"type": "module"`).
+- **Stack**: Node.js 22+, TypeScript 7+, ESM (`"type": "module"`).
 - **Import Rules**: Use direct `.js` imports for relative TypeScript modules. Zero barrel files.
 - **Safety**: Route all file creations and updates through `ConflictManager.safeWrite()`.
 - **Tone**: Present tense, active voice, English language exclusively. 0 emojis, 0 Latin abbreviations, 0 em dashes.

@@ -5,7 +5,7 @@
 <project_context>
 Sauron is a universal AI agent harness that synchronizes instructions across 20 AI coding runtimes.
 
-- Language: TypeScript 5.5+
+- Language: TypeScript 7+
 - Module System: ECMAScript Modules (ESM)
 - Test Runner: Native Node.js test runner
   </project_context>

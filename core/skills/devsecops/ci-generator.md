@@ -112,6 +112,6 @@ jobs:
 
 ## Related Skills
 
-- [conventional-commit.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/devsecops/conventional-commit.md)
-- [security-audit.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/security/security-audit.md)
-- [tdd-runner.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/qa/tdd-runner.md)
+- [conventional-commit.md](conventional-commit.md)
+- [security-audit.md](../security/security-audit.md)
+- [tdd-runner.md](../qa/tdd-runner.md)

@@ -100,6 +100,6 @@ export class UserRepository {
 
 ## Related Skills
 
-- [secrets-scan.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/security/secrets-scan.md)
-- [boromir.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/fellowship/boromir.md)
-- [schema-design.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/architecture/schema-design.md)
+- [secrets-scan.md](secrets-scan.md)
+- [boromir.md](../../fellowship/boromir.md)
+- [schema-design.md](../architecture/schema-design.md)

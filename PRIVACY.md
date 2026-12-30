@@ -16,7 +16,6 @@ The CLI makes no network requests of its own. These related actions do use a net
 | :-------------------------------------------------------- | :-------------------------------------------------------------- |
 | Installing or running through `npx`, `pnpm dlx`, or `npm` | Your package registry                                           |
 | Running `bin/install.sh` or `bin/install.ps1`             | Your package registry                                           |
-| Opening `.sauron/graph/graph.html` in a browser           | Google Fonts and unpkg, which serve its fonts and graph library |
 | Using an AI coding tool with Sauron files                 | That tool and its provider, under their own terms               |
 
 Sauron only writes instruction files for AI coding tools. What those tools send, and to whom, is set by each tool.

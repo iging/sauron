@@ -84,6 +84,6 @@ Tasks:
 
 ## Related Skills
 
-- [schema-design.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/architecture/schema-design.md)
-- [tdd-runner.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/qa/tdd-runner.md)
-- [gandalf.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/fellowship/gandalf.md)
+- [schema-design.md](schema-design.md)
+- [tdd-runner.md](../qa/tdd-runner.md)
+- [gandalf.md](../../fellowship/gandalf.md)
