@@ -27,7 +27,7 @@ State the target in the Design Read before any other decision.
 
 | Platform   | Layout unit                    | Text unit                       | Note                                       |
 | ---------- | ------------------------------ | ------------------------------- | ------------------------------------------ |
-| Web        | CSS px, `rem`                  | `rem`                           | `rem` follows the user's browser font size |
+| Web        | `%`, `rem`, `fr`               | `rem`                           | Full rules per property in `css-units.md`  |
 | iOS, macOS | point (pt)                     | point, through text styles      | Text styles follow Dynamic Type            |
 | Android    | density-independent pixel (dp) | scalable pixel (sp)             | `sp` follows the user's font scale         |
 | Windows    | effective pixel (epx)          | epx, through the type ramp      | Follows system scale and text scaling      |

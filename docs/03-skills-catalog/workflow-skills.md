@@ -72,13 +72,13 @@ advice, broker access or order execution.
 
 | Internal mode | Purpose |
 | :-- | :-- |
-| market-review | Dated market, sector and macro context. |
-| asset-research | Primary-source research on public companies and instruments. |
-| portfolio-review | Descriptive exposure and overlap analysis for supplied holdings. |
-| trade-process | Neutral research, risk and instrument education. |
-| investor-journal | Structure supplied investment notes and outcomes. |
-| strategy-evaluation | Review a user-defined method and its data limits. |
-| investment-source-check | Check sources against official records and advisories. |
+| review-market | Dated market, sector and macro context. |
+| research-investment-asset | Primary-source research on public companies and instruments. |
+| review-portfolio | Descriptive exposure and overlap analysis for supplied holdings. |
+| explain-trade-risk | Neutral research, risk and instrument education. |
+| write-investor-journal | Structure supplied investment notes and outcomes. |
+| evaluate-investment-strategy | Review a user-defined method and its data limits. |
+| check-investment-source | Check sources against official records and advisories. |
 
 The source directory contains 189 unique candidate hostnames. It is a discovery
 index, not an audit or trust rating.

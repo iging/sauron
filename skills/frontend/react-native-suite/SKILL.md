@@ -72,7 +72,7 @@ antiPatternsPrevented:
 
 ```json
 {
-  "module": "mobile-react-native",
+  "module": "react-native-suite",
   "target_skill": "skills/frontend/react-native-suite/build-expo-screens/SKILL.md"
 }
 ```

@@ -1,5 +1,5 @@
 ---
-name: expo-native-ui
+name: build-expo-screens
 description: Build beautiful, native-feeling Expo screens using Apple HIG styling and native controls. Covers semantic colors, media, animations, visual effects, gradients, and responsive layout. Use by default for all mobile UI tasks unless Tailwind is explicitly requested.
 version: 1.1.1
 license: MIT

@@ -12,255 +12,255 @@ description: |
  mass-market dealership tone without crossing into luxury.
 
 colors:
- primary: "#ffed00"
- primary-deep: "#e6d200"
- on-primary: "#000000"
- ink: "#000000"
- body: "#222222"
- charcoal: "#333333"
- mute: "#666666"
- ash: "#8a8a8a"
- stone: "#c4c4c4"
- on-dark: "#ffffff"
- on-dark-mute: "rgba(255,255,255,0.72)"
- canvas: "#ffffff"
- surface-soft: "#f7f7f7"
- surface-card: "#ffffff"
- surface-dark: "#000000"
- surface-deep: "#111111"
- hairline: "#f2f2f2"
- hairline-strong: "#000000"
- divider-dark: "rgba(255,255,255,0.16)"
- badge-new: "#ffed00"
- link: "#0000ee"
- error: "#be6464"
- warning: "#f0ad4e"
- success: "#8dc572"
- info: "#337ab7"
+  primary: "#ffed00"
+  primary-deep: "#e6d200"
+  on-primary: "#000000"
+  ink: "#000000"
+  body: "#222222"
+  charcoal: "#333333"
+  mute: "#666666"
+  ash: "#8a8a8a"
+  stone: "#c4c4c4"
+  on-dark: "#ffffff"
+  on-dark-mute: "rgba(255,255,255,0.72)"
+  canvas: "#ffffff"
+  surface-soft: "#f7f7f7"
+  surface-card: "#ffffff"
+  surface-dark: "#000000"
+  surface-deep: "#111111"
+  hairline: "#f2f2f2"
+  hairline-strong: "#000000"
+  divider-dark: "rgba(255,255,255,0.16)"
+  badge-new: "#ffed00"
+  link: "#0000ee"
+  error: "#be6464"
+  warning: "#f0ad4e"
+  success: "#8dc572"
+  info: "#337ab7"
 
 typography:
- display-xl:
- fontFamily: NouvelR
- fontSize: 56px
- fontWeight: 700
- lineHeight: 0.95
- letterSpacing: 0
- display-lg:
- fontFamily: NouvelR
- fontSize: 40px
- fontWeight: 700
- lineHeight: 0.95
- letterSpacing: 0
- display-md:
- fontFamily: NouvelR
- fontSize: 32px
- fontWeight: 700
- lineHeight: 0.95
- letterSpacing: 0
- heading-lg:
- fontFamily: NouvelR
- fontSize: 24px
- fontWeight: 700
- lineHeight: 0.95
- letterSpacing: 0
- heading-md:
- fontFamily: NouvelR
- fontSize: 20px
- fontWeight: 700
- lineHeight: 0.95
- letterSpacing: 0
- heading-sm:
- fontFamily: NouvelR
- fontSize: 18px
- fontWeight: 700
- lineHeight: 1.0
- letterSpacing: 0
- subtitle:
- fontFamily: NouvelR
- fontSize: 19.2px
- fontWeight: 600
- lineHeight: 1.3
- letterSpacing: 0
- body-lg:
- fontFamily: NouvelR
- fontSize: 18px
- fontWeight: 400
- lineHeight: 1.5
- letterSpacing: 0
- body-md:
- fontFamily: NouvelR
- fontSize: 16px
- fontWeight: 400
- lineHeight: 1.4
- letterSpacing: 0
- body-sm:
- fontFamily: NouvelR
- fontSize: 14px
- fontWeight: 400
- lineHeight: 1.57
- letterSpacing: 0
- button-lg:
- fontFamily: NouvelR
- fontSize: 16px
- fontWeight: 700
- lineHeight: 1.0
- letterSpacing: 0
- button-md:
- fontFamily: NouvelR
- fontSize: 14.4px
- fontWeight: 700
- lineHeight: 1.0
- letterSpacing: 0.144px
- button-sm:
- fontFamily: NouvelR
- fontSize: 13px
- fontWeight: 600
- lineHeight: 1.2
- letterSpacing: 0.13px
- caption:
- fontFamily: NouvelR
- fontSize: 12px
- fontWeight: 400
- lineHeight: 1.4
- letterSpacing: 0
- overline:
- fontFamily: NouvelR
- fontSize: 10px
- fontWeight: 700
- lineHeight: 1.45
- letterSpacing: 0
+  display-xl:
+    fontFamily: NouvelR
+    fontSize: 56px
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: 0
+  display-lg:
+    fontFamily: NouvelR
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: 0
+  display-md:
+    fontFamily: NouvelR
+    fontSize: 32px
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: 0
+  heading-lg:
+    fontFamily: NouvelR
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: 0
+  heading-md:
+    fontFamily: NouvelR
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: 0
+  heading-sm:
+    fontFamily: NouvelR
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 1.0
+    letterSpacing: 0
+  subtitle:
+    fontFamily: NouvelR
+    fontSize: 19.2px
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: 0
+  body-lg:
+    fontFamily: NouvelR
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0
+  body-md:
+    fontFamily: NouvelR
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: 0
+  body-sm:
+    fontFamily: NouvelR
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.57
+    letterSpacing: 0
+  button-lg:
+    fontFamily: NouvelR
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.0
+    letterSpacing: 0
+  button-md:
+    fontFamily: NouvelR
+    fontSize: 14.4px
+    fontWeight: 700
+    lineHeight: 1.0
+    letterSpacing: 0.144px
+  button-sm:
+    fontFamily: NouvelR
+    fontSize: 13px
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: 0.13px
+  caption:
+    fontFamily: NouvelR
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: 0
+  overline:
+    fontFamily: NouvelR
+    fontSize: 10px
+    fontWeight: 700
+    lineHeight: 1.45
+    letterSpacing: 0
 
 rounded:
- none: 0px
- xs: 2px
- sm: 3px
- md: 4px
- pill: 46px
- full: 9999px
+  none: 0px
+  xs: 2px
+  sm: 3px
+  md: 4px
+  pill: 46px
+  full: 9999px
 
 spacing:
- xxs: 4px
- xs: 8px
- sm: 12px
- md: 16px
- lg: 20px
- xl: 24px
- xxl: 32px
- xxxl: 40px
- section: 80px
+  xxs: 4px
+  xs: 8px
+  sm: 12px
+  md: 16px
+  lg: 20px
+  xl: 24px
+  xxl: 32px
+  xxxl: 40px
+  section: 80px
 
 components:
- button-primary:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.on-primary}"
- typography: "{typography.button-md}"
- rounded: "{rounded.xs}"
- padding: 14px 24px
- height: 48px
- button-primary-pressed:
- backgroundColor: "{colors.primary-deep}"
- textColor: "{colors.on-primary}"
- typography: "{typography.button-md}"
- rounded: "{rounded.xs}"
- button-secondary-dark:
- backgroundColor: "{colors.surface-dark}"
- textColor: "{colors.on-dark}"
- typography: "{typography.button-md}"
- rounded: "{rounded.xs}"
- padding: 14px 24px
- button-outline-dark:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.button-md}"
- rounded: "{rounded.xs}"
- padding: 13px 23px
- button-outline-light:
- backgroundColor: "{colors.surface-dark}"
- textColor: "{colors.on-dark}"
- typography: "{typography.button-md}"
- rounded: "{rounded.xs}"
- padding: 13px 23px
- button-pill:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.button-sm}"
- rounded: "{rounded.pill}"
- padding: 8px 16px
- height: 36px
- button-icon-square:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- rounded: "{rounded.xs}"
- size: 40px
- text-input:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.none}"
- padding: 12px 16px
- height: 48px
- hero-banner:
- backgroundColor: "{colors.surface-dark}"
- textColor: "{colors.on-dark}"
- rounded: "{rounded.none}"
- padding: 0
- promo-tile-light:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.heading-lg}"
- rounded: "{rounded.none}"
- padding: 32px
- promo-tile-dark:
- backgroundColor: "{colors.surface-dark}"
- textColor: "{colors.on-dark}"
- typography: "{typography.heading-lg}"
- rounded: "{rounded.none}"
- padding: 32px
- promo-tile-yellow:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.on-primary}"
- typography: "{typography.heading-lg}"
- rounded: "{rounded.none}"
- padding: 32px
- vehicle-card:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- rounded: "{rounded.none}"
- padding: 0
- configurator-row:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.none}"
- padding: 24px 0
- configurator-swatch:
- backgroundColor: "{colors.surface-soft}"
- rounded: "{rounded.full}"
- size: 56px
- badge-new:
- backgroundColor: "{colors.badge-new}"
- textColor: "{colors.on-primary}"
- typography: "{typography.button-md}"
- rounded: "{rounded.full}"
- padding: 6px 14px
- nav-bar:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.button-md}"
- rounded: "{rounded.none}"
- height: 60px
- sub-nav-pill:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.button-sm}"
- rounded: "{rounded.pill}"
- padding: 8px 16px
- footer:
- backgroundColor: "{colors.surface-dark}"
- textColor: "{colors.on-dark}"
- typography: "{typography.body-sm}"
- rounded: "{rounded.none}"
- padding: 64px 24px
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.xs}"
+    padding: 14px 24px
+    height: 48px
+  button-primary-pressed:
+    backgroundColor: "{colors.primary-deep}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.xs}"
+  button-secondary-dark:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.xs}"
+    padding: 14px 24px
+  button-outline-dark:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.xs}"
+    padding: 13px 23px
+  button-outline-light:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.xs}"
+    padding: 13px 23px
+  button-pill:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-sm}"
+    rounded: "{rounded.pill}"
+    padding: 8px 16px
+    height: 36px
+  button-icon-square:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.xs}"
+    size: 40px
+  text-input:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.none}"
+    padding: 12px 16px
+    height: 48px
+  hero-banner:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.on-dark}"
+    rounded: "{rounded.none}"
+    padding: 0
+  promo-tile-light:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.heading-lg}"
+    rounded: "{rounded.none}"
+    padding: 32px
+  promo-tile-dark:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.heading-lg}"
+    rounded: "{rounded.none}"
+    padding: 32px
+  promo-tile-yellow:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.heading-lg}"
+    rounded: "{rounded.none}"
+    padding: 32px
+  vehicle-card:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: 0
+  configurator-row:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.none}"
+    padding: 24px 0
+  configurator-swatch:
+    backgroundColor: "{colors.surface-soft}"
+    rounded: "{rounded.full}"
+    size: 56px
+  badge-new:
+    backgroundColor: "{colors.badge-new}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+    padding: 6px 14px
+  nav-bar:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.none}"
+    height: 60px
+  sub-nav-pill:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-sm}"
+    rounded: "{rounded.pill}"
+    padding: 8px 16px
+  footer:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.none}"
+    padding: 64px 24px
 ---
 
 ## Overview

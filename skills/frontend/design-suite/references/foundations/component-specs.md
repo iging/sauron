@@ -27,6 +27,7 @@ Async regions add four more: loading (skeleton shaped like the content), empty (
 | Icon button      | 44 by 44 px minimum                                 | Icon 20 to 24 px, accessible name required                    |
 | Link             | Inline                                              | Action colour, underlined in body copy, offset 0.2em          |
 
+- On the web, write button padding in `em` so it follows the label: 20 px beside a 16 px label is `1.25em`. See `css-units.md`.
 - One primary button per view. Labels name the outcome ("Send quote request").
 - A button with an icon keeps 8 px between icon and label.
 - Buttons do not change width between default and busy; reserve the space.

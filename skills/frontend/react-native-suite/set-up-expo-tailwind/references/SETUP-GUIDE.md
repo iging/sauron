@@ -1,5 +1,5 @@
 ---
-name: expo-tailwind-setup
+name: set-up-expo-tailwind
 description: Set up Tailwind CSS v4 in Expo with react-native-css and NativeWind v5 for universal styling. Use ONLY when the user explicitly mentions Tailwind, web styling, or cross-platform CSS.
 ---
 

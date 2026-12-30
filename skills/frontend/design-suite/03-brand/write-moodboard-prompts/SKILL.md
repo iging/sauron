@@ -41,14 +41,15 @@ antiPatternsPrevented:
 | ---------------------------------------------------------------------- | ----- | ------------------------- |
 | Request for brand visual identity, moodboard, or brandkit image prompt | YES   | Core trigger.             |
 | Logo direction testing via image generation models                     | YES   | Core trigger.             |
-| Writing React UI component code                                        | NO    | Use `anti-slop-frontend`. |
+| Writing React UI component code                                        | NO    | Use `build-distinctive-ui`. |
 | Database schema design                                                 | NO    | Out of scope.             |
 
 ## 3. Execution Workflow
 
 ### Step 0: Set the Target Platform
 
-- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Name every surface the brand must cover (website, app icon, app screens, desktop window) so the board shows each one.
+- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Name every surface the brand must cover (website, app icon, app screens, desktop window) so the board shows each one. Load `../../references/foundations/anti-slop-core-rules.md` for every target and apply its five fixes.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -87,6 +88,8 @@ antiPatternsPrevented:
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
+- [ ] Checklist in `anti-slop-core-rules.md` run, and every failure fixed or reported.
 - [ ] Subject, medium, lighting, substrate, and composition explicitly defined.
 - [ ] Aspect ratio flag (`--ar 16:9` or `--ar 4:3`) included.
 - [ ] Vague fluff words ("amazing", "cool", "hyperrealistic") omitted.

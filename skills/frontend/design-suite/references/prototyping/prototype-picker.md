@@ -50,7 +50,7 @@ In a framework, keep the class names and structure; only the rendering syntax ch
     0 8px 24px rgba(0, 0, 0, 0.24),
     0 2px 6px rgba(0, 0, 0, 0.12);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1;
   -webkit-font-smoothing: antialiased;
   user-select: none;
@@ -121,7 +121,7 @@ In a framework, keep the class names and structure; only the rendering syntax ch
 
 .proto-picker-replay {
   padding: 0 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .proto-picker[data-position="top"] {

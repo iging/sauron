@@ -1,5 +1,5 @@
 ---
-name: expo-project-structure
+name: structure-expo-project
 description: Folder structure for a new Expo app using Expo Router with a feature-based architecture. Use when scaffolding a new Expo project or deciding where a file should live. For new projects only — never restructure an existing app to match.
 ---
 

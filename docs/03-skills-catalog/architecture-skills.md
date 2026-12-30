@@ -6,7 +6,7 @@ Owner: Aragorn, System Architect. Trigger: /propose-folder-structure.
 Chooses layer, feature, use-case, modular, workspace or progressive-flat organization from
 product stage, team size, app surfaces, domain language and stack.
 Proposes docs/context/folder-structure.md with a tree and migration
-rationale. Creates no application layout. Routes existing-file moves to repo-reorganizer.
+rationale. Creates no application layout. Routes existing-file moves to reorganize-repository.
 Runs as the final proposal step in define-core-domains and define-enterprise-context.
 Preserves dependency rules, public APIs, no-empty-folder and project-specific barrel rules.
 

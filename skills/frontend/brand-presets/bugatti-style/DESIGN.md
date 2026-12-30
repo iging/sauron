@@ -3,202 +3,202 @@ name: bugatti-preset
 description: An austere luxury-automotive interface that uses near-pure black canvas, white uppercase letterspaced display, and full-bleed automotive photography as the only voltage. The system runs three custom Bugatti typefaces — Bugatti Display, Bugatti Text Regular, and Bugatti Monospace — and combines them at modest weights with wide tracking to feel European-engineered, hyper-minimal, and quietly expensive. There is no accent color, no decorative element, no chrome — only photography, typography, and the brand wordmark.
 
 colors:
- primary: "#ffffff"
- ink: "#ffffff"
- body: "#cccccc"
- body-strong: "#e6e6e6"
- muted: "#999999"
- muted-soft: "#666666"
- hairline: "#262626"
- hairline-strong: "#3a3a3a"
- canvas: "#000000"
- surface-soft: "#0d0d0d"
- surface-card: "#141414"
- surface-elevated: "#1f1f1f"
- on-primary: "#000000"
- on-dark: "#ffffff"
- on-photo: "#ffffff"
- link: "#c3d9f3"
- warning: "#d4a017"
- success: "#5fa657"
+  primary: "#ffffff"
+  ink: "#ffffff"
+  body: "#cccccc"
+  body-strong: "#e6e6e6"
+  muted: "#999999"
+  muted-soft: "#666666"
+  hairline: "#262626"
+  hairline-strong: "#3a3a3a"
+  canvas: "#000000"
+  surface-soft: "#0d0d0d"
+  surface-card: "#141414"
+  surface-elevated: "#1f1f1f"
+  on-primary: "#000000"
+  on-dark: "#ffffff"
+  on-photo: "#ffffff"
+  link: "#c3d9f3"
+  warning: "#d4a017"
+  success: "#5fa657"
 
 typography:
- display-xl:
- fontFamily: "Bugatti Display, sans-serif"
- fontSize: 64px
- fontWeight: 400
- lineHeight: 1.1
- letterSpacing: 4px
- display-lg:
- fontFamily: "Bugatti Display, sans-serif"
- fontSize: 48px
- fontWeight: 400
- lineHeight: 1.15
- letterSpacing: 3px
- display-md:
- fontFamily: "Bugatti Display, sans-serif"
- fontSize: 32px
- fontWeight: 400
- lineHeight: 1.2
- letterSpacing: 2px
- display-sm:
- fontFamily: "Bugatti Display, sans-serif"
- fontSize: 24px
- fontWeight: 400
- lineHeight: 1.3
- letterSpacing: 1.5px
- wordmark:
- fontFamily: "Bugatti Display, serif"
- fontSize: 14px
- fontWeight: 400
- lineHeight: 1
- letterSpacing: 6px
- title-md:
- fontFamily: "Bugatti Display, sans-serif"
- fontSize: 20px
- fontWeight: 400
- lineHeight: 1.3
- letterSpacing: 1px
- title-sm:
- fontFamily: "Bugatti Display, sans-serif"
- fontSize: 16px
- fontWeight: 400
- lineHeight: 1.3
- letterSpacing: 1.5px
- caption-uppercase:
- fontFamily: "Bugatti Monospace, ui-monospace, monospace"
- fontSize: 11px
- fontWeight: 400
- lineHeight: 1.4
- letterSpacing: 2px
- body-md:
- fontFamily: "Bugatti Text Regular, serif"
- fontSize: 16px
- fontWeight: 400
- lineHeight: 1.5
- letterSpacing: 0
- body-sm:
- fontFamily: "Bugatti Text Regular, serif"
- fontSize: 14px
- fontWeight: 400
- lineHeight: 1.5
- letterSpacing: 0
- button:
- fontFamily: "Bugatti Monospace, ui-monospace, monospace"
- fontSize: 14px
- fontWeight: 400
- lineHeight: 1
- letterSpacing: 2.5px
- nav-link:
- fontFamily: "Bugatti Monospace, ui-monospace, monospace"
- fontSize: 12px
- fontWeight: 400
- lineHeight: 1.4
- letterSpacing: 2px
+  display-xl:
+    fontFamily: "Bugatti Display, sans-serif"
+    fontSize: 64px
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: 4px
+  display-lg:
+    fontFamily: "Bugatti Display, sans-serif"
+    fontSize: 48px
+    fontWeight: 400
+    lineHeight: 1.15
+    letterSpacing: 3px
+  display-md:
+    fontFamily: "Bugatti Display, sans-serif"
+    fontSize: 32px
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: 2px
+  display-sm:
+    fontFamily: "Bugatti Display, sans-serif"
+    fontSize: 24px
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: 1.5px
+  wordmark:
+    fontFamily: "Bugatti Display, serif"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: 6px
+  title-md:
+    fontFamily: "Bugatti Display, sans-serif"
+    fontSize: 20px
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: 1px
+  title-sm:
+    fontFamily: "Bugatti Display, sans-serif"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: 1.5px
+  caption-uppercase:
+    fontFamily: "Bugatti Monospace, ui-monospace, monospace"
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: 2px
+  body-md:
+    fontFamily: "Bugatti Text Regular, serif"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0
+  body-sm:
+    fontFamily: "Bugatti Text Regular, serif"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0
+  button:
+    fontFamily: "Bugatti Monospace, ui-monospace, monospace"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: 2.5px
+  nav-link:
+    fontFamily: "Bugatti Monospace, ui-monospace, monospace"
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: 2px
 
 rounded:
- none: 0px
- pill: 9999px
- full: 9999px
+  none: 0px
+  pill: 9999px
+  full: 9999px
 
 spacing:
- xxs: 4px
- xs: 8px
- sm: 12px
- md: 16px
- lg: 24px
- xl: 40px
- xxl: 64px
- section: 120px
+  xxs: 4px
+  xs: 8px
+  sm: 12px
+  md: 16px
+  lg: 24px
+  xl: 40px
+  xxl: 64px
+  section: 120px
 
 components:
- button-primary:
- backgroundColor: transparent
- textColor: "{colors.on-dark}"
- typography: "{typography.button}"
- rounded: "{rounded.pill}"
- padding: 14px 32px
- height: 44px
- button-icon:
- backgroundColor: transparent
- textColor: "{colors.on-dark}"
- rounded: "{rounded.full}"
- size: 40px
- text-link:
- backgroundColor: transparent
- textColor: "{colors.link}"
- typography: "{typography.button}"
- top-nav:
- backgroundColor: transparent
- textColor: "{colors.on-dark}"
- typography: "{typography.nav-link}"
- height: 56px
- wordmark-display:
- backgroundColor: transparent
- textColor: "{colors.on-dark}"
- typography: "{typography.wordmark}"
- hero-photo-band:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.on-dark}"
- typography: "{typography.display-xl}"
- padding: 96px
- caption-overlay:
- backgroundColor: transparent
- textColor: "{colors.on-dark}"
- typography: "{typography.caption-uppercase}"
- career-callout-card:
- backgroundColor: "{colors.surface-card}"
- textColor: "{colors.on-dark}"
- typography: "{typography.body-sm}"
- rounded: "{rounded.none}"
- padding: 16px
- width: 320px
- model-photo-card:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.on-dark}"
- typography: "{typography.display-md}"
- rounded: "{rounded.none}"
- newsroom-article-card:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.on-dark}"
- typography: "{typography.title-md}"
- rounded: "{rounded.none}"
- padding: 24px
- career-listing-row:
- backgroundColor: transparent
- textColor: "{colors.on-dark}"
- typography: "{typography.title-md}"
- padding: 24px 0
- text-input:
- backgroundColor: transparent
- textColor: "{colors.on-dark}"
- typography: "{typography.body-md}"
- rounded: "{rounded.none}"
- padding: 12px 0
- height: 44px
- spec-cell:
- backgroundColor: transparent
- textColor: "{colors.on-dark}"
- typography: "{typography.title-md}"
- padding: 24px 0
- date-pill:
- backgroundColor: transparent
- textColor: "{colors.muted}"
- typography: "{typography.caption-uppercase}"
- category-tag:
- backgroundColor: transparent
- textColor: "{colors.muted}"
- typography: "{typography.caption-uppercase}"
- cta-band-photo:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.on-dark}"
- typography: "{typography.display-md}"
- padding: 80px
- footer:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.muted}"
- typography: "{typography.body-sm}"
- padding: 64px
+  button-primary:
+    backgroundColor: transparent
+    textColor: "{colors.on-dark}"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    padding: 14px 32px
+    height: 44px
+  button-icon:
+    backgroundColor: transparent
+    textColor: "{colors.on-dark}"
+    rounded: "{rounded.full}"
+    size: 40px
+  text-link:
+    backgroundColor: transparent
+    textColor: "{colors.link}"
+    typography: "{typography.button}"
+  top-nav:
+    backgroundColor: transparent
+    textColor: "{colors.on-dark}"
+    typography: "{typography.nav-link}"
+    height: 56px
+  wordmark-display:
+    backgroundColor: transparent
+    textColor: "{colors.on-dark}"
+    typography: "{typography.wordmark}"
+  hero-photo-band:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.display-xl}"
+    padding: 96px
+  caption-overlay:
+    backgroundColor: transparent
+    textColor: "{colors.on-dark}"
+    typography: "{typography.caption-uppercase}"
+  career-callout-card:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.none}"
+    padding: 16px
+    width: 320px
+  model-photo-card:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.display-md}"
+    rounded: "{rounded.none}"
+  newsroom-article-card:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.title-md}"
+    rounded: "{rounded.none}"
+    padding: 24px
+  career-listing-row:
+    backgroundColor: transparent
+    textColor: "{colors.on-dark}"
+    typography: "{typography.title-md}"
+    padding: 24px 0
+  text-input:
+    backgroundColor: transparent
+    textColor: "{colors.on-dark}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.none}"
+    padding: 12px 0
+    height: 44px
+  spec-cell:
+    backgroundColor: transparent
+    textColor: "{colors.on-dark}"
+    typography: "{typography.title-md}"
+    padding: 24px 0
+  date-pill:
+    backgroundColor: transparent
+    textColor: "{colors.muted}"
+    typography: "{typography.caption-uppercase}"
+  category-tag:
+    backgroundColor: transparent
+    textColor: "{colors.muted}"
+    typography: "{typography.caption-uppercase}"
+  cta-band-photo:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.display-md}"
+    padding: 80px
+  footer:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.muted}"
+    typography: "{typography.body-sm}"
+    padding: 64px
 ---
 
 ## Overview

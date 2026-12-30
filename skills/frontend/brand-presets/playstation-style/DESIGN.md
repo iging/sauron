@@ -4,312 +4,312 @@ description: |
  A three-surface marketing system organized around alternating black, white, and PlayStation Blue chapters that scroll past the viewer like a console launch trailer. Each section has a single editorial purpose — hero photography, console product render, PS Plus tier callout, news strip — and each owns one of three full-bleed canvas modes. The chrome is unusually quiet for a gaming brand: bright PlayStation Blue (`#0070d1`) carries every primary CTA as a fully-rounded pill, the proprietary SST face renders display copy at a signature weight 300 (light) for an airy, premium feel, and a crisp 8px-radius secondary card system carries product info on either canvas mode. The system never decorates — no gradient backgrounds on chrome, no atmospheric mesh, no drop shadows beyond a faint section-divide. Imagery does all the heavy lifting: console glamour shots, game key art, and PS Plus tier illustrations occupy 60-90% of every section, with copy compressed into a small editorial slot.
 
 colors:
- primary: "#0070d1"
- primary-pressed: "#0064b7"
- primary-active: "#004d8d"
- on-primary: "#ffffff"
- link-light: "#0064b7"
- link-dark: "#53b1ff"
- commerce: "#d53b00"
- commerce-pressed: "#aa2f00"
- commerce-link-base: "#d63d00"
- on-commerce: "#ffffff"
- ink: "#000000"
- ink-deep: "#121314"
- ink-elevated: "#181818"
- charcoal: "#1f2024"
- body-light: "rgba(0,0,0,0.6)"
- mute-light: "#6b6b6b"
- ash-light: "#cccccc"
- body-dark: "rgba(255,255,255,0.7)"
- mute-dark: "rgba(229,229,229,0.55)"
- ash-dark: "rgba(229,229,229,0.2)"
- canvas-light: "#ffffff"
- surface-soft: "#f3f3f3"
- surface-card: "#f5f7fa"
- surface-filter: "rgba(245,247,250,0.3)"
- canvas-dark: "#000000"
- surface-dark-elevated: "#121314"
- surface-dark-card: "#181818"
- hairline-light: "#f3f3f3"
- hairline-dark: "rgba(229,229,229,0.2)"
- on-dark: "#ffffff"
- on-dark-mute: "#cccccc"
- warning: "#c81b3a"
- ps-plus-gold-start: "#ffce21"
- ps-plus-gold-mid: "#f5a623"
- ps-plus-gold-end: "#ee8e00"
- marathon-yellow: "#deff20"
+  primary: "#0070d1"
+  primary-pressed: "#0064b7"
+  primary-active: "#004d8d"
+  on-primary: "#ffffff"
+  link-light: "#0064b7"
+  link-dark: "#53b1ff"
+  commerce: "#d53b00"
+  commerce-pressed: "#aa2f00"
+  commerce-link-base: "#d63d00"
+  on-commerce: "#ffffff"
+  ink: "#000000"
+  ink-deep: "#121314"
+  ink-elevated: "#181818"
+  charcoal: "#1f2024"
+  body-light: "rgba(0,0,0,0.6)"
+  mute-light: "#6b6b6b"
+  ash-light: "#cccccc"
+  body-dark: "rgba(255,255,255,0.7)"
+  mute-dark: "rgba(229,229,229,0.55)"
+  ash-dark: "rgba(229,229,229,0.2)"
+  canvas-light: "#ffffff"
+  surface-soft: "#f3f3f3"
+  surface-card: "#f5f7fa"
+  surface-filter: "rgba(245,247,250,0.3)"
+  canvas-dark: "#000000"
+  surface-dark-elevated: "#121314"
+  surface-dark-card: "#181818"
+  hairline-light: "#f3f3f3"
+  hairline-dark: "rgba(229,229,229,0.2)"
+  on-dark: "#ffffff"
+  on-dark-mute: "#cccccc"
+  warning: "#c81b3a"
+  ps-plus-gold-start: "#ffce21"
+  ps-plus-gold-mid: "#f5a623"
+  ps-plus-gold-end: "#ee8e00"
+  marathon-yellow: "#deff20"
 
 typography:
- display-xl:
- fontFamily: PlayStation SST
- fontSize: 54px
- fontWeight: 300
- lineHeight: 1.25
- letterSpacing: -0.1px
- display-lg:
- fontFamily: PlayStation SST
- fontSize: 44px
- fontWeight: 300
- lineHeight: 1.25
- letterSpacing: 0.1px
- display-md:
- fontFamily: PlayStation SST
- fontSize: 35px
- fontWeight: 300
- lineHeight: 1.25
- letterSpacing: 0
- heading-xl:
- fontFamily: PlayStation SST
- fontSize: 28px
- fontWeight: 300
- lineHeight: 1.25
- letterSpacing: 0.1px
- heading-lg:
- fontFamily: PlayStation SST
- fontSize: 22px
- fontWeight: 300
- lineHeight: 1.25
- letterSpacing: 0.1px
- heading-md:
- fontFamily: PlayStation SST
- fontSize: 18px
- fontWeight: 600
- lineHeight: 1
- letterSpacing: 0
- body-md:
- fontFamily: PlayStation SST
- fontSize: 18px
- fontWeight: 400
- lineHeight: 1.5
- letterSpacing: 0.1px
- body-strong:
- fontFamily: PlayStation SST
- fontSize: 18px
- fontWeight: 500
- lineHeight: 1.25
- letterSpacing: 0.4px
- body-sm:
- fontFamily: PlayStation SST
- fontSize: 16px
- fontWeight: 400
- lineHeight: 1.5
- letterSpacing: 0
- caption-md:
- fontFamily: PlayStation SST
- fontSize: 14px
- fontWeight: 400
- lineHeight: 1.5
- letterSpacing: 0
- caption-sm:
- fontFamily: PlayStation SST
- fontSize: 12px
- fontWeight: 500
- lineHeight: 1.5
- letterSpacing: 0
- link-md:
- fontFamily: PlayStation SST
- fontSize: 18px
- fontWeight: 400
- lineHeight: 1.5
- letterSpacing: 0
- button-lg:
- fontFamily: PlayStation SST
- fontSize: 18px
- fontWeight: 700
- lineHeight: 1.25
- letterSpacing: 0.45px
- button-md:
- fontFamily: PlayStation SST
- fontSize: 14px
- fontWeight: 700
- lineHeight: 1.25
- letterSpacing: 0.324px
+  display-xl:
+    fontFamily: PlayStation SST
+    fontSize: 54px
+    fontWeight: 300
+    lineHeight: 1.25
+    letterSpacing: -0.1px
+  display-lg:
+    fontFamily: PlayStation SST
+    fontSize: 44px
+    fontWeight: 300
+    lineHeight: 1.25
+    letterSpacing: 0.1px
+  display-md:
+    fontFamily: PlayStation SST
+    fontSize: 35px
+    fontWeight: 300
+    lineHeight: 1.25
+    letterSpacing: 0
+  heading-xl:
+    fontFamily: PlayStation SST
+    fontSize: 28px
+    fontWeight: 300
+    lineHeight: 1.25
+    letterSpacing: 0.1px
+  heading-lg:
+    fontFamily: PlayStation SST
+    fontSize: 22px
+    fontWeight: 300
+    lineHeight: 1.25
+    letterSpacing: 0.1px
+  heading-md:
+    fontFamily: PlayStation SST
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: 0
+  body-md:
+    fontFamily: PlayStation SST
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0.1px
+  body-strong:
+    fontFamily: PlayStation SST
+    fontSize: 18px
+    fontWeight: 500
+    lineHeight: 1.25
+    letterSpacing: 0.4px
+  body-sm:
+    fontFamily: PlayStation SST
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0
+  caption-md:
+    fontFamily: PlayStation SST
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0
+  caption-sm:
+    fontFamily: PlayStation SST
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: 0
+  link-md:
+    fontFamily: PlayStation SST
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0
+  button-lg:
+    fontFamily: PlayStation SST
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: 0.45px
+  button-md:
+    fontFamily: PlayStation SST
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: 0.324px
 
 rounded:
- none: 0px
- sm: 4px
- md: 8px
- lg: 16px
- full: 9999px
+  none: 0px
+  sm: 4px
+  md: 8px
+  lg: 16px
+  full: 9999px
 
 spacing:
- xxs: 4px
- xs: 8px
- sm: 12px
- md: 16px
- lg: 24px
- xl: 32px
- xxl: 48px
- section: 96px
+  xxs: 4px
+  xs: 8px
+  sm: 12px
+  md: 16px
+  lg: 24px
+  xl: 32px
+  xxl: 48px
+  section: 96px
 
 components:
- button-primary:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.on-primary}"
- typography: "{typography.button-lg}"
- rounded: "{rounded.full}"
- padding: 12px 28px
- height: 48px
- button-primary-pressed:
- backgroundColor: "{colors.primary-pressed}"
- textColor: "{colors.on-primary}"
- typography: "{typography.button-lg}"
- rounded: "{rounded.full}"
- button-commerce:
- backgroundColor: "{colors.commerce}"
- textColor: "{colors.on-commerce}"
- typography: "{typography.button-lg}"
- rounded: "{rounded.full}"
- padding: 12px 28px
- height: 48px
- button-commerce-pressed:
- backgroundColor: "{colors.commerce-pressed}"
- textColor: "{colors.on-commerce}"
- typography: "{typography.button-lg}"
- rounded: "{rounded.full}"
- button-secondary-light:
- backgroundColor: "transparent"
- textColor: "{colors.ink}"
- typography: "{typography.button-lg}"
- rounded: "{rounded.full}"
- padding: 12px 28px
- height: 48px
- button-secondary-dark:
- backgroundColor: "transparent"
- textColor: "{colors.on-dark}"
- typography: "{typography.button-lg}"
- rounded: "{rounded.full}"
- padding: 12px 28px
- height: 48px
- button-disabled:
- backgroundColor: "{colors.surface-soft}"
- textColor: "{colors.ash-light}"
- rounded: "{rounded.full}"
- text-input:
- backgroundColor: "{colors.canvas-light}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.sm}"
- padding: 12px 16px
- height: 48px
- text-input-focused:
- backgroundColor: "{colors.canvas-light}"
- textColor: "{colors.ink}"
- rounded: "{rounded.sm}"
- filter-pill:
- backgroundColor: "{colors.surface-filter}"
- textColor: "{colors.ink}"
- typography: "{typography.button-md}"
- rounded: "{rounded.full}"
- padding: 8px 16px
- filter-pill-active:
- backgroundColor: "{colors.canvas-light}"
- textColor: "{colors.ink}"
- typography: "{typography.button-md}"
- rounded: "{rounded.full}"
- product-card:
- backgroundColor: "{colors.surface-card}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.md}"
- padding: 24px
- product-card-dark:
- backgroundColor: "{colors.surface-dark-card}"
- textColor: "{colors.on-dark}"
- typography: "{typography.body-md}"
- rounded: "{rounded.md}"
- padding: 24px
- game-tile:
- backgroundColor: "{colors.surface-dark-elevated}"
- textColor: "{colors.on-dark}"
- typography: "{typography.body-sm}"
- rounded: "{rounded.md}"
- padding: 0px
- feature-card:
- backgroundColor: "{colors.canvas-light}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.md}"
- padding: 32px
- hero-band-blue:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.on-primary}"
- typography: "{typography.display-md}"
- rounded: "{rounded.none}"
- padding: 96px 48px
- hero-band-dark:
- backgroundColor: "{colors.canvas-dark}"
- textColor: "{colors.on-dark}"
- typography: "{typography.display-xl}"
- rounded: "{rounded.none}"
- padding: 96px 48px
- hero-band-light:
- backgroundColor: "{colors.canvas-light}"
- textColor: "{colors.ink}"
- typography: "{typography.display-xl}"
- rounded: "{rounded.none}"
- padding: 96px 48px
- ps-plus-banner:
- backgroundColor: "{colors.surface-dark-elevated}"
- textColor: "{colors.on-dark}"
- typography: "{typography.heading-xl}"
- rounded: "{rounded.md}"
- padding: 48px 32px
- carousel-paddle:
- backgroundColor: "rgba(255,255,255,0.16)"
- textColor: "{colors.on-dark}"
- rounded: "{rounded.full}"
- size: 48px
- pagination-dot:
- backgroundColor: "{colors.ash-dark}"
- rounded: "{rounded.full}"
- size: 8px
- pagination-dot-active:
- backgroundColor: "{colors.on-dark}"
- rounded: "{rounded.full}"
- size: 8px
- badge-info:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.on-primary}"
- typography: "{typography.caption-sm}"
- rounded: "{rounded.full}"
- padding: 4px 10px
- primary-nav:
- backgroundColor: "{colors.canvas-dark}"
- textColor: "{colors.on-dark}"
- typography: "{typography.body-strong}"
- rounded: "{rounded.none}"
- height: 48px
- sub-nav:
- backgroundColor: "{colors.canvas-dark}"
- textColor: "{colors.on-dark}"
- typography: "{typography.caption-md}"
- rounded: "{rounded.none}"
- height: 40px
- footer-section:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.on-primary}"
- typography: "{typography.caption-md}"
- rounded: "{rounded.none}"
- padding: 48px 32px
- support-search-bar:
- backgroundColor: "{colors.canvas-light}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.full}"
- padding: 12px 24px
- height: 56px
- support-row:
- backgroundColor: "{colors.canvas-light}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.none}"
- padding: 16px 0px
- link-inline:
- textColor: "{colors.link-light}"
- typography: "{typography.link-md}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-lg}"
+    rounded: "{rounded.full}"
+    padding: 12px 28px
+    height: 48px
+  button-primary-pressed:
+    backgroundColor: "{colors.primary-pressed}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-lg}"
+    rounded: "{rounded.full}"
+  button-commerce:
+    backgroundColor: "{colors.commerce}"
+    textColor: "{colors.on-commerce}"
+    typography: "{typography.button-lg}"
+    rounded: "{rounded.full}"
+    padding: 12px 28px
+    height: 48px
+  button-commerce-pressed:
+    backgroundColor: "{colors.commerce-pressed}"
+    textColor: "{colors.on-commerce}"
+    typography: "{typography.button-lg}"
+    rounded: "{rounded.full}"
+  button-secondary-light:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-lg}"
+    rounded: "{rounded.full}"
+    padding: 12px 28px
+    height: 48px
+  button-secondary-dark:
+    backgroundColor: "transparent"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.button-lg}"
+    rounded: "{rounded.full}"
+    padding: 12px 28px
+    height: 48px
+  button-disabled:
+    backgroundColor: "{colors.surface-soft}"
+    textColor: "{colors.ash-light}"
+    rounded: "{rounded.full}"
+  text-input:
+    backgroundColor: "{colors.canvas-light}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    padding: 12px 16px
+    height: 48px
+  text-input-focused:
+    backgroundColor: "{colors.canvas-light}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+  filter-pill:
+    backgroundColor: "{colors.surface-filter}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+    padding: 8px 16px
+  filter-pill-active:
+    backgroundColor: "{colors.canvas-light}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+  product-card:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 24px
+  product-card-dark:
+    backgroundColor: "{colors.surface-dark-card}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 24px
+  game-tile:
+    backgroundColor: "{colors.surface-dark-elevated}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.md}"
+    padding: 0px
+  feature-card:
+    backgroundColor: "{colors.canvas-light}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 32px
+  hero-band-blue:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.display-md}"
+    rounded: "{rounded.none}"
+    padding: 96px 48px
+  hero-band-dark:
+    backgroundColor: "{colors.canvas-dark}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.display-xl}"
+    rounded: "{rounded.none}"
+    padding: 96px 48px
+  hero-band-light:
+    backgroundColor: "{colors.canvas-light}"
+    textColor: "{colors.ink}"
+    typography: "{typography.display-xl}"
+    rounded: "{rounded.none}"
+    padding: 96px 48px
+  ps-plus-banner:
+    backgroundColor: "{colors.surface-dark-elevated}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.heading-xl}"
+    rounded: "{rounded.md}"
+    padding: 48px 32px
+  carousel-paddle:
+    backgroundColor: "rgba(255,255,255,0.16)"
+    textColor: "{colors.on-dark}"
+    rounded: "{rounded.full}"
+    size: 48px
+  pagination-dot:
+    backgroundColor: "{colors.ash-dark}"
+    rounded: "{rounded.full}"
+    size: 8px
+  pagination-dot-active:
+    backgroundColor: "{colors.on-dark}"
+    rounded: "{rounded.full}"
+    size: 8px
+  badge-info:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.caption-sm}"
+    rounded: "{rounded.full}"
+    padding: 4px 10px
+  primary-nav:
+    backgroundColor: "{colors.canvas-dark}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.none}"
+    height: 48px
+  sub-nav:
+    backgroundColor: "{colors.canvas-dark}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.caption-md}"
+    rounded: "{rounded.none}"
+    height: 40px
+  footer-section:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.caption-md}"
+    rounded: "{rounded.none}"
+    padding: 48px 32px
+  support-search-bar:
+    backgroundColor: "{colors.canvas-light}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.full}"
+    padding: 12px 24px
+    height: 56px
+  support-row:
+    backgroundColor: "{colors.canvas-light}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.none}"
+    padding: 16px 0px
+  link-inline:
+    textColor: "{colors.link-light}"
+    typography: "{typography.link-md}"
 ---
 
 ## Overview

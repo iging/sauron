@@ -3,272 +3,272 @@ name: sentry-preset
 description: An interpretation of Sentri's design language — a developer-tools brand built on a deep purple-violet midnight canvas, electric lime accents, and a slightly subversive illustrated personality. The system pairs a custom display sans (chunky, playful, near-condensed) with the open Rubik family for UI copy and Monaco for code, then leans on dark-on-light pricing surfaces, sticker-style mascots, and a single-color CTA hierarchy where black-violet buttons read as the primary action against either polarity.
 
 colors:
- primary: "#150f23"
- ink-deep: "#1f1633"
- on-primary: "#ffffff"
- accent-lime: "#c2ef4e"
- accent-pink: "#fa7faa"
- accent-violet: "#6a5fc1"
- accent-violet-deep: "#422082"
- accent-violet-mid: "#79628c"
- surface-canvas-dark: "#1f1633"
- surface-canvas-light: "#ffffff"
- surface-night: "#150f23"
- surface-press-light: "#f0f0f0"
- surface-press-stronger: "#efefef"
- hairline-violet: "#362d59"
- hairline-cool: "#cfcfdb"
- hairline-cloud: "#e5e7eb"
- ink: "#1f1633"
- ink-press: "#1a1a1a"
- on-dark-muted: "#bdb8c0"
- on-dark-faint: "#3f3849"
- ring-focus: "#9dc1f5"
+  primary: "#150f23"
+  ink-deep: "#1f1633"
+  on-primary: "#ffffff"
+  accent-lime: "#c2ef4e"
+  accent-pink: "#fa7faa"
+  accent-violet: "#6a5fc1"
+  accent-violet-deep: "#422082"
+  accent-violet-mid: "#79628c"
+  surface-canvas-dark: "#1f1633"
+  surface-canvas-light: "#ffffff"
+  surface-night: "#150f23"
+  surface-press-light: "#f0f0f0"
+  surface-press-stronger: "#efefef"
+  hairline-violet: "#362d59"
+  hairline-cool: "#cfcfdb"
+  hairline-cloud: "#e5e7eb"
+  ink: "#1f1633"
+  ink-press: "#1a1a1a"
+  on-dark-muted: "#bdb8c0"
+  on-dark-faint: "#3f3849"
+  ring-focus: "#9dc1f5"
 
 typography:
- display-hero:
- fontFamily: "Sentri Display, Rubik, system-ui, sans-serif"
- fontSize: 88px
- fontWeight: 700
- lineHeight: 1.2
- letterSpacing: 0
- display-large:
- fontFamily: "Sentri Display, Rubik, system-ui, sans-serif"
- fontSize: 60px
- fontWeight: 500
- lineHeight: 1.1
- letterSpacing: 0
- heading-xl:
- fontFamily: "Rubik, -apple-system, system-ui, Segoe UI, Helvetica, Arial, sans-serif"
- fontSize: 30px
- fontWeight: 500
- lineHeight: 1.2
- letterSpacing: 0
- heading-lg:
- fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
- fontSize: 27px
- fontWeight: 500
- lineHeight: 1.25
- letterSpacing: 0
- heading-md:
- fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
- fontSize: 24px
- fontWeight: 500
- lineHeight: 1.25
- letterSpacing: 0
- heading-sm:
- fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
- fontSize: 20px
- fontWeight: 600
- lineHeight: 1.25
- letterSpacing: 0
- body-lg:
- fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
- fontSize: 16px
- fontWeight: 400
- lineHeight: 2.0
- letterSpacing: 0
- body-strong:
- fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
- fontSize: 16px
- fontWeight: 600
- lineHeight: 1.5
- letterSpacing: 0
- body-md:
- fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
- fontSize: 16px
- fontWeight: 500
- lineHeight: 1.5
- letterSpacing: 0
- eyebrow:
- fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
- fontSize: 15px
- fontWeight: 500
- lineHeight: 1.4
- letterSpacing: 0
- button-cap:
- fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
- fontSize: 14px
- fontWeight: 700
- lineHeight: 1.14
- letterSpacing: 0.2px
- button-cap-light:
- fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
- fontSize: 14px
- fontWeight: 500
- lineHeight: 1.29
- letterSpacing: 0.2px
- caption:
- fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
- fontSize: 14px
- fontWeight: 400
- lineHeight: 1.43
- letterSpacing: 0
- micro-cap:
- fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
- fontSize: 10px
- fontWeight: 600
- lineHeight: 1.8
- letterSpacing: 0.25px
- code:
- fontFamily: "Monaco, Menlo, Ubuntu Mono, monospace"
- fontSize: 16px
- fontWeight: 400
- lineHeight: 1.5
- letterSpacing: 0
- code-strong:
- fontFamily: "Monaco, Menlo, Ubuntu Mono, monospace"
- fontSize: 16px
- fontWeight: 700
- lineHeight: 1.5
- letterSpacing: 0
+  display-hero:
+    fontFamily: "Sentri Display, Rubik, system-ui, sans-serif"
+    fontSize: 88px
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: 0
+  display-large:
+    fontFamily: "Sentri Display, Rubik, system-ui, sans-serif"
+    fontSize: 60px
+    fontWeight: 500
+    lineHeight: 1.1
+    letterSpacing: 0
+  heading-xl:
+    fontFamily: "Rubik, -apple-system, system-ui, Segoe UI, Helvetica, Arial, sans-serif"
+    fontSize: 30px
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: 0
+  heading-lg:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 27px
+    fontWeight: 500
+    lineHeight: 1.25
+    letterSpacing: 0
+  heading-md:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 24px
+    fontWeight: 500
+    lineHeight: 1.25
+    letterSpacing: 0
+  heading-sm:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: 0
+  body-lg:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 2.0
+    letterSpacing: 0
+  body-strong:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 1.5
+    letterSpacing: 0
+  body-md:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: 0
+  eyebrow:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 15px
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: 0
+  button-cap:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 1.14
+    letterSpacing: 0.2px
+  button-cap-light:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.29
+    letterSpacing: 0.2px
+  caption:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.43
+    letterSpacing: 0
+  micro-cap:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 10px
+    fontWeight: 600
+    lineHeight: 1.8
+    letterSpacing: 0.25px
+  code:
+    fontFamily: "Monaco, Menlo, Ubuntu Mono, monospace"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0
+  code-strong:
+    fontFamily: "Monaco, Menlo, Ubuntu Mono, monospace"
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.5
+    letterSpacing: 0
 
 rounded:
- xs: 4px
- sm: 6px
- md: 8px
- lg: 10px
- xl: 12px
- xxl: 18px
- full: 9999px
+  xs: 4px
+  sm: 6px
+  md: 8px
+  lg: 10px
+  xl: 12px
+  xxl: 18px
+  full: 9999px
 
 spacing:
- xxs: 2px
- xs: 4px
- sm: 8px
- md: 12px
- lg: 16px
- xl: 24px
- xxl: 32px
- section: 96px
+  xxs: 2px
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 24px
+  xxl: 32px
+  section: 96px
 
 components:
- button-primary:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.on-primary}"
- typography: "{typography.button-cap}"
- rounded: "{rounded.md}"
- padding: 12px 16px
- button-primary-pressed:
- backgroundColor: "{colors.surface-press-stronger}"
- textColor: "{colors.ink-press}"
- typography: "{typography.button-cap}"
- rounded: "{rounded.md}"
- padding: 12px 16px
- button-inverted:
- backgroundColor: "{colors.on-primary}"
- textColor: "{colors.ink-deep}"
- typography: "{typography.button-cap}"
- rounded: "{rounded.md}"
- padding: 12px 16px
- button-inverted-pressed:
- backgroundColor: "{colors.surface-press-light}"
- textColor: "{colors.ink-press}"
- typography: "{typography.button-cap}"
- rounded: "{rounded.md}"
- padding: 12px 16px
- button-ghost-on-dark:
- backgroundColor: "{colors.on-dark-faint}"
- textColor: "{colors.on-primary}"
- typography: "{typography.button-cap}"
- rounded: "{rounded.xl}"
- padding: 8px
- button-violet-token:
- backgroundColor: "{colors.accent-violet-mid}"
- textColor: "{colors.on-primary}"
- typography: "{typography.button-cap-light}"
- rounded: "{rounded.xl}"
- padding: 8px 16px
- button-disabled:
- backgroundColor: "{colors.hairline-cloud}"
- textColor: "{colors.on-dark-muted}"
- typography: "{typography.button-cap}"
- rounded: "{rounded.md}"
- padding: 12px 16px
- pill-neutral-dark:
- backgroundColor: "{colors.surface-night}"
- textColor: "{colors.on-primary}"
- typography: "{typography.caption}"
- rounded: "{rounded.xs}"
- padding: 4px 8px
- chip-lime-keyword:
- backgroundColor: "{colors.accent-lime}"
- textColor: "{colors.ink-deep}"
- typography: "{typography.display-hero}"
- rounded: "{rounded.xs}"
- padding: 0 12px
- text-input:
- backgroundColor: "{colors.surface-canvas-light}"
- textColor: "{colors.ink-deep}"
- typography: "{typography.body-md}"
- rounded: "{rounded.sm}"
- padding: 8px 12px
- text-input-focused:
- backgroundColor: "{colors.surface-canvas-light}"
- textColor: "{colors.ink-deep}"
- typography: "{typography.body-md}"
- rounded: "{rounded.sm}"
- padding: 8px 12px
- select-violet:
- backgroundColor: "{colors.accent-violet-deep}"
- textColor: "{colors.on-primary}"
- typography: "{typography.body-md}"
- rounded: "{rounded.md}"
- padding: 8px 16px
- card-pricing:
- backgroundColor: "{colors.surface-canvas-light}"
- textColor: "{colors.ink-deep}"
- typography: "{typography.body-md}"
- rounded: "{rounded.xl}"
- padding: 32px
- card-pricing-featured:
- backgroundColor: "{colors.surface-night}"
- textColor: "{colors.on-primary}"
- typography: "{typography.body-md}"
- rounded: "{rounded.xl}"
- padding: 32px
- card-feature-dark:
- backgroundColor: "{colors.ink-deep}"
- textColor: "{colors.on-primary}"
- typography: "{typography.body-lg}"
- rounded: "{rounded.xxl}"
- padding: 32px
- card-spotlight-violet:
- backgroundColor: "{colors.accent-violet-deep}"
- textColor: "{colors.on-primary}"
- typography: "{typography.body-lg}"
- rounded: "{rounded.xxl}"
- padding: 32px
- code-block:
- backgroundColor: "{colors.surface-night}"
- textColor: "{colors.on-primary}"
- typography: "{typography.code}"
- rounded: "{rounded.md}"
- padding: 16px
- link-on-dark:
- backgroundColor: "{colors.surface-canvas-dark}"
- textColor: "{colors.on-primary}"
- typography: "{typography.body-md}"
- rounded: "{rounded.xs}"
- padding: 0px
- link-on-light:
- backgroundColor: "{colors.surface-canvas-light}"
- textColor: "{colors.ink-deep}"
- typography: "{typography.body-md}"
- rounded: "{rounded.xs}"
- padding: 0px
- nav-bar-light:
- backgroundColor: "{colors.surface-canvas-light}"
- textColor: "{colors.ink-deep}"
- typography: "{typography.body-md}"
- rounded: "{rounded.xs}"
- padding: 16px 24px
- footer-light:
- backgroundColor: "{colors.surface-canvas-light}"
- textColor: "{colors.ink-deep}"
- typography: "{typography.caption}"
- rounded: "{rounded.xs}"
- padding: 32px 24px
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-cap}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  button-primary-pressed:
+    backgroundColor: "{colors.surface-press-stronger}"
+    textColor: "{colors.ink-press}"
+    typography: "{typography.button-cap}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  button-inverted:
+    backgroundColor: "{colors.on-primary}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.button-cap}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  button-inverted-pressed:
+    backgroundColor: "{colors.surface-press-light}"
+    textColor: "{colors.ink-press}"
+    typography: "{typography.button-cap}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  button-ghost-on-dark:
+    backgroundColor: "{colors.on-dark-faint}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-cap}"
+    rounded: "{rounded.xl}"
+    padding: 8px
+  button-violet-token:
+    backgroundColor: "{colors.accent-violet-mid}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-cap-light}"
+    rounded: "{rounded.xl}"
+    padding: 8px 16px
+  button-disabled:
+    backgroundColor: "{colors.hairline-cloud}"
+    textColor: "{colors.on-dark-muted}"
+    typography: "{typography.button-cap}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  pill-neutral-dark:
+    backgroundColor: "{colors.surface-night}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.xs}"
+    padding: 4px 8px
+  chip-lime-keyword:
+    backgroundColor: "{colors.accent-lime}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.display-hero}"
+    rounded: "{rounded.xs}"
+    padding: 0 12px
+  text-input:
+    backgroundColor: "{colors.surface-canvas-light}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    padding: 8px 12px
+  text-input-focused:
+    backgroundColor: "{colors.surface-canvas-light}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    padding: 8px 12px
+  select-violet:
+    backgroundColor: "{colors.accent-violet-deep}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 8px 16px
+  card-pricing:
+    backgroundColor: "{colors.surface-canvas-light}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: 32px
+  card-pricing-featured:
+    backgroundColor: "{colors.surface-night}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: 32px
+  card-feature-dark:
+    backgroundColor: "{colors.ink-deep}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.xxl}"
+    padding: 32px
+  card-spotlight-violet:
+    backgroundColor: "{colors.accent-violet-deep}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.xxl}"
+    padding: 32px
+  code-block:
+    backgroundColor: "{colors.surface-night}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.code}"
+    rounded: "{rounded.md}"
+    padding: 16px
+  link-on-dark:
+    backgroundColor: "{colors.surface-canvas-dark}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xs}"
+    padding: 0px
+  link-on-light:
+    backgroundColor: "{colors.surface-canvas-light}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xs}"
+    padding: 0px
+  nav-bar-light:
+    backgroundColor: "{colors.surface-canvas-light}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xs}"
+    padding: 16px 24px
+  footer-light:
+    backgroundColor: "{colors.surface-canvas-light}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.xs}"
+    padding: 32px 24px
 ---
 
 ## Overview

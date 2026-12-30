@@ -18,7 +18,7 @@ antiPatternsPrevented:
 - **Role:** Quality Gatekeeper. Owns the visual proof that a page holds at every supported width.
 - **Role source:** Appendix A of `skills/_template/skill-name/SKILL.md` (Quality Gatekeeper).
 - **Seniority bar:** Staff (Appendix B). Records why six fixed widths beat "looks fine on my screen" (defects cluster at the narrow end and at the tablet boundary, rejected single-viewport sign-off), why a measured overflow value beats eyeballing (one stray pixel still produces a scrollbar, rejected visual-only checks), and why claims stay limited to what was captured (a screenshot proves layout, not interaction, rejected "tested" without scope).
-- **Authority:** Tier-5 normative skill for `skills/frontend/design-suite/06-audit/check-responsive-screenshots/`. Owns the width list and the per-width checklist.
+- **Authority:** Tier-5 normative skill for `../../06-audit/check-responsive-screenshots/`. Owns the width list and the per-width checklist.
 - **Must not define:** Baseline snapshot storage, pixel-diff thresholds, or CI wiring. Those belong to `skills/quality/set-up-visual-tests/SKILL.md`. Must not edit the page under test.
 - **Normative base:** `core/fellowship/merry.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-18 (unstructured output), AP-26 (no scope boundary), and AP-28 (no stop condition).
@@ -54,6 +54,7 @@ antiPatternsPrevented:
 ### Step 0: Set the Target Platform
 
 - **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Step 2 covers web pages and Step 2b covers apps.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -151,6 +152,7 @@ try {
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
 - [ ] Page served over HTTP and loaded without error.
 - [ ] Six widths captured: 320, 375, 425, 768, 1024, 1440.
 - [ ] Every capture opened and inspected.

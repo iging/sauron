@@ -79,7 +79,7 @@ antiPatternsPrevented:
 
 ### Step 5: Verify
 
-- **Action:** Check against the pet-peeve checklist in the style guide; run the xlsx recalc script and render a visual check (PDF  image).
+- **Action:** Check against the pet-peeve checklist in the style guide; follow the recalculation check in the `build-excel-spreadsheet` skill and render a visual check (PDF  image).
 - **Input:** Styled workbook.
 - **Stop Condition:** If recalc errors (zero #REF!/#DIV/0!/#VALUE!) or visual issues (truncated labels, overlapping axes) remain, stop and fix.
 - **Validation:** Pet-peeve checklist clean; recalc clean; visual render checked.
@@ -95,7 +95,7 @@ Output must be a styled, multi-tab `.xlsx` file generated via Python script (for
 - [ ] Multi-tab structure (Dashboard, Data, Settings) implemented.
 - [ ] Single accent family; green/red reserved for deltas; no rainbow.
 - [ ] Gridlines hidden; frozen panes; zoom 90 on Dashboard.
-- [ ] Pet-peeve checklist verified clean; recalc ran with zero errors; visual render checked.
+- [ ] Pet-peeve checklist verified clean; recalculated copy checked with zero errors, or the missing check reported; visual render checked.
 
 ## 6. Anti-Triggers and Calibration
 

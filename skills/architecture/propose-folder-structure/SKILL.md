@@ -79,7 +79,7 @@ antiPatternsPrevented:
 - **Action:** Use [the proposal template](references/proposal-template.md). Start from the matching tree in [the sample structures](references/sample-structures.md), then cut it down to the project's evidence. Mark the tree as text only. Explain the purpose, owner, and first real file for each proposed directory. Omit directories with no current responsibility.
 - **Input:** The chosen pattern, existing conventions, use cases, and confirmed app surfaces.
 - **Stop Condition:** Do not create any proposed application folders or files. Do not introduce barrel files or index.ts when the project forbids them.
-- **Validation:** Respect [clean-architecture](../clean-architecture-guide/SKILL.md), [monorepo-architecture](../monorepo-guide/SKILL.md), and [module-organization](../module-organization-guide/SKILL.md). Dependency direction points inward where the project uses domain layers. Public module APIs use explicit contract modules or allowed package exports, never an assumed barrel convention.
+- **Validation:** Respect [clean-architecture-guide](../clean-architecture-guide/SKILL.md), [monorepo-guide](../monorepo-guide/SKILL.md), and [module-organization-guide](../module-organization-guide/SKILL.md). Dependency direction points inward where the project uses domain layers. Public module APIs use explicit contract modules or allowed package exports, never an assumed barrel convention.
 
 ### Step 5: Record adoption and hand off
 
@@ -109,7 +109,7 @@ The document contains:
 - [ ] Every proposed directory owns a current responsibility and a first concrete file.
 - [ ] Dependency rules, public APIs, no-empty-folder policy, and project barrel-file rules hold.
 - [ ] The advisor creates no application source, folders, package manifests, or migrations.
-- [ ] Brownfield adoption includes import checks, tests, checkpoints, rollback, and the repo-reorganizer handoff.
+- [ ] Brownfield adoption includes import checks, tests, checkpoints, rollback, and the reorganize-repository handoff.
 - [ ] The caller presents the proposal for human review before implementation.
 
 ## 6. Anti-Triggers and Calibration
@@ -152,4 +152,4 @@ The proposal states the first tests and keeps framework-specific code out of dom
 
 **Decision:** Propose monorepo workspaces for the app surfaces and feature modules within each app. A billing contract package is an add-on only if both clients already consume the same contract. Reject a single global components folder because ownership and change paths follow app boundaries. Do not infer microservices from the team size.
 
-**Output:** The proposal maps current billing files to candidate module paths, lists explicit contracts.ts imports or allowed package exports, and records staged import/test checks plus rollback. Actual moves wait for approval and run through repo-reorganizer.
+**Output:** The proposal maps current billing files to candidate module paths, lists explicit contracts.ts imports or allowed package exports, and records staged import/test checks plus rollback. Actual moves wait for approval and run through reorganize-repository.

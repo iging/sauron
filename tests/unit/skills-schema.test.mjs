@@ -89,6 +89,24 @@ describe("Skill Ecosystem Schema & Standards", () => {
     }
   });
 
+  it("ships every script the spreadsheet skills tell the agent to run", () => {
+    for (const name of ["build-excel-spreadsheet", "format-spreadsheet"]) {
+      const dir = path.join(SKILLS_DIR, "business", name);
+      for (const file of fs.readdirSync(dir, {
+        recursive: true,
+        encoding: "utf8",
+      })) {
+        if (!file.endsWith(".md")) continue;
+        const text = fs.readFileSync(path.join(dir, file), "utf8");
+        for (const [script] of text.matchAll(/scripts\/[\w/-]+\.py/g))
+          assert.ok(
+            fs.existsSync(path.join(dir, script)),
+            `${name}/${file} names ${script}, which is not in the skill`,
+          );
+      }
+    }
+  });
+
   it("enforces zero broken internal link syntax across skills", () => {
     for (const file of skillFiles) {
       const content = fs.readFileSync(file, "utf8");

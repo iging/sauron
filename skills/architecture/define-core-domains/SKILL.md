@@ -83,7 +83,7 @@ antiPatternsPrevented:
 - **Action:** Write the approved files into `docs/context/` following the contract, and update `docs/context/README.md`.
 - **Input:** The approved list.
 - **Stop Condition:** Ask before replacing or removing existing content.
-- **Validation:** No placeholders, empty sections, or unsourced statements. Each file ends with its sources.
+- **Validation:** No placeholders, empty sections, or unsourced statements. Each file ends with its sources. Run `sauron context check` when the CLI is available and fix what it reports.
 
 ### Step 5: Automatic Folder Structure Proposal
 

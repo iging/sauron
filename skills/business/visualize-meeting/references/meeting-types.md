@@ -1,6 +1,6 @@
 # Meeting Archetypes
 
-Classification map for meeting-visualizer Step 3. Assign exactly one archetype. If none fit, mark Undetermined with a one-line rationale.
+Classification map for visualize-meeting Step 3. Assign exactly one archetype. If none fit, mark Undetermined with a one-line rationale.
 
 | Archetype    | Signal                                                      | Dashboard Layout                                                   |
 | ------------ | ----------------------------------------------------------- | ------------------------------------------------------------------ |

@@ -47,7 +47,8 @@ antiPatternsPrevented:
 
 ### Step 0: Set the Target Platform
 
-- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Build the variants in the target toolkit's own preview mechanism: the browser, SwiftUI previews, Compose previews, or a Flutter switcher screen.
+- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Build the variants in the target toolkit's own preview mechanism: the browser, SwiftUI previews, Compose previews, or a Flutter switcher screen. Load `../../references/foundations/anti-slop-core-rules.md` for every target and apply its five fixes. For a web target, load `../../references/foundations/css-units.md` and give each property the unit its table names.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -97,6 +98,9 @@ antiPatternsPrevented:
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
+- [ ] Web targets only: changed styles pass the checklist in `css-units.md`.
+- [ ] Checklist in `anti-slop-core-rules.md` run, and every failure fixed or reported.
 - [ ] Production code left untouched (prototypes built in isolated route).
 - [ ] Implement picker harness following `../../references/prototyping/prototype-picker.md`.
 - [ ] 3-5 variants differ on real structural or interaction axes (not minor color tweaks).

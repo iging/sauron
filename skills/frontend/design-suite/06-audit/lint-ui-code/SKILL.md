@@ -19,7 +19,7 @@ antiPatternsPrevented:
 - **Role:** Syntax Reviewer. Owns line-level interface compliance findings for UI source code.
 - **Role source:** Appendix A of `skills/_template/skill-name/SKILL.md` (Syntax Reviewer).
 - **Seniority bar:** Staff (Appendix B). Records why line-anchored findings beat narrative audits (a reviewer can act on each one in seconds, rejected prose reports), why a read-only pass beats audit-plus-rewrite (findings stay reviewable and diffs stay small, rejected silent refactors), and why an indexed rule catalogue beats a restated one (one definition per rule, rejected duplicated guidance).
-- **Authority:** Tier-5 normative skill for `skills/frontend/design-suite/06-audit/lint-ui-code/`. Owns the finding format and the rule catalogue at `../../references/audit/ui-code-linter-rules.md`.
+- **Authority:** Tier-5 normative skill for `../../06-audit/lint-ui-code/`. Owns the finding format and the rule catalogue at `../../references/audit/ui-code-linter-rules.md`.
 - **Must not define:** Visual direction, brand choices, or aesthetic scoring. Those belong to `redesign-existing-ui` and `score-ui-design`. Must not rewrite code; fixes belong to `fix-ui-components`.
 - **Normative base:** `core/fellowship/legolas.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-4 (over-permissive agent), AP-18 (unstructured output), AP-26 (no scope boundary), and AP-28 (no stop condition).
@@ -56,6 +56,7 @@ antiPatternsPrevented:
 ### Step 0: Set the Target Platform
 
 - **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Section 12 of the rule catalogue holds the native and desktop rules.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -116,6 +117,7 @@ Verdict rules: any Blocker gives FAIL. No Blocker and at least one Major gives R
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
 - [ ] Scope and stack recorded before scanning.
 - [ ] Catalogue loaded from `../../references/audit/ui-code-linter-rules.md`.
 - [ ] Every finding has file, line, rule ID, and severity.

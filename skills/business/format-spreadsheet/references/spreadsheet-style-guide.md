@@ -1,6 +1,6 @@
 ---
 name: spreadsheet-style-guide
-description: Spreadsheet style rules for Excel trackers and dashboards. Use this reference when creating or restyling an .xlsx file. Layers on top of the excel-data-engine skill.
+description: Spreadsheet style rules for Excel trackers and dashboards. Use this reference when creating or restyling an .xlsx file. Layers on top of the build-excel-spreadsheet skill.
 ---
 
 # Spreadsheet Style Guide
@@ -85,7 +85,7 @@ Freeze panes so banner + filters + KPI cards stay visible (e.g. `freeze_panes = 
 - Dashboard values aggregate from Data via SUMIFS/COUNTIFS keyed on the filter cells; prior period derived in a Settings helper cell (e.g. `=TEXT(VALUE(Dashboard!$B$6)-1,"0")`).
 - Wrap any ratio in IFERROR(...,0) — prior periods can be zero.
 - Parameters ([ YOUR RECURRING PARAMETERS — e.g. targets, commission rates, tax rate ]) in named Settings cells, referenced, never inlined.
-- After saving, ALWAYS run the excel-data-engine skill's recalc script and fix every error. Zero #REF!/#DIV/0!/#VALUE!.
+- After saving, ALWAYS follow the recalculation check in the build-excel-spreadsheet skill and fix every error. Zero #REF!/#DIV/0!/#VALUE!.
 - Then render a visual check: convert to PDF with `soffice --headless --convert-to pdf` and `pdftoppm`, view the image, and fix truncated labels, overlapping axes, or layout collisions before delivering.
 
 ## Pet-peeve checklist (verify before delivering)

@@ -42,13 +42,14 @@ antiPatternsPrevented:
 | Request for desktop web landing page image prompts           | YES   | Core trigger.                |
 | Generating visual references for hero or bento grid sections | YES   | Core trigger.                |
 | Mobile app screen layout prompts                             | NO    | Use `imagegen-mobile-comps`. |
-| Writing Tailwind React code directly                         | NO    | Use `anti-slop-frontend`.    |
+| Writing Tailwind React code directly                         | NO    | Use `build-distinctive-ui`.    |
 
 ## 3. Execution Workflow
 
 ### Step 0: Set the Target Platform
 
-- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. This skill covers web pages. For phone, tablet, or desktop app screens, route to `write-app-screen-prompts`.
+- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. This skill covers web pages. For phone, tablet, or desktop app screens, route to `write-app-screen-prompts`. Load `../../references/foundations/anti-slop-core-rules.md` for every target and apply its five fixes.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -87,6 +88,8 @@ antiPatternsPrevented:
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
+- [ ] Checklist in `anti-slop-core-rules.md` run, and every failure fixed or reported.
 - [ ] Depth reference `../../references/image-to-code/web-page-image-prompts.md` loaded before generation.
 - [ ] Aspect ratio flag set to desktop `--ar 16:9`.
 - [ ] Straight-on clean screenshot viewport specified.

@@ -48,6 +48,7 @@ antiPatternsPrevented:
 ### Step 0: Set the Target Platform
 
 - **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Give the term together with its API name on the target platform, from `../../references/motion/motion-across-platforms.md`.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -87,6 +88,7 @@ Close alternates:
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
 - [ ] Reads definitions directly from `../../references/motion/animation-glossary.md`.
 - [ ] Primary term definition quoted verbatim without alteration.
 - [ ] Zero invented or non-standard animation terms present.

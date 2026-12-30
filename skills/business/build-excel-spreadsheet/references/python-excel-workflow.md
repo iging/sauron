@@ -1,337 +1,144 @@
+# Python Excel Workflow Reference
+
+> **Purpose:** Build, edit, and check `.xlsx` workbooks from Python so that they still calculate after delivery.
+> **Use when:** The deliverable is a workbook, or a workbook is the source to clean or analyze.
+> **Applies to:** Python 3 with `openpyxl` and `pandas`, plus LibreOffice for the formula check.
+> **Does not cover:** Visual design of trackers and dashboards. See the `format-spreadsheet` skill.
+
 ---
-name: excel-data-engine
-description: Python Excel workflow guide for manipulating, cleaning, and creating Excel spreadsheets programmatically.
-license: Proprietary. LICENSE.txt has complete terms
----
 
-# Requirements for Outputs
+## 1. Pick the library by what must survive
 
-## All Excel files
+| Situation                                      | Library                | Reason                                                                   |
+| :--------------------------------------------- | :--------------------- | :----------------------------------------------------------------------- |
+| Join, filter, or clean rows                    | `pandas`               | Works on whole columns                                                   |
+| Hand over a plain table                        | `pandas`               | `to_excel` is enough, and there are no formulas to keep                  |
+| Formulas, styles, or several linked sheets     | `openpyxl`             | Writes formulas and cell styles                                          |
+| Change a workbook that somebody else made      | `openpyxl`             | `to_excel` on the same path replaces the whole file                      |
+| Clean first, then deliver a model              | Both, in that order    | Write the clean rows to a data sheet, then add formulas that refer to it |
 
-### Professional Font
+Before editing an existing workbook, save the result under a new name. `openpyxl` does not keep everything it reads. Shapes are lost, for example. Compare the result with the original, and tell the user about anything missing. For an `.xlsm` file, load with `keep_vba=True`.
 
-- Use a consistent, professional font (e.g., Arial, Times New Roman) for all deliverables unless otherwise instructed by the user
+## 2. Load data without damaging it
 
-### Zero Formula Errors
-
-- Every Excel model MUST be delivered with ZERO formula errors (#REF!, #DIV/0!, #VALUE!, #N/A, #NAME?)
-
-### Preserve Existing Templates (when updating templates)
-
-- Study and EXACTLY match existing format, style, and conventions when modifying files
-- Never impose standardized formatting on files with established patterns
-- Existing template conventions ALWAYS override these guidelines
-
-## Financial models
-
-### Color Coding Standards
-
-Unless otherwise stated by the user or existing template
-
-#### Industry-Standard Color Conventions
-
-- **Blue text (RGB: 0,0,255)**: Hardcoded inputs, and numbers users will change for scenarios
-- **Black text (RGB: 0,0,0)**: ALL formulas and calculations
-- **Green text (RGB: 0,128,0)**: Links pulling from other worksheets within same workbook
-- **Red text (RGB: 255,0,0)**: External links to other files
-- **Yellow background (RGB: 255,255,0)**: Key assumptions needing attention or cells that need to be updated
-
-### Number Formatting Standards
-
-#### Required Format Rules
-
-- **Years**: Format as text strings (e.g., "2024" not "2,024")
-- **Currency**: Use $#,##0 format; ALWAYS specify units in headers ("Revenue ($mm)")
-- **Zeros**: Use number formatting to make all zeros "-", including percentages (e.g., "$#,##0;($#,##0);-")
-- **Percentages**: Default to 0.0% format (one decimal)
-- **Multiples**: Format as 0.0x for valuation multiples (EV/EBITDA, P/E)
-- **Negative numbers**: Use parentheses (123) not minus -123
-
-### Formula Construction Rules
-
-#### Assumptions Placement
-
-- Place ALL assumptions (growth rates, margins, multiples, etc.) in separate assumption cells
-- Use cell references instead of hardcoded values in formulas
-- Example: Use =B5*(1+$B$6) instead of =B5*1.05
-
-#### Formula Error Prevention
-
-- Verify all cell references are correct
-- Check for off-by-one errors in ranges
-- Ensure consistent formulas across all projection periods
-- Test with edge cases (zero values, negative numbers)
-- Verify no unintended circular references
-
-#### Documentation Requirements for Hardcodes
-
-- Comment or in cells beside (if end of table). Format: "Source: [System/Document], [Date], [Specific Reference], [URL if applicable]"
-- Examples:
-  - "Source: Company 10-K, FY2024, Page 45, Revenue Note, [SEC EDGAR URL]"
-  - "Source: Company 10-Q, Q2 2025, Exhibit 99.1, [SEC EDGAR URL]"
-  - "Source: Bloomberg Terminal, 8/15/2025, AAPL US Equity"
-  - "Source: FactSet, 8/20/2025, Consensus Estimates Screen"
-
-# XLSX creation, editing, and analysis
-
-## Overview
-
-A user may ask you to create, edit, or analyze the contents of an .xlsx file. You have different tools and workflows available for different tasks.
-
-## Important Requirements
-
-**LibreOffice Required for Formula Recalculation**: You can assume LibreOffice is installed for recalculating formula values using the `scripts/recalc.py` script. The script automatically configures LibreOffice on first run, including in sandboxed environments where Unix sockets are restricted (handled by `scripts/office/soffice.py`)
-
-## Reading and analyzing data
-
-### Data analysis with pandas
-
-For data analysis, visualization, and basic operations, use **pandas** which provides powerful data manipulation capabilities:
+- Read identifiers, postcodes, and phone numbers as text with `dtype`. Otherwise `00417` becomes `417`.
+- Name date columns in `parse_dates`, then check the smallest and largest date. Swapped days and months show up there.
+- Count rows before and after each cleaning step, and explain every row that disappears.
+- Decide what an empty cell means before filling it. Zero and unknown are different answers.
 
 ```python
 import pandas as pd
 
-
-# Read Excel
-df = pd.read_excel('file.xlsx')  # Default: first sheet
-all_sheets = pd.read_excel('file.xlsx', sheet_name=None)  # All sheets as dict
-
-
-# Analyze
-df.head()      # Preview data
-df.info()      # Column info
-df.describe()  # Statistics
-
-
-# Write Excel
-df.to_excel('output.xlsx', index=False)
+orders = pd.read_excel(
+    "orders.xlsx",
+    dtype={"customer_id": str},
+    parse_dates=["ordered_on"],
+)
+print(len(orders), orders["ordered_on"].min(), orders["ordered_on"].max())
 ```
 
-## Excel File Workflows
+## 3. Keep the calculation in the workbook
 
-## CRITICAL: Use Formulas, Not Hardcoded Values
+A reader who changes an input expects the results to move. A number computed in Python stays still, and nobody can see where it came from. Python places the inputs and the formulas. Excel does the arithmetic.
 
-**Always use Excel formulas instead of calculating values in Python and hardcoding them.** This ensures the spreadsheet remains dynamic and updateable.
-
-### ❌ WRONG - Hardcoding Calculated Values
+This example builds a small loan model. The rate and the term are inputs, and everything else follows from them.
 
 ```python
-# Bad: Calculating in Python and hardcoding result
-total = df['Sales'].sum()
-sheet['B10'] = total  # Hardcodes 5000
-
-
-# Bad: Computing growth rate in Python
-growth = (df.iloc[-1]['Revenue'] - df.iloc[0]['Revenue']) / df.iloc[0]['Revenue']
-sheet['C5'] = growth  # Hardcodes 0.15
-
-
-# Bad: Python calculation for average
-avg = sum(values) / len(values)
-sheet['D20'] = avg  # Hardcodes 42.5
-```
-
-### ✅ CORRECT - Using Excel Formulas
-
-```python
-# Good: Let Excel calculate the sum
-sheet['B10'] = '=SUM(B2:B9)'
-
-
-# Good: Growth rate as Excel formula
-sheet['C5'] = '=(C4-C2)/C2'
-
-
-# Good: Average using Excel function
-sheet['D20'] = '=AVERAGE(D2:D19)'
-```
-
-This applies to ALL calculations - totals, percentages, ratios, differences, etc. The spreadsheet should be able to recalculate when source data changes.
-
-## Common Workflow
-
-1. **Choose tool**: pandas for data, openpyxl for formulas/formatting
-2. **Create/Load**: Create new workbook or load existing file
-3. **Modify**: Add/edit data, formulas, and formatting
-4. **Save**: Write to file
-5. **Recalculate formulas (MANDATORY IF USING FORMULAS)**: Use the scripts/recalc.py script
-   ```bash
-   python scripts/recalc.py output.xlsx
-   ```
-6. **Verify and fix any errors**:
-   - The script returns JSON with error details
-   - If `status` is `errors_found`, check `error_summary` for specific error types and locations
-   - Fix the identified errors and recalculate again
-   - Common errors to fix:
-     - `#REF!`: Invalid cell references
-     - `#DIV/0!`: Division by zero
-     - `#VALUE!`: Wrong data type in formula
-     - `#NAME?`: Unrecognized formula name
-
-### Creating new Excel files
-
-```python
-# Using openpyxl for formulas and formatting
 from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill, Alignment
 
+book = Workbook()
+inputs = book.active
+inputs.title = "Inputs"
+inputs.append(["Loan amount", 250000])
+inputs.append(["Yearly rate", 0.06])
+inputs.append(["Months", 36])
 
-wb = Workbook()
-sheet = wb.active
+plan = book.create_sheet("Plan")
+plan["A1"] = "Monthly payment"
+plan["B1"] = "=-PMT(Inputs!B2/12, Inputs!B3, Inputs!B1)"
+plan["A2"] = "Total interest"
+plan["B2"] = "=B1*Inputs!B3-Inputs!B1"
 
-
-# Add data
-sheet['A1'] = 'Hello'
-sheet['B1'] = 'World'
-sheet.append(['Row', 'of', 'data'])
-
-
-# Add formula
-sheet['B2'] = '=SUM(A1:A10)'
-
-
-# Formatting
-sheet['A1'].font = Font(bold=True, color='FF0000')
-sheet['A1'].fill = PatternFill('solid', start_color='FFFF00')
-sheet['A1'].alignment = Alignment(horizontal='center')
-
-
-# Column width
-sheet.column_dimensions['A'].width = 20
-
-
-wb.save('output.xlsx')
+inputs["B2"].number_format = "0.0%"
+for cell in (inputs["B1"], plan["B1"], plan["B2"]):
+    cell.number_format = "$#,##0;($#,##0);-"
+book.save("loan.xlsx")
 ```
 
-### Editing existing Excel files
+- Give each assumption one cell with a label. Formulas point to that cell, so no rate or tax figure is typed inside a formula.
+- Write the source beside any figure typed by hand: document, date, and page or link.
+- Use the same formula across a whole row or column of periods. A single different cell is hard to notice.
+- Handle an empty divisor openly, as in `=IF(B4=0, 0, B3/B4)`. A blanket `IFERROR` also hides real mistakes.
 
-```python
-# Using openpyxl to preserve formulas and formatting
-from openpyxl import load_workbook
+## 4. Get the addresses right
 
+- `openpyxl` counts rows and columns from 1. A table written by `to_excel` has its header in row 1, so the first record, at position 0, is in row 2.
+- Build addresses with `openpyxl.utils.get_column_letter` instead of counting letters by eye.
+- Put quotes around sheet names that contain spaces: `='Cash Flow'!C8`.
+- `insert_rows` and `delete_cols` move cells but do not rewrite the formulas that point to them. Write the final layout in one pass, or write the affected formulas again.
+- Write one formula of each kind, check it, and only then fill the rest.
 
-# Load existing file
-wb = load_workbook('existing.xlsx')
-sheet = wb.active  # or wb['SheetName'] for specific sheet
+## 5. Show the numbers clearly
 
+The conventions of an existing workbook always win over this table.
 
-# Working with multiple sheets
-for sheet_name in wb.sheetnames:
-    sheet = wb[sheet_name]
-    print(f"Sheet: {sheet_name}")
-
-
-# Modify cells
-sheet['A1'] = 'New Value'
-sheet.insert_rows(2)  # Insert row at position 2
-sheet.delete_cols(3)  # Delete column 3
-
-
-# Add new sheet
-new_sheet = wb.create_sheet('NewSheet')
-new_sheet['A1'] = 'Data'
-
-
-wb.save('modified.xlsx')
-```
+| Item                       | Default                                                           |
+| :------------------------- | :---------------------------------------------------------------- |
+| Font                       | One plain family for the whole workbook                           |
+| Money                      | `$#,##0;($#,##0);-`, with the unit in the header                  |
+| Percentages                | One decimal place                                                 |
+| Valuation multiples        | `0.0"x"`                                                          |
+| Years used as labels       | Text, so that no thousands separator appears                      |
+| Typed inputs in a model    | Blue text, the usual finance convention                           |
+| Formulas in a model        | Black text, or green when the value comes from another sheet      |
 
 ## Recalculating formulas
 
-Excel files created or modified by openpyxl contain formulas as strings but not calculated values. Use the provided `scripts/recalc.py` script to recalculate formulas:
+`openpyxl` stores a formula but never its result. Excel calculates it when the user opens the file. To check the results before delivery, let LibreOffice write a recalculated copy:
 
 ```bash
-python scripts/recalc.py <excel_file> [timeout_seconds]
+soffice --headless --convert-to xlsx --outdir recalculated output.xlsx
 ```
 
-Example:
+Then list every formula cell in the copy that holds an error or has no value:
 
-```bash
-python scripts/recalc.py output.xlsx 30
+```python
+from openpyxl import load_workbook
+
+formulas = load_workbook("output.xlsx")
+values = load_workbook("recalculated/output.xlsx", data_only=True)
+
+for sheet in formulas:
+    for row in sheet.iter_rows():
+        for cell in row:
+            if cell.data_type != "f":
+                continue
+            result = values[sheet.title][cell.coordinate]
+            if result.data_type == "e" or result.value is None:
+                print(sheet.title, cell.coordinate, cell.value, result.value)
 ```
 
-The script:
+- No output means that every formula has a value and no error.
+- Never save a workbook that was loaded with `data_only=True`. Its formulas are already gone.
+- Deliver the original `output.xlsx`. LibreOffice can change formatting in the copy.
+- On Windows and macOS, `soffice` may not be on the path. Use its full path in the LibreOffice folder.
+- When LibreOffice is not installed, say that the formulas were not checked. Do not claim zero errors.
 
-- Automatically sets up LibreOffice macro on first run
-- Recalculates all formulas in all sheets
-- Scans ALL cells for Excel errors (#REF!, #DIV/0!, etc.)
-- Returns JSON with detailed error locations and counts
-- Works on both Linux and macOS
+| Error     | Look for                                                    |
+| :-------- | :---------------------------------------------------------- |
+| `#REF!`   | A deleted row, column, or sheet                             |
+| `#DIV/0!` | A divisor that is zero or blank in some period              |
+| `#VALUE!` | Text where a number is needed, often a number read as text  |
+| `#NAME?`  | A misspelled function or a missing quote                    |
+| `#N/A`    | A lookup key that is not in the table                       |
 
-## Formula Verification Checklist
+An error-free sheet can still be wrong. Work out two or three results by hand, including a period with a zero, and compare them.
 
-Quick checks to ensure formulas work correctly:
+## 6. Gate
 
-### Essential Verification
-
-- [ ] **Test 2-3 sample references**: Verify they pull correct values before building full model
-- [ ] **Column mapping**: Confirm Excel columns match (e.g., column 64 = BL, not BK)
-- [ ] **Row offset**: Remember Excel rows are 1-indexed (DataFrame row 5 = Excel row 6)
-
-### Common Pitfalls
-
-- [ ] **NaN handling**: Check for null values with `pd.notna()`
-- [ ] **Far-right columns**: FY data often in columns 50+
-- [ ] **Multiple matches**: Search all occurrences, not first
-- [ ] **Division by zero**: Check denominators before using `/` in formulas (#DIV/0!)
-- [ ] **Wrong references**: Verify all cell references point to intended cells (#REF!)
-- [ ] **Cross-sheet references**: Use correct format (Sheet1!A1) for linking sheets
-
-### Formula Testing Strategy
-
-- [ ] **Start small**: Test formulas on 2-3 cells before applying broadly
-- [ ] **Verify dependencies**: Check all cells referenced in formulas exist
-- [ ] **Test edge cases**: Include zero, negative, and very large values
-
-### Interpreting scripts/recalc.py Output
-
-The script returns JSON with error details:
-
-```json
-{
-  "status": "success", // or "errors_found"
-  "total_errors": 0, // Total error count
-  "total_formulas": 42, // Number of formulas in file
-  "error_summary": {
-    // Only present if errors found
-    "#REF!": {
-      "count": 2,
-      "locations": ["Sheet1!B5", "Sheet1!C10"]
-    }
-  }
-}
-```
-
-## Best Practices
-
-### Library Selection
-
-- **pandas**: Best for data analysis, bulk operations, and simple data export
-- **openpyxl**: Best for complex formatting, formulas, and Excel-specific features
-
-### Working with openpyxl
-
-- Cell indices are 1-based (row=1, column=1 refers to cell A1)
-- Use `data_only=True` to read calculated values: `load_workbook('file.xlsx', data_only=True)`
-- **Warning**: If opened with `data_only=True` and saved, formulas are replaced with values and permanently lost
-- For large files: Use `read_only=True` for reading or `write_only=True` for writing
-- Formulas are preserved but not evaluated - use scripts/recalc.py to update values
-
-### Working with pandas
-
-- Specify data types to avoid inference issues: `pd.read_excel('file.xlsx', dtype={'id': str})`
-- For large files, read specific columns: `pd.read_excel('file.xlsx', usecols=['A', 'C', 'E'])`
-- Handle dates properly: `pd.read_excel('file.xlsx', parse_dates=['date_column'])`
-
-## Code Style Guidelines
-
-**IMPORTANT**: When generating Python code for Excel operations:
-
-- Write minimal, concise Python code without unnecessary comments
-- Avoid verbose variable names and redundant operations
-- Avoid unnecessary print statements
-
-**For Excel files themselves**:
-
-- Add comments to cells with complex formulas or important assumptions
-- Document data sources for hardcoded values
-- Include notes for key calculations and model sections
+- [ ] Row counts are explained from source to result.
+- [ ] Every total, rate, and ratio is a formula.
+- [ ] Every assumption has one labelled cell and a source.
+- [ ] An edited workbook keeps its own style, and lost features were reported.
+- [ ] The recalculated copy printed no cells, or the missing check was reported.
+- [ ] Two or three results match a calculation done by hand.

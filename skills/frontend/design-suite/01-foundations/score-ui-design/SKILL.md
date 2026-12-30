@@ -50,7 +50,8 @@ antiPatternsPrevented:
 
 ### Step 0: Set the Target Platform
 
-- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Score against the platform's own conventions (navigation, back behaviour, system components) as well as the heuristics.
+- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Score against the platform's own conventions (navigation, back behaviour, system components) as well as the heuristics. Load `../../references/foundations/anti-slop-core-rules.md` for every target and judge the design against its five fixes.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -112,6 +113,8 @@ export function DataFilterBar() {
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
+- [ ] Checklist in `anti-slop-core-rules.md` run, and every failure fixed or reported.
 - [ ] Surface mode explicitly declared.
 - [ ] Evaluation references `../../references/design-practice/core-principles.md` and `evaluation.md`.
 - [ ] Zero ungrounded visual tokens added.
