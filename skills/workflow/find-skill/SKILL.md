@@ -129,7 +129,7 @@ No match:
 **Output:** Runs `node bin/sauron.mjs find-skill "which design pattern fits this switch statement" --limit 5`. Top result is `apply-design-patterns`. Its Trigger Matrix lists "Which design pattern fits this?" as YES.
 
 ```markdown
-**Skill:** design-patterns (`skills/architecture/apply-design-patterns/SKILL.md`)
+**Skill:** apply-design-patterns (`skills/architecture/apply-design-patterns/SKILL.md`)
 **Why:** Trigger Matrix row "Which design pattern fits this?"
 ```
 

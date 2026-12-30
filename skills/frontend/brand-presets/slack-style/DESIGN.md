@@ -3,233 +3,233 @@ name: slack-preset
 description: An interpretation of Slacc's design language — a workplace messaging brand built on a deep aubergine primary, with cream-lavender hero gradients, blue inline links, and pill CTAs. The system pairs a proprietary humanist sans for display with a separate utility sans for body, and stages product UI mockups inside soft pastel-mesh hero composites that act as both decoration and feature explanation.
 
 colors:
- primary: "#4a154b"
- primary-deep: "#481a54"
- primary-press: "#611f69"
- primary-tint: "#592466"
- on-primary: "#ffffff"
- ink: "#1d1d1d"
- ink-mute: "#696969"
- link-blue: "#1264a3"
- link-hover: "#3860be"
- canvas: "#ffffff"
- canvas-cream: "#f4ede4"
- canvas-lavender: "#f9f0ff"
- surface-elev: "#ffffff"
- surface-aubergine: "#4a154b"
- hairline: "#e6e6e6"
- hairline-strong: "#000000"
- semantic-error: "#cc4117"
- semantic-success: "#007a5a"
- on-aubergine-mute: "#d9bdde"
+  primary: "#4a154b"
+  primary-deep: "#481a54"
+  primary-press: "#611f69"
+  primary-tint: "#592466"
+  on-primary: "#ffffff"
+  ink: "#1d1d1d"
+  ink-mute: "#696969"
+  link-blue: "#1264a3"
+  link-hover: "#3860be"
+  canvas: "#ffffff"
+  canvas-cream: "#f4ede4"
+  canvas-lavender: "#f9f0ff"
+  surface-elev: "#ffffff"
+  surface-aubergine: "#4a154b"
+  hairline: "#e6e6e6"
+  hairline-strong: "#000000"
+  semantic-error: "#cc4117"
+  semantic-success: "#007a5a"
+  on-aubergine-mute: "#d9bdde"
 
 typography:
- display-xxl:
- fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
- fontSize: 64px
- fontWeight: 700
- lineHeight: 1.12
- letterSpacing: -0.768px
- display-xl:
- fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
- fontSize: 58px
- fontWeight: 600
- lineHeight: 1.25
- letterSpacing: -0.464px
- display-lg:
- fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
- fontSize: 50px
- fontWeight: 700
- lineHeight: 1.12
- letterSpacing: -0.6px
- display-md:
- fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
- fontSize: 32px
- fontWeight: 700
- lineHeight: 1.25
- letterSpacing: -0.256px
- heading-lg:
- fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
- fontSize: 24px
- fontWeight: 700
- lineHeight: 1.33
- letterSpacing: -0.096px
- heading-md:
- fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
- fontSize: 22px
- fontWeight: 600
- lineHeight: 1.4
- letterSpacing: 0
- heading-sm:
- fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
- fontSize: 18px
- fontWeight: 600
- lineHeight: 1.56
- letterSpacing: -0.0216px
- body-lg:
- fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
- fontSize: 18px
- fontWeight: 400
- lineHeight: 1.55
- letterSpacing: -0.0216px
- body-md:
- fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
- fontSize: 16px
- fontWeight: 400
- lineHeight: 1.55
- letterSpacing: 0
- body-strong:
- fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
- fontSize: 16px
- fontWeight: 700
- lineHeight: 1.5
- letterSpacing: 0.16px
- button-lg:
- fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
- fontSize: 18px
- fontWeight: 700
- lineHeight: 1.0
- letterSpacing: 0
- button-md:
- fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
- fontSize: 16px
- fontWeight: 700
- lineHeight: 1.38
- letterSpacing: 0.2px
- button-cap:
- fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
- fontSize: 14.4px
- fontWeight: 700
- lineHeight: 1.0
- letterSpacing: 0.144px
- caption:
- fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
- fontSize: 14px
- fontWeight: 400
- lineHeight: 1.43
- letterSpacing: 0.1px
- micro-cap:
- fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
- fontSize: 12px
- fontWeight: 700
- lineHeight: 1.0
- letterSpacing: 0.96px
+  display-xxl:
+    fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: 64px
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: -0.768px
+  display-xl:
+    fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: 58px
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: -0.464px
+  display-lg:
+    fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: 50px
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: -0.6px
+  display-md:
+    fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: 32px
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: -0.256px
+  heading-lg:
+    fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 1.33
+    letterSpacing: -0.096px
+  heading-md:
+    fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: 0
+  heading-sm:
+    fontFamily: "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 1.56
+    letterSpacing: -0.0216px
+  body-lg:
+    fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.55
+    letterSpacing: -0.0216px
+  body-md:
+    fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.55
+    letterSpacing: 0
+  body-strong:
+    fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.5
+    letterSpacing: 0.16px
+  button-lg:
+    fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 1.0
+    letterSpacing: 0
+  button-md:
+    fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.38
+    letterSpacing: 0.2px
+  button-cap:
+    fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
+    fontSize: 14.4px
+    fontWeight: 700
+    lineHeight: 1.0
+    letterSpacing: 0.144px
+  caption:
+    fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.43
+    letterSpacing: 0.1px
+  micro-cap:
+    fontFamily: "Salesforce-Sans, system-ui, -apple-system, sans-serif"
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 1.0
+    letterSpacing: 0.96px
 
 rounded:
- xs: 2px
- sm: 4px
- md: 8px
- lg: 12px
- xl: 16px
- xxl: 48px
- pill: 90px
+  xs: 2px
+  sm: 4px
+  md: 8px
+  lg: 12px
+  xl: 16px
+  xxl: 48px
+  pill: 90px
 
 spacing:
- xs: 4px
- sm: 8px
- md: 12px
- lg: 16px
- xl: 20px
- xxl: 24px
- huge: 28px
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 20px
+  xxl: 24px
+  huge: 28px
 
 components:
- button-primary-pill:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.on-primary}"
- typography: "{typography.button-md}"
- rounded: "{rounded.pill}"
- padding: 14px 28px
- button-primary-pill-pressed:
- backgroundColor: "{colors.primary-press}"
- textColor: "{colors.on-primary}"
- typography: "{typography.button-md}"
- rounded: "{rounded.pill}"
- padding: 14px 28px
- button-secondary-pill:
- backgroundColor: "{colors.canvas-lavender}"
- textColor: "{colors.ink}"
- typography: "{typography.button-md}"
- rounded: "{rounded.pill}"
- padding: 10px 30px
- button-outline-aubergine:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.primary}"
- typography: "{typography.button-md}"
- rounded: "{rounded.pill}"
- padding: 14px 28px
- button-outline-on-aubergine:
- backgroundColor: "{colors.surface-aubergine}"
- textColor: "{colors.on-primary}"
- typography: "{typography.button-md}"
- rounded: "{rounded.pill}"
- padding: 14px 28px
- text-input:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.sm}"
- padding: 10px 12px
- pill-cap-shade:
- backgroundColor: "{colors.canvas-cream}"
- textColor: "{colors.ink}"
- typography: "{typography.micro-cap}"
- rounded: "{rounded.pill}"
- padding: 4px 12px
- card-pricing:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.xl}"
- padding: 32px
- card-pricing-featured:
- backgroundColor: "{colors.surface-aubergine}"
- textColor: "{colors.on-primary}"
- typography: "{typography.body-md}"
- rounded: "{rounded.xl}"
- padding: 32px
- card-feature-cream:
- backgroundColor: "{colors.canvas-cream}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.xl}"
- padding: 32px
- card-aubergine-band:
- backgroundColor: "{colors.surface-aubergine}"
- textColor: "{colors.on-primary}"
- typography: "{typography.body-lg}"
- rounded: "{rounded.xl}"
- padding: 48px
- card-stat:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.primary}"
- typography: "{typography.display-lg}"
- rounded: "{rounded.xl}"
- padding: 32px
- nav-bar-light:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.xs}"
- padding: 16px 24px
- link-on-light:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.link-blue}"
- typography: "{typography.body-md}"
- rounded: "{rounded.xs}"
- padding: 0px
- link-on-aubergine:
- backgroundColor: "{colors.surface-aubergine}"
- textColor: "{colors.on-primary}"
- typography: "{typography.body-md}"
- rounded: "{rounded.xs}"
- padding: 0px
- footer-aubergine:
- backgroundColor: "{colors.surface-aubergine}"
- textColor: "{colors.on-primary}"
- typography: "{typography.caption}"
- rounded: "{rounded.xs}"
- padding: 32px 24px
+  button-primary-pill:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.pill}"
+    padding: 14px 28px
+  button-primary-pill-pressed:
+    backgroundColor: "{colors.primary-press}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.pill}"
+    padding: 14px 28px
+  button-secondary-pill:
+    backgroundColor: "{colors.canvas-lavender}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.pill}"
+    padding: 10px 30px
+  button-outline-aubergine:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.pill}"
+    padding: 14px 28px
+  button-outline-on-aubergine:
+    backgroundColor: "{colors.surface-aubergine}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.pill}"
+    padding: 14px 28px
+  text-input:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    padding: 10px 12px
+  pill-cap-shade:
+    backgroundColor: "{colors.canvas-cream}"
+    textColor: "{colors.ink}"
+    typography: "{typography.micro-cap}"
+    rounded: "{rounded.pill}"
+    padding: 4px 12px
+  card-pricing:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: 32px
+  card-pricing-featured:
+    backgroundColor: "{colors.surface-aubergine}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: 32px
+  card-feature-cream:
+    backgroundColor: "{colors.canvas-cream}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: 32px
+  card-aubergine-band:
+    backgroundColor: "{colors.surface-aubergine}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.xl}"
+    padding: 48px
+  card-stat:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.primary}"
+    typography: "{typography.display-lg}"
+    rounded: "{rounded.xl}"
+    padding: 32px
+  nav-bar-light:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xs}"
+    padding: 16px 24px
+  link-on-light:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.link-blue}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xs}"
+    padding: 0px
+  link-on-aubergine:
+    backgroundColor: "{colors.surface-aubergine}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xs}"
+    padding: 0px
+  footer-aubergine:
+    backgroundColor: "{colors.surface-aubergine}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.xs}"
+    padding: 32px 24px
 ---
 
 ## Overview

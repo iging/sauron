@@ -52,7 +52,8 @@ antiPatternsPrevented:
 
 ### Step 0: Set the Target Platform
 
-- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Upgrade inside the platform's conventions. A native app must not be restyled to look like a web page.
+- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Upgrade inside the platform's conventions. A native app must not be restyled to look like a web page. Load `../../references/foundations/anti-slop-core-rules.md` for every target and apply its five fixes. For a web target, load `../../references/foundations/css-units.md` and give each property the unit its table names.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -66,7 +67,7 @@ antiPatternsPrevented:
 
 ### Step 2: Diagnostic Audit
 
-- **Action:** Scan for Inter font overuse, pure `#000000` backgrounds, oversaturated accent colors, AI purple gradients, and cramped headline line-heights.
+- **Action:** Judge the rendered interface and its source against the five fixes in `../../references/foundations/anti-slop-core-rules.md`. Also scan for pure `#000000` backgrounds, oversaturated accent colors, AI purple gradients, and cramped headline line-heights.
 - **Input:** CSS and component source code.
 - **Stop Condition:** Halt if zero issues are detected.
 - **Validation:** Audit list generated detailing every flaw and proposed fix.
@@ -85,13 +86,13 @@ antiPatternsPrevented:
 
 ## Detected Anti-Patterns
 
-1. Typography: Default Inter font used across all headings without character.
+1. Typography: Headings and body share one size and weight, and body lines run past 100 characters.
 2. Color: Pure `#000000` background causes harsh contrast against white text.
 3. Spacing: Hero headline text wrapped to 5 lines inside narrow `max-w-md` container.
 
 ## Applied Refactor
 
-- Upgraded headline font to `Cabinet Grotesk` with tight tracking `-0.03em`.
+- Kept the existing font. Set headings larger and heavier, and limited body text to `65ch`.
 - Replaced background `#000000` with dark charcoal `#0a0a0a`.
 - Expanded hero container to `max-w-5xl` to ensure 2-line headline layout.
 ```
@@ -99,10 +100,13 @@ antiPatternsPrevented:
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
+- [ ] Web targets only: changed styles pass the checklist in `css-units.md`.
+- [ ] Checklist in `anti-slop-core-rules.md` run, and every failure fixed or reported.
 - [ ] All original component props, state hooks, and event handlers preserved.
 - [ ] No pure black `#000000` backgrounds remain.
 - [ ] Headline containers allow horizontal flow (max 2-3 lines height).
-- [ ] Typography scale upgraded to include expressive font weights.
+- [ ] The existing font is kept unless the user asked for a new one. Headings and body are clearly different.
 
 ## 6. Anti-Triggers and Calibration
 

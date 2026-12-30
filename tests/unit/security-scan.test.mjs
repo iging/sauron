@@ -15,6 +15,20 @@ import { toSarif } from "../../dist/adapters/slopsquat.js";
 
 const secret = "private-test-value-not-a-real-token";
 describe("Agent review rules", () => {
+  it("parses every bundled skill document that has frontmatter", () => {
+    const broken = fs
+      .readdirSync("skills", { recursive: true, encoding: "utf8" })
+      .filter((file) => file.endsWith(".md"))
+      .filter((file) => {
+        // The scanner decodes with TextDecoder, which drops the byte order mark.
+        const text = new TextDecoder().decode(
+          fs.readFileSync(path.join("skills", file)),
+        );
+        return analyzeAgentFile(file, text).issues.length > 0;
+      });
+    assert.deepEqual(broken, []);
+  });
+
   it("finds permission, MCP, and hook risks without returning source values", () => {
     const data = {
       permissions: { defaultMode: "bypassPermissions", allow: ["Bash(*)"] },

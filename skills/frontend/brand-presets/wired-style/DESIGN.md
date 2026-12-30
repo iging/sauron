@@ -3,249 +3,249 @@ name: wired-preset
 description: An interpretation of Wired's design language — a flagship technology-magazine brand whose surface is a strict editorial duet of stark black wordmark on white canvas, anchored by a tall narrow custom display serif for hero headlines, a humanist serif body face for long-form reading, and a clean sans face for metadata; layout reads like a printed magazine ported to the web with very little marketing chrome.
 
 colors:
- primary: "#000000"
- on-primary: "#ffffff"
- ink: "#000000"
- ink-soft: "#1a1a1a"
- body: "#757575"
- hairline: "#e0e0e0"
- canvas: "#ffffff"
- canvas-soft: "#f5f5f5"
- link: "#057dbc"
+  primary: "#000000"
+  on-primary: "#ffffff"
+  ink: "#000000"
+  ink-soft: "#1a1a1a"
+  body: "#757575"
+  hairline: "#e0e0e0"
+  canvas: "#ffffff"
+  canvas-soft: "#f5f5f5"
+  link: "#057dbc"
 
 typography:
- display-hero:
- fontFamily: WiredDisplay, "Times New Roman", Georgia, serif
- fontSize: 64px
- fontWeight: 400
- lineHeight: 59.52px
- letterSpacing: -0.5px
- display-lg:
- fontFamily: WiredDisplay, "Times New Roman", Georgia, serif
- fontSize: 48px
- fontWeight: 400
- lineHeight: 50.4px
- letterSpacing: -0.4px
- display-md:
- fontFamily: WiredDisplay, "Times New Roman", Georgia, serif
- fontSize: 32px
- fontWeight: 400
- lineHeight: 35.2px
- letterSpacing: -0.3px
- display-sm:
- fontFamily: WiredDisplay, "Times New Roman", Georgia, serif
- fontSize: 26px
- fontWeight: 400
- lineHeight: 28.08px
- display-xs:
- fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
- fontSize: 20px
- fontWeight: 700
- lineHeight: 24px
- letterSpacing: -0.28px
- body-serif-lg:
- fontFamily: BreveText, Georgia, "Times New Roman", serif
- fontSize: 19px
- fontWeight: 400
- lineHeight: 27.93px
- letterSpacing: 0.108px
- body-serif-md:
- fontFamily: BreveText, Georgia, "Times New Roman", serif
- fontSize: 16px
- fontWeight: 400
- lineHeight: 24px
- letterSpacing: 0.09px
- body-md:
- fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
- fontSize: 17px
- fontWeight: 400
- lineHeight: 20px
- body-md-strong:
- fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
- fontSize: 17px
- fontWeight: 700
- lineHeight: 22px
- letterSpacing: -0.144px
- body-sm:
- fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
- fontSize: 14px
- fontWeight: 400
- lineHeight: 18px
- letterSpacing: 0.4px
- body-sm-strong:
- fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
- fontSize: 14px
- fontWeight: 700
- lineHeight: 18px
- letterSpacing: 0.4px
- byline:
- fontFamily: BreveText, Georgia, "Times New Roman", serif
- fontSize: 12.73px
- fontWeight: 700
- lineHeight: 28px
- letterSpacing: 0.108px
- caption:
- fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
- fontSize: 12px
- fontWeight: 400
- lineHeight: 16px
- button-md:
- fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
- fontSize: 16px
- fontWeight: 700
- lineHeight: 20px
- letterSpacing: 0.3px
+  display-hero:
+    fontFamily: WiredDisplay, "Times New Roman", Georgia, serif
+    fontSize: 64px
+    fontWeight: 400
+    lineHeight: 59.52px
+    letterSpacing: -0.5px
+  display-lg:
+    fontFamily: WiredDisplay, "Times New Roman", Georgia, serif
+    fontSize: 48px
+    fontWeight: 400
+    lineHeight: 50.4px
+    letterSpacing: -0.4px
+  display-md:
+    fontFamily: WiredDisplay, "Times New Roman", Georgia, serif
+    fontSize: 32px
+    fontWeight: 400
+    lineHeight: 35.2px
+    letterSpacing: -0.3px
+  display-sm:
+    fontFamily: WiredDisplay, "Times New Roman", Georgia, serif
+    fontSize: 26px
+    fontWeight: 400
+    lineHeight: 28.08px
+  display-xs:
+    fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 24px
+    letterSpacing: -0.28px
+  body-serif-lg:
+    fontFamily: BreveText, Georgia, "Times New Roman", serif
+    fontSize: 19px
+    fontWeight: 400
+    lineHeight: 27.93px
+    letterSpacing: 0.108px
+  body-serif-md:
+    fontFamily: BreveText, Georgia, "Times New Roman", serif
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 24px
+    letterSpacing: 0.09px
+  body-md:
+    fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 20px
+  body-md-strong:
+    fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
+    fontSize: 17px
+    fontWeight: 700
+    lineHeight: 22px
+    letterSpacing: -0.144px
+  body-sm:
+    fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 18px
+    letterSpacing: 0.4px
+  body-sm-strong:
+    fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 18px
+    letterSpacing: 0.4px
+  byline:
+    fontFamily: BreveText, Georgia, "Times New Roman", serif
+    fontSize: 12.73px
+    fontWeight: 700
+    lineHeight: 28px
+    letterSpacing: 0.108px
+  caption:
+    fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+  button-md:
+    fontFamily: Apercu, "Helvetica Neue", Helvetica, Arial, sans-serif
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 20px
+    letterSpacing: 0.3px
 
 rounded:
- none: 0px
- full: 9999px
+  none: 0px
+  full: 9999px
 
 spacing:
- xxs: 2px
- xs: 4px
- sm: 8px
- md: 12px
- lg: 16px
- xl: 20px
- 2xl: 24px
- 3xl: 32px
- 4xl: 48px
+  xxs: 2px
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 20px
+  2xl: 24px
+  3xl: 32px
+  4xl: 48px
 
 components:
- nav-bar:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.body-sm-strong}"
- padding: "{spacing.md} {spacing.xl}"
- nav-link:
- textColor: "{colors.ink}"
- typography: "{typography.body-sm-strong}"
- button-primary:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.on-primary}"
- typography: "{typography.button-md}"
- rounded: "{rounded.none}"
- padding: "{spacing.md} {spacing.xl}"
- button-outline:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- borderColor: "{colors.ink}"
- typography: "{typography.button-md}"
- rounded: "{rounded.none}"
- padding: "{spacing.md} {spacing.xl}"
- button-icon-circular:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- rounded: "{rounded.full}"
- padding: "{spacing.sm}"
- text-input:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- borderColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.none}"
- padding: "{spacing.md} {spacing.lg}"
- story-card-large:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.display-md}"
- padding: "{spacing.lg}"
- story-card:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.display-xs}"
- padding: "{spacing.md}"
- story-row:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- borderColor: "{colors.hairline}"
- typography: "{typography.body-md-strong}"
- padding: "{spacing.lg} 0"
- category-eyebrow:
- textColor: "{colors.ink}"
- typography: "{typography.body-sm-strong}"
- byline-row:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.body}"
- typography: "{typography.byline}"
- hero-band:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.display-hero}"
- padding: "{spacing.4xl} {spacing.xl}"
- masthead-band:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md-strong}"
- padding: "{spacing.md} {spacing.xl}"
- hairline-divider:
- borderColor: "{colors.hairline}"
- footer:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.on-primary}"
- typography: "{typography.body-sm}"
- padding: "{spacing.4xl} {spacing.xl}"
+  nav-bar:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-sm-strong}"
+    padding: "{spacing.md} {spacing.xl}"
+  nav-link:
+    textColor: "{colors.ink}"
+    typography: "{typography.body-sm-strong}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.md} {spacing.xl}"
+  button-outline:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    borderColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.md} {spacing.xl}"
+  button-icon-circular:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.sm}"
+  text-input:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    borderColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.md} {spacing.lg}"
+  story-card-large:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.display-md}"
+    padding: "{spacing.lg}"
+  story-card:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.display-xs}"
+    padding: "{spacing.md}"
+  story-row:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    borderColor: "{colors.hairline}"
+    typography: "{typography.body-md-strong}"
+    padding: "{spacing.lg} 0"
+  category-eyebrow:
+    textColor: "{colors.ink}"
+    typography: "{typography.body-sm-strong}"
+  byline-row:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.body}"
+    typography: "{typography.byline}"
+  hero-band:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.display-hero}"
+    padding: "{spacing.4xl} {spacing.xl}"
+  masthead-band:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md-strong}"
+    padding: "{spacing.md} {spacing.xl}"
+  hairline-divider:
+    borderColor: "{colors.hairline}"
+  footer:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-sm}"
+    padding: "{spacing.4xl} {spacing.xl}"
 
- # ─── Examples (illustrative) — auto-derived; resolve any TO_FILL markers below ───
- ex-pricing-tier:
- description: "Default Pricing tier card. Re-uses feature-card chrome with brand canvas-soft surface."
- backgroundColor: "{colors.canvas-soft}"
- textColor: "{colors.ink}"
- borderColor: "{colors.hairline}"
- rounded: "{rounded.none}"
- padding: "{spacing.lg}"
- ex-pricing-tier-featured:
- description: "Featured/highlighted tier — polarity-flipped surface (dark fill + light text in light mode, light fill + dark text in dark mode)."
- backgroundColor: "{colors.ink}"
- textColor: "{colors.on-primary}"
- rounded: "{rounded.none}"
- padding: "{spacing.lg}"
- ex-product-selector:
- description: "What's Included summary card — re-purposed for SaaS / B2B verticals (NOT a literal product gallery)."
- backgroundColor: "{colors.canvas-soft}"
- rounded: "{rounded.none}"
- padding: "{spacing.lg}"
- ex-cart-drawer:
- description: "Subscription summary — re-purposed for SaaS / B2B (line items per add-on, not literal cart)."
- backgroundColor: "{colors.canvas}"
- rounded: "{rounded.none}"
- padding: "{spacing.lg}"
- item-divider: "{colors.hairline}"
- ex-app-shell-row:
- description: "Sidebar nav row inside the App Shell example. Active state uses brand primary as the indicator."
- backgroundColor: "{colors.canvas}"
- activeIndicator: "{colors.primary}"
- rounded: "{rounded.none}"
- padding: "{spacing.md} {spacing.lg}"
- ex-data-table-cell:
- description: "Default data-table th + td chrome. Header uses mono-caps eyebrow typography; body uses body-sm."
- headerBackground: "{colors.canvas-soft}"
- headerTypography: "{typography.caption}"
- bodyTypography: "{typography.body-sm}"
- cellPadding: "{spacing.md} {spacing.lg}"
- rowBorder: "{colors.hairline}"
- ex-auth-form-card:
- description: "Sign-in / sign-up card. Re-uses feature-card chrome with text-input primitives inside."
- backgroundColor: "{colors.canvas-soft}"
- rounded: "{rounded.none}"
- padding: "{spacing.lg}"
- ex-modal-card:
- description: "Modal dialog surface — same chrome as feature-card with elevated shadow."
- backgroundColor: "{colors.canvas}"
- rounded: "{rounded.none}"
- padding: "{spacing.lg}"
- ex-empty-state-card:
- description: "Empty-state illustration frame."
- backgroundColor: "{colors.canvas-soft}"
- rounded: "{rounded.none}"
- padding: "{spacing.3xl}"
- captionTypography: "{typography.body-md}"
- ex-toast:
- description: "Toast notification surface — feature-card shape + medium shadow."
- backgroundColor: "{colors.canvas}"
- rounded: "{rounded.none}"
- padding: "{spacing.md} {spacing.lg}"
- typography: "{typography.body-sm}"
+    # ─── Examples (illustrative) — auto-derived; resolve any TO_FILL markers below ───
+  ex-pricing-tier:
+    description: "Default Pricing tier card. Re-uses feature-card chrome with brand canvas-soft surface."
+    backgroundColor: "{colors.canvas-soft}"
+    textColor: "{colors.ink}"
+    borderColor: "{colors.hairline}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.lg}"
+  ex-pricing-tier-featured:
+    description: "Featured/highlighted tier — polarity-flipped surface (dark fill + light text in light mode, light fill + dark text in dark mode)."
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.lg}"
+  ex-product-selector:
+    description: "What's Included summary card — re-purposed for SaaS / B2B verticals (NOT a literal product gallery)."
+    backgroundColor: "{colors.canvas-soft}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.lg}"
+  ex-cart-drawer:
+    description: "Subscription summary — re-purposed for SaaS / B2B (line items per add-on, not literal cart)."
+    backgroundColor: "{colors.canvas}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.lg}"
+    item-divider: "{colors.hairline}"
+  ex-app-shell-row:
+    description: "Sidebar nav row inside the App Shell example. Active state uses brand primary as the indicator."
+    backgroundColor: "{colors.canvas}"
+    activeIndicator: "{colors.primary}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.md} {spacing.lg}"
+  ex-data-table-cell:
+    description: "Default data-table th + td chrome. Header uses mono-caps eyebrow typography; body uses body-sm."
+    headerBackground: "{colors.canvas-soft}"
+    headerTypography: "{typography.caption}"
+    bodyTypography: "{typography.body-sm}"
+    cellPadding: "{spacing.md} {spacing.lg}"
+    rowBorder: "{colors.hairline}"
+  ex-auth-form-card:
+    description: "Sign-in / sign-up card. Re-uses feature-card chrome with text-input primitives inside."
+    backgroundColor: "{colors.canvas-soft}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.lg}"
+  ex-modal-card:
+    description: "Modal dialog surface — same chrome as feature-card with elevated shadow."
+    backgroundColor: "{colors.canvas}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.lg}"
+  ex-empty-state-card:
+    description: "Empty-state illustration frame."
+    backgroundColor: "{colors.canvas-soft}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.3xl}"
+    captionTypography: "{typography.body-md}"
+  ex-toast:
+    description: "Toast notification surface — feature-card shape + medium shadow."
+    backgroundColor: "{colors.canvas}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.md} {spacing.lg}"
+    typography: "{typography.body-sm}"
 
 ---
 

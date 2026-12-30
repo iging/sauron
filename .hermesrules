@@ -4,7 +4,7 @@
 
 ## Execution Directives
 
-- **Stack**: Node.js 20+, TypeScript 5.5+, ESM (`"type": "module"`).
+- **Stack**: Node.js 22+, TypeScript 7+, ESM (`"type": "module"`).
 - **Module Resolution**: Use explicit `.js` extensions for relative TypeScript imports.
 - **Barrel Files**: Zero barrel files (`index.ts` is prohibited).
 - **Write Safety**: Always write files through `ConflictManager.safeWrite()` to prevent unbacked overwrites.

@@ -18,7 +18,7 @@ docker compose config
 docker compose build sauron
 docker compose run --rm sauron status
 docker compose run --rm sauron init --yes
-docker compose run --rm sauron add api-design
+docker compose run --rm sauron add rest-api-guide
 ```
 
 Bash:

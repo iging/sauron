@@ -107,7 +107,10 @@ Displays runtime bindings, Fellowship sub-agent status, and skill metrics.
 
 ```bash
 node ./bin/sauron.mjs status
+node ./bin/sauron.mjs status --json
 ```
+
+`--json` prints a stable object. See [Building on Core](building-on-core.md).
 
 **Information Displayed:**
 
@@ -191,6 +194,8 @@ Each result shows name, score, trigger command, path, and description. The last 
 ```bash
 sauron upgrade --dry-run
 sauron upgrade
+sauron upgrade --prune
+sauron context check [dir] [--json]
 sauron memory init --path docs/second-brain --dry-run
 sauron scan . --json
 sauron scan . --sarif
@@ -198,6 +203,9 @@ sauron graph .
 ```
 
 - [Config v2 migration](config-v2.md) explains backups, reports, downgrade limits and sync.
+- [Upgrading an older project](upgrading.md) covers renamed skills, leftover folders, `--prune`, and the context folder.
+- `context check` reads `context.dir` from the config (default `docs/context`), prints structural problems, and exits with code 1 when it finds any. `--json` prints them as data.
+- `add` saves the skill to `sauron.config.yaml` so `sync` keeps it.
 - [Memory init](memory-init.md) creates a starter vault without replacing existing notes.
 - [Security scan](../05-security/agent-config-scan.md) explains selected-path coverage,
   diagnostics and exit thresholds. A scan never edits the target.

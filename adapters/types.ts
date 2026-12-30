@@ -1,7 +1,7 @@
 /// <reference types="node" />
 /**
  * @fileoverview Type definitions for Sauron transpiler, adapters, and intermediate representations.
- * Strictly adheres to sauron typescript-standards. No barrel files.
+ * Strictly adheres to sauron typescript-guide. No barrel files.
  *
  * This module defines the architectural contracts used across all 20 runtime adapters,
  * the conflict manager, and the CLI transpiler pipeline.
@@ -141,7 +141,7 @@ export interface TranspileContext {
   version: string;
   /** Array of parsed Fellowship sub-agent definitions. */
   fellowship: FellowshipAgentIR[];
-  /** Array of active engineering skills across all 7 departments. */
+  /** Array of active skills across all departments. */
   skills: SkillIR[];
   /** Universal normative coding and communication rules enforced across all agents. */
   rules: string[];

@@ -12,290 +12,290 @@ description: |
  consumer-financial-app feel without crossing into playful territory.
 
 colors:
- primary: "#494fdf"
- primary-bright: "#4f55f1"
- primary-deep: "#3a40c4"
- on-primary: "#ffffff"
- ink: "#191c1f"
- body: "#1f2226"
- charcoal: "#3a3d40"
- mute: "#505a63"
- ash: "#5c5e60"
- stone: "#8d969e"
- faint: "#c9c9cd"
- on-dark: "#ffffff"
- on-dark-mute: "rgba(255,255,255,0.72)"
- canvas-light: "#ffffff"
- canvas-dark: "#000000"
- surface-soft: "#f4f4f4"
- surface-card: "#ffffff"
- surface-deep: "#0a0a0a"
- surface-elevated: "#16181a"
- hairline-light: "#e2e2e7"
- hairline-dark: "rgba(255,255,255,0.12)"
- hairline-strong: "#191c1f"
- divider-soft: "rgba(255,255,255,0.06)"
- accent-teal: "#00a87e"
- accent-blue-link: "#376cd5"
- accent-light-blue: "#007bc2"
- accent-light-green: "#428619"
- accent-green-text: "#006400"
- accent-yellow: "#b09000"
- accent-warning: "#ec7e00"
- accent-pink: "#e61e49"
- accent-danger: "#e23b4a"
- accent-deep-red: "#8b0000"
- accent-brown: "#936d62"
- link: "#376cd5"
+  primary: "#494fdf"
+  primary-bright: "#4f55f1"
+  primary-deep: "#3a40c4"
+  on-primary: "#ffffff"
+  ink: "#191c1f"
+  body: "#1f2226"
+  charcoal: "#3a3d40"
+  mute: "#505a63"
+  ash: "#5c5e60"
+  stone: "#8d969e"
+  faint: "#c9c9cd"
+  on-dark: "#ffffff"
+  on-dark-mute: "rgba(255,255,255,0.72)"
+  canvas-light: "#ffffff"
+  canvas-dark: "#000000"
+  surface-soft: "#f4f4f4"
+  surface-card: "#ffffff"
+  surface-deep: "#0a0a0a"
+  surface-elevated: "#16181a"
+  hairline-light: "#e2e2e7"
+  hairline-dark: "rgba(255,255,255,0.12)"
+  hairline-strong: "#191c1f"
+  divider-soft: "rgba(255,255,255,0.06)"
+  accent-teal: "#00a87e"
+  accent-blue-link: "#376cd5"
+  accent-light-blue: "#007bc2"
+  accent-light-green: "#428619"
+  accent-green-text: "#006400"
+  accent-yellow: "#b09000"
+  accent-warning: "#ec7e00"
+  accent-pink: "#e61e49"
+  accent-danger: "#e23b4a"
+  accent-deep-red: "#8b0000"
+  accent-brown: "#936d62"
+  link: "#376cd5"
 
 typography:
- display-xxl:
- fontFamily: Aeonik Pro
- fontSize: 136px
- fontWeight: 500
- lineHeight: 1.0
- letterSpacing: -2.72px
- display-xl:
- fontFamily: Aeonik Pro
- fontSize: 80px
- fontWeight: 500
- lineHeight: 1.0
- letterSpacing: -0.8px
- display-lg:
- fontFamily: Aeonik Pro
- fontSize: 48px
- fontWeight: 500
- lineHeight: 1.21
- letterSpacing: -0.48px
- display-md:
- fontFamily: Aeonik Pro
- fontSize: 40px
- fontWeight: 500
- lineHeight: 1.2
- letterSpacing: -0.4px
- heading-lg:
- fontFamily: Aeonik Pro
- fontSize: 32px
- fontWeight: 500
- lineHeight: 1.19
- letterSpacing: -0.32px
- heading-md:
- fontFamily: Aeonik Pro
- fontSize: 24px
- fontWeight: 500
- lineHeight: 1.33
- letterSpacing: 0
- heading-sm:
- fontFamily: Aeonik Pro
- fontSize: 20px
- fontWeight: 500
- lineHeight: 1.4
- letterSpacing: 0
- body-lg:
- fontFamily: Inter
- fontSize: 18px
- fontWeight: 400
- lineHeight: 1.56
- letterSpacing: -0.09px
- body-md:
- fontFamily: Inter
- fontSize: 16px
- fontWeight: 400
- lineHeight: 1.5
- letterSpacing: 0.24px
- body-md-bold:
- fontFamily: Inter
- fontSize: 16px
- fontWeight: 600
- lineHeight: 1.5
- letterSpacing: 0.16px
- body-sm:
- fontFamily: Inter
- fontSize: 14px
- fontWeight: 400
- lineHeight: 1.43
- button-lg:
- fontFamily: Aeonik Pro
- fontSize: 20px
- fontWeight: 500
- lineHeight: 1.4
- button-md:
- fontFamily: Inter
- fontSize: 16px
- fontWeight: 600
- lineHeight: 1.5
- letterSpacing: 0.24px
- button-sm:
- fontFamily: Inter
- fontSize: 14px
- fontWeight: 600
- lineHeight: 1.43
- caption:
- fontFamily: Inter
- fontSize: 13px
- fontWeight: 400
- lineHeight: 1.4
- link-emph:
- fontFamily: Inter
- fontSize: 16px
- fontWeight: 700
- lineHeight: 1.5
- letterSpacing: 0.24px
+  display-xxl:
+    fontFamily: Aeonik Pro
+    fontSize: 136px
+    fontWeight: 500
+    lineHeight: 1.0
+    letterSpacing: -2.72px
+  display-xl:
+    fontFamily: Aeonik Pro
+    fontSize: 80px
+    fontWeight: 500
+    lineHeight: 1.0
+    letterSpacing: -0.8px
+  display-lg:
+    fontFamily: Aeonik Pro
+    fontSize: 48px
+    fontWeight: 500
+    lineHeight: 1.21
+    letterSpacing: -0.48px
+  display-md:
+    fontFamily: Aeonik Pro
+    fontSize: 40px
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: -0.4px
+  heading-lg:
+    fontFamily: Aeonik Pro
+    fontSize: 32px
+    fontWeight: 500
+    lineHeight: 1.19
+    letterSpacing: -0.32px
+  heading-md:
+    fontFamily: Aeonik Pro
+    fontSize: 24px
+    fontWeight: 500
+    lineHeight: 1.33
+    letterSpacing: 0
+  heading-sm:
+    fontFamily: Aeonik Pro
+    fontSize: 20px
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: 0
+  body-lg:
+    fontFamily: Inter
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.56
+    letterSpacing: -0.09px
+  body-md:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0.24px
+  body-md-bold:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 1.5
+    letterSpacing: 0.16px
+  body-sm:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.43
+  button-lg:
+    fontFamily: Aeonik Pro
+    fontSize: 20px
+    fontWeight: 500
+    lineHeight: 1.4
+  button-md:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 1.5
+    letterSpacing: 0.24px
+  button-sm:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1.43
+  caption:
+    fontFamily: Inter
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.4
+  link-emph:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.5
+    letterSpacing: 0.24px
 
 rounded:
- none: 0px
- sm: 8px
- md: 12px
- lg: 20px
- xl: 28px
- full: 9999px
+  none: 0px
+  sm: 8px
+  md: 12px
+  lg: 20px
+  xl: 28px
+  full: 9999px
 
 spacing:
- xxs: 4px
- xs: 6px
- sm: 8px
- md: 14px
- lg: 16px
- xl: 24px
- xxl: 32px
- xxxl: 48px
- block: 80px
- section: 88px
- band: 120px
+  xxs: 4px
+  xs: 6px
+  sm: 8px
+  md: 14px
+  lg: 16px
+  xl: 24px
+  xxl: 32px
+  xxxl: 48px
+  block: 80px
+  section: 88px
+  band: 120px
 
 components:
- button-primary:
- backgroundColor: "{colors.canvas-light}"
- textColor: "{colors.canvas-dark}"
- typography: "{typography.button-md}"
- rounded: "{rounded.full}"
- padding: 14px 28px
- height: 48px
- button-primary-pressed:
- backgroundColor: "{colors.faint}"
- textColor: "{colors.canvas-dark}"
- typography: "{typography.button-md}"
- rounded: "{rounded.full}"
- button-dark:
- backgroundColor: "{colors.canvas-dark}"
- textColor: "{colors.on-dark}"
- typography: "{typography.button-md}"
- rounded: "{rounded.full}"
- padding: 14px 28px
- height: 48px
- button-soft:
- backgroundColor: "{colors.surface-soft}"
- textColor: "{colors.ink}"
- typography: "{typography.button-md}"
- rounded: "{rounded.full}"
- padding: 14px 28px
- height: 48px
- button-outline-light:
- backgroundColor: "{colors.canvas-light}"
- textColor: "{colors.ink}"
- typography: "{typography.button-md}"
- rounded: "{rounded.full}"
- padding: 13px 27px
- height: 48px
- button-outline-dark:
- backgroundColor: "{colors.canvas-dark}"
- textColor: "{colors.on-dark}"
- typography: "{typography.button-md}"
- rounded: "{rounded.full}"
- padding: 13px 27px
- height: 48px
- button-pill-sm:
- backgroundColor: "{colors.surface-soft}"
- textColor: "{colors.ink}"
- typography: "{typography.button-sm}"
- rounded: "{rounded.full}"
- padding: 8px 16px
- height: 36px
- text-input:
- backgroundColor: "{colors.canvas-light}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.md}"
- padding: 14px 16px
- height: 56px
- hero-band-dark:
- backgroundColor: "{colors.canvas-dark}"
- textColor: "{colors.on-dark}"
- typography: "{typography.display-xxl}"
- rounded: "{rounded.none}"
- padding: 88px 24px
- hero-band-photo:
- backgroundColor: "{colors.canvas-dark}"
- textColor: "{colors.on-dark}"
- typography: "{typography.display-xl}"
- rounded: "{rounded.none}"
- padding: 0
- feature-card-light:
- backgroundColor: "{colors.canvas-light}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.lg}"
- padding: 32px
- feature-card-dark:
- backgroundColor: "{colors.surface-elevated}"
- textColor: "{colors.on-dark}"
- typography: "{typography.body-md}"
- rounded: "{rounded.lg}"
- padding: 32px
- plan-card:
- backgroundColor: "{colors.surface-elevated}"
- textColor: "{colors.on-dark}"
- typography: "{typography.body-md}"
- rounded: "{rounded.lg}"
- padding: 32px
- plan-card-featured:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.on-primary}"
- typography: "{typography.body-md}"
- rounded: "{rounded.lg}"
- padding: 32px
- product-mockup:
- backgroundColor: "{colors.canvas-dark}"
- textColor: "{colors.on-dark}"
- rounded: "{rounded.xl}"
- padding: 48px
- download-tile:
- backgroundColor: "{colors.surface-soft}"
- textColor: "{colors.ink}"
- typography: "{typography.body-sm}"
- rounded: "{rounded.md}"
- padding: 12px 20px
- height: 56px
- badge-tag:
- backgroundColor: "{colors.surface-soft}"
- textColor: "{colors.ink}"
- typography: "{typography.caption}"
- rounded: "{rounded.full}"
- padding: 4px 12px
- badge-feature:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.on-primary}"
- typography: "{typography.caption}"
- rounded: "{rounded.full}"
- padding: 4px 12px
- nav-bar:
- backgroundColor: "{colors.canvas-dark}"
- textColor: "{colors.on-dark}"
- typography: "{typography.button-md}"
- rounded: "{rounded.none}"
- height: 64px
- sub-nav-pill:
- backgroundColor: "{colors.surface-elevated}"
- textColor: "{colors.on-dark}"
- typography: "{typography.button-sm}"
- rounded: "{rounded.full}"
- padding: 8px 16px
- footer:
- backgroundColor: "{colors.canvas-dark}"
- textColor: "{colors.on-dark-mute}"
- typography: "{typography.body-sm}"
- rounded: "{rounded.none}"
- padding: 80px 24px
+  button-primary:
+    backgroundColor: "{colors.canvas-light}"
+    textColor: "{colors.canvas-dark}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+    padding: 14px 28px
+    height: 48px
+  button-primary-pressed:
+    backgroundColor: "{colors.faint}"
+    textColor: "{colors.canvas-dark}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+  button-dark:
+    backgroundColor: "{colors.canvas-dark}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+    padding: 14px 28px
+    height: 48px
+  button-soft:
+    backgroundColor: "{colors.surface-soft}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+    padding: 14px 28px
+    height: 48px
+  button-outline-light:
+    backgroundColor: "{colors.canvas-light}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+    padding: 13px 27px
+    height: 48px
+  button-outline-dark:
+    backgroundColor: "{colors.canvas-dark}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+    padding: 13px 27px
+    height: 48px
+  button-pill-sm:
+    backgroundColor: "{colors.surface-soft}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-sm}"
+    rounded: "{rounded.full}"
+    padding: 8px 16px
+    height: 36px
+  text-input:
+    backgroundColor: "{colors.canvas-light}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 14px 16px
+    height: 56px
+  hero-band-dark:
+    backgroundColor: "{colors.canvas-dark}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.display-xxl}"
+    rounded: "{rounded.none}"
+    padding: 88px 24px
+  hero-band-photo:
+    backgroundColor: "{colors.canvas-dark}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.display-xl}"
+    rounded: "{rounded.none}"
+    padding: 0
+  feature-card-light:
+    backgroundColor: "{colors.canvas-light}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 32px
+  feature-card-dark:
+    backgroundColor: "{colors.surface-elevated}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 32px
+  plan-card:
+    backgroundColor: "{colors.surface-elevated}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 32px
+  plan-card-featured:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 32px
+  product-mockup:
+    backgroundColor: "{colors.canvas-dark}"
+    textColor: "{colors.on-dark}"
+    rounded: "{rounded.xl}"
+    padding: 48px
+  download-tile:
+    backgroundColor: "{colors.surface-soft}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.md}"
+    padding: 12px 20px
+    height: 56px
+  badge-tag:
+    backgroundColor: "{colors.surface-soft}"
+    textColor: "{colors.ink}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.full}"
+    padding: 4px 12px
+  badge-feature:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.full}"
+    padding: 4px 12px
+  nav-bar:
+    backgroundColor: "{colors.canvas-dark}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.none}"
+    height: 64px
+  sub-nav-pill:
+    backgroundColor: "{colors.surface-elevated}"
+    textColor: "{colors.on-dark}"
+    typography: "{typography.button-sm}"
+    rounded: "{rounded.full}"
+    padding: 8px 16px
+  footer:
+    backgroundColor: "{colors.canvas-dark}"
+    textColor: "{colors.on-dark-mute}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.none}"
+    padding: 80px 24px
 ---
 
 ## Overview

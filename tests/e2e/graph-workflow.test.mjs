@@ -112,11 +112,11 @@ describe("E2E: Codebase Knowledge Graph Workflow (graph-workflow)", () => {
       "Must be a valid HTML document",
     );
     assert.ok(
-      htmlContent.includes("vis-network"),
-      "Must embed vis-network library",
+      htmlContent.includes("worker.py"),
+      "Must embed the graph data",
     );
     assert.ok(
-      htmlContent.includes("Fit View"),
+      htmlContent.includes("Separate the worlds") && htmlContent.includes("Reset view"),
       "Must have accessible control buttons",
     );
   });

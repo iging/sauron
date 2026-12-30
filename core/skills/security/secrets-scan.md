@@ -112,6 +112,6 @@ exit 0
 
 ## Related Skills
 
-- [security-audit.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/security/security-audit.md)
-- [boromir.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/fellowship/boromir.md)
-- [conventional-commit.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/devsecops/conventional-commit.md)
+- [security-audit.md](security-audit.md)
+- [boromir.md](../../fellowship/boromir.md)
+- [conventional-commit.md](../devsecops/conventional-commit.md)

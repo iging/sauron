@@ -87,7 +87,7 @@ antiPatternsPrevented:
 - **Action:** Write the approved files into `docs/context/` following the contract, and update the index. For an audit, report drifted and unsupported statements with their location and change them only after approval.
 - **Input:** The approved list.
 - **Stop Condition:** Do not write outside `docs/context/`.
-- **Validation:** No placeholders or empty sections. Each file ends with its sources.
+- **Validation:** No placeholders or empty sections. Each file ends with its sources. Run `sauron context check` when the CLI is available and fix what it reports.
 
 ### Step 6: Automatic Folder Structure Proposal
 

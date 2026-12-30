@@ -150,24 +150,29 @@ This file avoids restating guidance that already lives elsewhere in the suite. A
 
 ## 8. Touch and Viewport
 
-| ID     | Check                                                                                             | Severity | Source |
-| ------ | ------------------------------------------------------------------------------------------------- | -------- | ------ |
-| TCH-01 | The viewport meta tag disables zoom                                                               | Blocker  | Own    |
-| TCH-02 | A touch target is smaller than 44 by 44 CSS pixels                                                | Major    | UXG-22 |
-| TCH-03 | Tappable controls lack `touch-action: manipulation`                                               | Minor    | UXG-25 |
-| TCH-04 | The mobile tap highlight is left at the browser default on custom controls                        | Minor    | Own    |
-| TCH-05 | A modal, drawer, or sheet lets scroll chain to the page behind it                                 | Major    | UXG-26 |
-| TCH-06 | A fixed or full-bleed layer ignores safe-area insets                                              | Major    | Own    |
-| TCH-07 | The page scrolls sideways at any supported width                                                  | Major    | UXG-69 |
-| TCH-08 | An action is reachable only by drag, swipe, or pinch                                              | Blocker  | Own    |
-| TCH-09 | A dragged element stays selectable or interactive during the drag                                 | Minor    | Own    |
-| TCH-10 | Layout that CSS can express is measured and set by script                                         | Minor    | Own    |
-| TCH-11 | Page overscroll is suppressed for touch users, which removes pull-to-refresh and swipe navigation | Minor    | Own    |
-| TCH-12 | A fixed pixel width or height is set on a layout container or on an element that holds text | Major | Own |
-| TCH-13 | Content is placed with absolute positioning, offsets, or negative margins where flex or grid would place it | Major | Own |
-| TCH-14 | Spacing between siblings uses per-child margins, spacer elements, or one-off values instead of `gap` and scale tokens | Minor | Own |
+| ID     | Check                                                                                                                 | Severity | Source |
+| ------ | --------------------------------------------------------------------------------------------------------------------- | -------- | ------ |
+| TCH-01 | The viewport meta tag disables zoom                                                                                   | Blocker  | Own    |
+| TCH-02 | A touch target is smaller than 44 by 44 CSS pixels                                                                    | Major    | UXG-22 |
+| TCH-03 | Tappable controls lack `touch-action: manipulation`                                                                   | Minor    | UXG-25 |
+| TCH-04 | The mobile tap highlight is left at the browser default on custom controls                                            | Minor    | Own    |
+| TCH-05 | A modal, drawer, or sheet lets scroll chain to the page behind it                                                     | Major    | UXG-26 |
+| TCH-06 | A fixed or full-bleed layer ignores safe-area insets                                                                  | Major    | Own    |
+| TCH-07 | The page scrolls sideways at any supported width                                                                      | Major    | UXG-69 |
+| TCH-08 | An action is reachable only by drag, swipe, or pinch                                                                  | Blocker  | Own    |
+| TCH-09 | A dragged element stays selectable or interactive during the drag                                                     | Minor    | Own    |
+| TCH-10 | Layout that CSS can express is measured and set by script                                                             | Minor    | Own    |
+| TCH-11 | Page overscroll is suppressed for touch users, which removes pull-to-refresh and swipe navigation                     | Minor    | Own    |
+| TCH-12 | A fixed pixel width or height is set on a layout container or on an element that holds text                           | Major    | Own    |
+| TCH-13 | Content is placed with absolute positioning, offsets, or negative margins where flex or grid would place it           | Major    | Own    |
+| TCH-14 | Spacing between siblings uses per-child margins, spacer elements, or one-off values instead of `gap` and scale tokens | Minor    | Own    |
+| TCH-15 | A font size, or the root font size, is set in `px` or in `vw` alone                                                   | Major    | Own    |
+| TCH-16 | A font size in `em` is set on an element that can nest inside itself                                                  | Minor    | Own    |
+| TCH-17 | `100vw` sets the width of an element that `100%` would already fill                                                   | Minor    | Own    |
 
 **TCH-12, TCH-13, TCH-14 detail.** Defined in `../foundations/layout-and-spacing-system.md`, Section 8, with the fix for each smell. Positioning is allowed for layers that float above the page: menus, corner badges, sticky bars. In native toolkits the same defects are fixed frames, offsets, and absolute placement; report them under NAT-13.
+
+**TCH-15, TCH-16, TCH-17 detail.** Defined in `../foundations/css-units.md`. `px` on borders, outlines, and shadows is correct and is not a finding.
 
 **TCH-01 detail.** Flag `user-scalable=no` and `maximum-scale=1`. Pinch zoom is an accessibility requirement, not a layout bug to suppress.
 
@@ -220,24 +225,24 @@ Apply this section only when the stack hydrates server markup (Next.js, Nuxt, Sv
 
 Apply this section when the files are SwiftUI, Jetpack Compose, Flutter, React Native, WinUI, WPF, Avalonia, JavaFX, or another non-browser toolkit. Sections 1 to 10 still apply in spirit; these rules name the native form of each defect. Platform values come from `../foundations/platform-adaptation.md`.
 
-| ID     | Check                                                                                          | Severity | Source |
-| ------ | ---------------------------------------------------------------------------------------------- | -------- | ------ |
-| NAT-01 | An icon-only control has no accessibility label or content description                         | Blocker  | Own    |
-| NAT-02 | Text uses a fixed size that ignores the system text setting (no text style, `dp` instead of `sp`) | Major | Own    |
-| NAT-03 | A layout truncates or overlaps at the largest system text size                                 | Major    | Own    |
-| NAT-04 | A touch target is below the platform minimum (44 pt on iOS, 48 dp on Android)                  | Major    | Own    |
-| NAT-05 | Content is drawn under the notch, status bar, home indicator, or window chrome                 | Major    | Own    |
-| NAT-06 | System back (gesture, button, or edge swipe) is blocked or does something unexpected           | Blocker  | Own    |
-| NAT-07 | Colours are hard-coded, so the system dark theme or high-contrast mode is ignored              | Major    | Own    |
-| NAT-08 | Animation ignores the system reduce-motion setting                                             | Major    | Own    |
-| NAT-09 | A long list builds every row instead of using a lazy or virtualised list                       | Major    | Own    |
-| NAT-10 | User-facing strings are hard-coded instead of coming from localised resources                  | Major    | Own    |
-| NAT-11 | A desktop action has no keyboard path, or a window has no logical tab order                    | Blocker  | Own    |
-| NAT-12 | A desktop window has no minimum size and its layout breaks when made small                     | Major    | Own    |
-| NAT-13 | Layout uses fixed pixel positions instead of the toolkit's adaptive layout                     | Major    | Own    |
-| NAT-14 | A custom control replaces a native one without matching its accessibility and behaviour        | Major    | Own    |
-| NAT-15 | The on-screen keyboard covers the focused field or the submit action                           | Major    | Own    |
-| NAT-16 | A gesture is the only way to reach an action                                                   | Blocker  | Own    |
+| ID     | Check                                                                                             | Severity | Source |
+| ------ | ------------------------------------------------------------------------------------------------- | -------- | ------ |
+| NAT-01 | An icon-only control has no accessibility label or content description                            | Blocker  | Own    |
+| NAT-02 | Text uses a fixed size that ignores the system text setting (no text style, `dp` instead of `sp`) | Major    | Own    |
+| NAT-03 | A layout truncates or overlaps at the largest system text size                                    | Major    | Own    |
+| NAT-04 | A touch target is below the platform minimum (44 pt on iOS, 48 dp on Android)                     | Major    | Own    |
+| NAT-05 | Content is drawn under the notch, status bar, home indicator, or window chrome                    | Major    | Own    |
+| NAT-06 | System back (gesture, button, or edge swipe) is blocked or does something unexpected              | Blocker  | Own    |
+| NAT-07 | Colours are hard-coded, so the system dark theme or high-contrast mode is ignored                 | Major    | Own    |
+| NAT-08 | Animation ignores the system reduce-motion setting                                                | Major    | Own    |
+| NAT-09 | A long list builds every row instead of using a lazy or virtualised list                          | Major    | Own    |
+| NAT-10 | User-facing strings are hard-coded instead of coming from localised resources                     | Major    | Own    |
+| NAT-11 | A desktop action has no keyboard path, or a window has no logical tab order                       | Blocker  | Own    |
+| NAT-12 | A desktop window has no minimum size and its layout breaks when made small                        | Major    | Own    |
+| NAT-13 | Layout uses fixed pixel positions instead of the toolkit's adaptive layout                        | Major    | Own    |
+| NAT-14 | A custom control replaces a native one without matching its accessibility and behaviour           | Major    | Own    |
+| NAT-15 | The on-screen keyboard covers the focused field or the submit action                              | Major    | Own    |
+| NAT-16 | A gesture is the only way to reach an action                                                      | Blocker  | Own    |
 
 **NAT-02 detail.** SwiftUI: use text styles such as `.font(.body)`, or scaled metrics for custom sizes. Compose: `sp` for text, never `dp`. Flutter: do not clamp the text scaler to 1.0. WinUI and WPF: use the type ramp resources.
 
@@ -247,4 +252,4 @@ Apply this section when the files are SwiftUI, Jetpack Compose, Flutter, React N
 
 ## Coverage Map
 
-Rules marked **Own** in this file: 65. Rules indexed from existing references: 40. When an **Own** rule is later absorbed into another reference, change its source cell and delete its detail note here so the definition lives in one place.
+Rules marked **Own** in this file: 68. Rules indexed from existing references: 40. When an **Own** rule is later absorbed into another reference, change its source cell and delete its detail note here so the definition lives in one place.

@@ -19,7 +19,7 @@ antiPatternsPrevented:
 - **Role:** Interface Builder. Owns the repair of layout defects until the interface holds at every supported width.
 - **Role source:** Appendix A of `skills/_template/skill-name/SKILL.md` (Interface Builder).
 - **Seniority bar:** Staff (Appendix B). Records why root-cause fixes beat symptom patches (one fluid rule removes a class of defects, rejected `overflow-x: hidden` and per-breakpoint widths), why every width is re-checked after each fix (a repair at 320 routinely breaks 768, rejected single-width verification), and why the loop has a hard stop (unbounded retries hide a structural problem, rejected endless patching).
-- **Authority:** Tier-5 normative skill for `skills/frontend/design-suite/06-audit/fix-responsive-layout/`. Owns the fix loop and the playbook at `../../references/audit/responsive-fix-playbook.md`.
+- **Authority:** Tier-5 normative skill for `../../06-audit/fix-responsive-layout/`. Owns the fix loop and the playbook at `../../references/audit/responsive-fix-playbook.md`.
 - **Must not define:** Visual direction, palette, type choices, or copy. Those belong to the 02 Styles skills and the foundations. Must not add features or restyle components beyond what the fix needs.
 - **Normative base:** `core/fellowship/frodo.md`, `rules/engineering/architecture-boundaries.md`, `rules/common/code-style-standards.md`, `references/anti-patterns.md`.
 - **Anti-pattern gate:** Blocks AP-1 (vague task), AP-4 (over-permissive agent), AP-18 (unstructured output), AP-26 (no scope boundary), and AP-28 (no stop condition).
@@ -55,7 +55,8 @@ antiPatternsPrevented:
 
 ### Step 0: Set the Target Platform
 
-- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For a web page the size set is 320, 375, 425, 768, 1024, 1440. For any other target, load `../../references/foundations/platform-adaptation.md` and use the size set in its Section 11, plus the largest system text size.
+- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For a web page the size set is 320, 375, 425, 768, 1024, 1440. For any other target, load `../../references/foundations/platform-adaptation.md` and use the size set in its Section 11, plus the largest system text size. For a web target, load `../../references/foundations/css-units.md` and give each property the unit its table names.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target, toolkit, and size set recorded before Step 1.
@@ -131,6 +132,8 @@ Verdicts: FIXED when all six pass. PARTIAL when some remain after three rounds, 
 ## 5. Validation Gate
 
 - [ ] Target platform and size set recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
+- [ ] Web targets only: changed styles pass the checklist in `css-units.md`.
 - [ ] Baseline captured at all six widths before any edit.
 - [ ] Every defect tied to a file, a line, and a cause.
 - [ ] No banned fix used: no page-level `overflow-x: hidden`, no hidden content, no shrunken body text.

@@ -38,6 +38,53 @@ function document(raw: string) {
   return doc;
 }
 
+export const DEFAULT_CONTEXT_DIR = "docs/context";
+
+/**
+ * The folder where the context skills keep project documents. It is `context.dir` from the
+ * config when set, otherwise `docs/context`. A value that is absolute, climbs out of the
+ * project, or points into `.git` or `node_modules` is rejected.
+ */
+export function contextDir(config: Record<string, unknown>): string {
+  const section = config["context"];
+  const value = record(section) ? section["dir"] : undefined;
+
+  if (value === undefined) return DEFAULT_CONTEXT_DIR;
+  if (typeof value !== "string" || value.trim() === "")
+    throw new ConfigError("context.dir must be a folder path.");
+
+  const normalized = value.trim().replaceAll("\\", "/").replace(/\/+$/, "");
+  const parts = normalized.split("/");
+
+  if (
+    normalized === "" ||
+    normalized.startsWith("/") ||
+    /^[A-Za-z]:/.test(normalized) ||
+    parts.some((part) => part === ".." || part === "." || part === "") ||
+    [".git", "node_modules"].includes(parts[0] ?? "")
+  ) {
+    throw new ConfigError(
+      "context.dir must be a folder inside the project, not absolute, not containing .., and not .git or node_modules.",
+    );
+  }
+
+  return normalized;
+}
+
+/** Absolute path of the context folder, checked to stay inside the project root. */
+export function resolveContextDir(
+  root: string,
+  config: Record<string, unknown>,
+): string {
+  const resolved = path.resolve(root, contextDir(config));
+  const relative = path.relative(path.resolve(root), resolved);
+
+  if (relative.startsWith("..") || path.isAbsolute(relative))
+    throw new ConfigError("context.dir resolves outside the project.");
+
+  return resolved;
+}
+
 /** Parse a mapping with bounded YAML aliases and surface parse failures. */
 export function parseConfig(raw: string): Record<string, unknown> {
   const value: unknown = document(raw).toJS({ maxAliasCount: 100 });
@@ -150,6 +197,7 @@ export function validateConfig(
     ),
   );
   check(config, schema, "config");
+  contextDir(config);
 }
 
 /** Resolve a validated configuration into the same plan used by interactive init. */
@@ -347,4 +395,41 @@ export function migrateConfig(
   if (raw.includes("\r\n")) content = content.replace(/\r?\n/g, "\r\n");
 
   return { from, to: target, content, changed: content !== raw, changes };
+}
+
+/**
+ * Adds skills to the saved `skills:` list so a later `sync` keeps them.
+ * Returns the same text when nothing changes: the list is `all`, the skill is already
+ * covered by its department or by its own entry, or the config is not version 2.
+ */
+export function configWithAddedSkills(
+  raw: string,
+  selectors: readonly string[],
+): string {
+  const doc = document(raw);
+  const config = parseConfig(raw);
+
+  if (configVersion(config) !== "2.0.0") return raw;
+
+  const current = config["skills"];
+
+  if (current === "all") return raw;
+
+  const saved =
+    Array.isArray(current) &&
+    current.every((entry): entry is string => typeof entry === "string")
+      ? current
+      : [];
+  const missing = selectors.filter(
+    (selector) =>
+      !saved.includes(selector) &&
+      !saved.includes(selector.split("/")[0] ?? ""),
+  );
+
+  if (missing.length === 0) return raw;
+
+  doc.set("skills", [...saved, ...missing].sort());
+  const text = doc.toString();
+
+  return raw.includes("\r\n") ? text.replace(/\n/g, "\r\n") : text;
 }

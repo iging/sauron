@@ -50,8 +50,9 @@ Rules for every fluid size:
 2. Minimum and maximum are in `rem`, never `px`.
 3. The maximum is at most 2.5 times the minimum, so text can still be enlarged to 200 percent.
 4. Body text is never below 16 px. Nothing a user must read is below 13 px.
-5. Sizes come only from the scale. A one-off `font-size` is a defect.
-6. Adjacent steps must stay visibly different at every width. If two steps come within 2 px of each other at 320 px, merge them on mobile.
+5. Font sizes use `rem`, never `px`, and never `em` on elements that can nest. See `css-units.md`.
+6. Sizes come only from the scale. A one-off `font-size` is a defect.
+7. Adjacent steps must stay visibly different at every width. If two steps come within 2 px of each other at 320 px, merge them on mobile.
 
 ## 3. Weight Roles
 

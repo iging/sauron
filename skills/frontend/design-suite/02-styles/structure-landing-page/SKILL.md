@@ -49,7 +49,8 @@ antiPatternsPrevented:
 
 ### Step 0: Set the Target Platform
 
-- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. This structure is for marketing pages on the web. For an app, apply the four stages to an onboarding or paywall flow as a sequence of screens, and skip the scroll skeletons.
+- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. This structure is for marketing pages on the web. For an app, apply the four stages to an onboarding or paywall flow as a sequence of screens, and skip the scroll skeletons. Load `../../references/foundations/anti-slop-core-rules.md` for every target and apply its five fixes. For a web target, load `../../references/foundations/css-units.md` and give each property the unit its table names.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -117,6 +118,9 @@ export function PinnedSection() {
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
+- [ ] Web targets only: changed styles pass the checklist in `css-units.md`.
+- [ ] Checklist in `anti-slop-core-rules.md` run, and every failure fixed or reported.
 - [ ] Depth reference `../../references/styles/aida-landing-page-structure.md` loaded before generation.
 - [ ] Seed selection declared in design plan before code assembly.
 - [ ] Hero container uses wide width (`max-w-5xl`+) ensuring H1 does not exceed 3 lines.

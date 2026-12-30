@@ -14,8 +14,8 @@ status, open items, and lessons. Handoffs stay in `docs/handoffs/`.
 
 Sauron AI is a universal AI agent harness that synchronizes instructions across 20 AI coding runtimes.
 
-- **Runtime Environment**: Node.js 20+, TypeScript 7+, ESM.
-- **Dependencies**: Commander.js, Chalk, YAML.
+- **Runtime Environment**: Node.js 22+, TypeScript 7+, ESM.
+- **Dependencies**: `@clack/prompts` and `yaml`.
 - **Testing Framework**: Native Node.js test runner (`node --test`).
 
 ## Essential Commands

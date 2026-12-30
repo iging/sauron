@@ -9,7 +9,7 @@
 **Sauron AI** is a local-first, universal AI coding agent harness and orchestration framework. It solves two critical problems in modern AI engineering:
 
 1. **Configuration Fragmentation:** Instead of manually maintaining separate rules for Cursor, Claude Code, Windsurf, Copilot, and Cline, Sauron compiles a single master configuration (`sauron.config.yaml`) to 20 runtime adapters.
-2. **Unverified Agent Coding:** Instead of letting generic AI prompts make chaotic, untested changes, Sauron supplies a 9-agent Fellowship and 69 specialist agents, backed by 248 installable skills across nine departments. Tool enforcement depends on the runtime. See [support tiers](../04-runtime-adapters/runtime-tiers.md).
+2. **Unverified Agent Coding:** Instead of letting generic AI prompts make chaotic, untested changes, Sauron supplies a 9-agent Fellowship and 69 specialist agents, backed by 296 installable skills across 15 departments. Tool enforcement depends on the runtime. See [support tiers](../04-runtime-adapters/runtime-tiers.md).
 
 ---
 
@@ -25,7 +25,7 @@
 
 ### 3. Do I need Node.js installed to use Sauron?
 
-**npm and shell installations require Node.js 20.12.0 or newer.** Docker includes Node. These install paths are available:
+**npm and shell installations require Node.js 22.0.0 or newer.** Docker includes Node. These install paths are available:
 
 1. **npm or pnpm:** `npx sauron-ai init` or `pnpm dlx sauron-ai init`
 2. **Shell Installers (Node.js required):**
@@ -40,7 +40,7 @@
 **No. Exactly zero telemetry.**
 
 - All transpilation, schema parsing, and rule generation happens 100% locally on your machine.
-- The CLI makes no outbound network requests of its own. Installing it uses your package registry, and an opened `graph.html` loads fonts and its graph library. See [PRIVACY.md](../../PRIVACY.md).
+- The CLI makes no outbound network requests of its own. Installing it uses your package registry. An opened `graph.html` loads nothing from the network. See [PRIVACY.md](../../PRIVACY.md).
 - Your intellectual property, source files, and developer instructions never leave your local workspace.
 
 ---

@@ -2,7 +2,7 @@
 /**
  * @fileoverview Universal Transpiler Core Engine.
  * Converts Sauron master configuration and Fellowship specs into 20 target runtime adapters.
- * Strictly adheres to sauron typescript-standards. No barrel files.
+ * Strictly adheres to sauron typescript-guide. No barrel files.
  *
  * The Transpiler acts as the central orchestrator for multi-agent synchronization.
  * It reads the workspace context, parses Fellowship agent definitions, compiles

@@ -15,7 +15,7 @@ You are a Principal Software Engineer maintaining Sauron, a universal AI agent h
 
 ## Code Style & TypeScript Standards
 
-- TypeScript 5.5+ in strict mode using ECMAScript Modules (`"type": "module"`).
+- TypeScript 7+ in strict mode using ECMAScript Modules (`"type": "module"`).
 - Always include explicit `.js` extensions for local module imports.
 - Zero barrel files (`index.ts` is strictly prohibited).
 - Route all file modifications through `ConflictManager` to prevent unbacked overwrites.

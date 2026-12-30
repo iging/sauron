@@ -247,6 +247,18 @@
       },
       "additionalProperties": false
     },
+    "context": {
+      "type": "object",
+      "description": "Where the context skills keep project documents",
+      "properties": {
+        "dir": {
+          "type": "string",
+          "description": "Folder inside the project. Default docs/context. No leading slash, drive letter, or ..",
+          "pattern": "^(?!/)(?![A-Za-z]:)(?!(.*/)?[.][.](/|$)).+$"
+        }
+      },
+      "additionalProperties": false
+    },
     "security": {
       "type": "object",
       "description": "Agent Guard and filesystem safety constraints",

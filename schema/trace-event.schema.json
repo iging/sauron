@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unpkg.com/sauron-ai/schema/trace-event.schema.json",
+  "title": "Sauron trace event",
+  "description": "One event as accepted by validateTraceEvent in adapters/tracing.ts. The events file .sauron/traces.json is a JSON array of these. Schema version 1.",
+  "type": "object",
+  "required": [
+    "traceId",
+    "agent",
+    "span",
+    "inputTokens",
+    "outputTokens",
+    "startedAt",
+    "endedAt",
+    "status"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "traceId": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Groups the events of one user turn."
+    },
+    "agent": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Agent identifier such as gandalf or frodo."
+    },
+    "span": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Tool name or model generation label."
+    },
+    "inputTokens": { "type": "integer", "minimum": 0 },
+    "outputTokens": { "type": "integer", "minimum": 0 },
+    "startedAt": {
+      "type": "string",
+      "description": "ISO-8601 timestamp. The validator checks only that it is a string."
+    },
+    "endedAt": {
+      "type": "string",
+      "description": "ISO-8601 timestamp. The validator checks only that it is a string."
+    },
+    "skillTag": {
+      "type": ["string", "null"],
+      "description": "Optional tag such as skill:plan-feature. A missing value reads as null."
+    },
+    "status": { "type": "string", "enum": ["ok", "failed", "retried"] }
+  }
+}

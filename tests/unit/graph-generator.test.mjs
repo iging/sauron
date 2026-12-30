@@ -100,6 +100,25 @@ pub fn compute() {}
     }
   });
 
+  it("resolves path aliases declared above the scanned folder", () => {
+    const project = path.join(tempWorkspace, "aliased");
+    const source = path.join(project, "src");
+    fs.mkdirSync(source, { recursive: true });
+    fs.writeFileSync(
+      path.join(project, "tsconfig.json"),
+      '{"compilerOptions":{"paths":{"@/*":["./src/*"]}}}',
+    );
+    fs.writeFileSync(path.join(source, "page.ts"), 'import "@/store";\n');
+    fs.writeFileSync(path.join(source, "store.ts"), "export {};\n");
+
+    const { edges } = buildCodebaseGraph(source, { outputDir });
+
+    assert.deepEqual(
+      edges.map((edge) => [edge.source, edge.target]),
+      [["page.ts", "store.ts"]],
+    );
+  });
+
   it("extracts polyglot AST nodes and symbols across TS, Python, Go, and Rust", () => {
     // Act: Run static AST analysis
     const result = buildCodebaseGraph(tempWorkspace, { outputDir });
@@ -190,16 +209,10 @@ pub fn compute() {}
     // Inspect visualizer
     const htmlContent = fs.readFileSync(htmlPath, "utf8");
     assert.ok(
-      htmlContent.includes("vis-network"),
-      "HTML visualizer must bundle vis-network",
+      !/(?:src|href)="|url\(|https?:/.test(htmlContent),
+      "HTML visualizer must load nothing from the network",
     );
-    assert.ok(
-      htmlContent.includes("#010102"),
-      "HTML visualizer must enforce Linear dark theme",
-    );
-    assert.ok(
-      htmlContent.includes("Physics Active"),
-      "HTML visualizer must feature physics toggle",
-    );
+    assert.ok(!/^(?:import|export) /m.test(htmlContent), "HTML visualizer must be one plain script");
+    assert.ok(!/\{\{\w+\}\}/.test(htmlContent), "HTML visualizer must fill every placeholder");
   });
 });

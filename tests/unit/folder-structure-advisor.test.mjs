@@ -85,7 +85,7 @@ describe("Folder structure proposal contract", () => {
       proposal,
       /Existing path.*Proposed path.*Import and behavior checks.*Rollback/,
     );
-    assert.match(proposal, /hand actual moves to repo-reorganizer/);
+    assert.match(proposal, /hand actual moves to reorganize-repository/);
   });
 
   it("runs automatically in both context workflows without application scaffolding", () => {

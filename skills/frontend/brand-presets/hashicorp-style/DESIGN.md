@@ -3,263 +3,263 @@ name: hashicorp-preset
 description: "An enterprise-infrastructure marketing canvas built around a near-black ground (#000000) and a system of per-product accent colors — Terraform purple, Vault yellow, Consul pink, Waypoint cyan, Vagrant blue — that act as identity tokens rather than decorative palette. Display type is hashicorpSans set in 600/700 with tight 1.17–1.21 line-heights; body type runs the same family at 500 weight with relaxed 1.50–1.71 line-heights. Cards live as charcoal surfaces with 1px translucent gray borders; product showcase cards lift into per-product chromatic gradients. The system reads as confident, technical, and intentionally multi-product — every section quietly signals which HashiCorp tool it represents."
 
 colors:
- primary: "#000000"
- on-primary: "#ffffff"
- accent-blue: "#2b89ff"
- ink: "#ffffff"
- ink-muted: "#b2b6bd"
- ink-subtle: "#656a76"
- canvas: "#000000"
- surface-1: "#15181e"
- surface-2: "#1f232b"
- surface-3: "#3b3d45"
- hairline: "#3b3d45"
- hairline-soft: "#252830"
- inverse-canvas: "#ffffff"
- inverse-ink: "#000000"
- product-terraform: "#7b42bc"
- product-terraform-bright: "#911ced"
- product-vault: "#ffcf25"
- product-consul: "#e62b1e"
- product-waypoint: "#14c6cb"
- product-waypoint-deep: "#12b6bb"
- product-vagrant: "#1868f2"
- product-nomad: "#00ca8e"
- product-boundary: "#f24c53"
- amber-100: "#fbeabf"
- amber-200: "#bb5a00"
- blue-7: "#101a59"
- semantic-success: "#00ca8e"
- semantic-warning: "#ffcf25"
- semantic-error: "#e62b1e"
- semantic-visited: "#a737ff"
+  primary: "#000000"
+  on-primary: "#ffffff"
+  accent-blue: "#2b89ff"
+  ink: "#ffffff"
+  ink-muted: "#b2b6bd"
+  ink-subtle: "#656a76"
+  canvas: "#000000"
+  surface-1: "#15181e"
+  surface-2: "#1f232b"
+  surface-3: "#3b3d45"
+  hairline: "#3b3d45"
+  hairline-soft: "#252830"
+  inverse-canvas: "#ffffff"
+  inverse-ink: "#000000"
+  product-terraform: "#7b42bc"
+  product-terraform-bright: "#911ced"
+  product-vault: "#ffcf25"
+  product-consul: "#e62b1e"
+  product-waypoint: "#14c6cb"
+  product-waypoint-deep: "#12b6bb"
+  product-vagrant: "#1868f2"
+  product-nomad: "#00ca8e"
+  product-boundary: "#f24c53"
+  amber-100: "#fbeabf"
+  amber-200: "#bb5a00"
+  blue-7: "#101a59"
+  semantic-success: "#00ca8e"
+  semantic-warning: "#ffcf25"
+  semantic-error: "#e62b1e"
+  semantic-visited: "#a737ff"
 
 typography:
- display-xl:
- fontFamily: hashicorpSans
- fontSize: 80px
- fontWeight: 700
- lineHeight: 1.17
- letterSpacing: -2.5px
- display-lg:
- fontFamily: hashicorpSans
- fontSize: 56px
- fontWeight: 700
- lineHeight: 1.18
- letterSpacing: -1.6px
- display-md:
- fontFamily: hashicorpSans
- fontSize: 40px
- fontWeight: 600
- lineHeight: 1.19
- letterSpacing: -1.0px
- headline:
- fontFamily: hashicorpSans
- fontSize: 28px
- fontWeight: 600
- lineHeight: 1.21
- letterSpacing: -0.6px
- card-title:
- fontFamily: hashicorpSans
- fontSize: 22px
- fontWeight: 600
- lineHeight: 1.18
- letterSpacing: -0.4px
- subhead:
- fontFamily: hashicorpSans
- fontSize: 20px
- fontWeight: 600
- lineHeight: 1.35
- letterSpacing: -0.2px
- body-lg:
- fontFamily: hashicorpSans
- fontSize: 18px
- fontWeight: 500
- lineHeight: 1.69
- letterSpacing: 0
- body:
- fontFamily: hashicorpSans
- fontSize: 16px
- fontWeight: 500
- lineHeight: 1.50
- letterSpacing: 0
- body-sm:
- fontFamily: hashicorpSans
- fontSize: 14px
- fontWeight: 500
- lineHeight: 1.71
- letterSpacing: 0
- caption:
- fontFamily: hashicorpSans
- fontSize: 13px
- fontWeight: 500
- lineHeight: 1.38
- letterSpacing: 0.2px
- button:
- fontFamily: hashicorpSans
- fontSize: 14px
- fontWeight: 600
- lineHeight: 1.29
- letterSpacing: 0
- eyebrow:
- fontFamily: hashicorpSans
- fontSize: 12px
- fontWeight: 600
- lineHeight: 1.23
- letterSpacing: 0.6px
+  display-xl:
+    fontFamily: hashicorpSans
+    fontSize: 80px
+    fontWeight: 700
+    lineHeight: 1.17
+    letterSpacing: -2.5px
+  display-lg:
+    fontFamily: hashicorpSans
+    fontSize: 56px
+    fontWeight: 700
+    lineHeight: 1.18
+    letterSpacing: -1.6px
+  display-md:
+    fontFamily: hashicorpSans
+    fontSize: 40px
+    fontWeight: 600
+    lineHeight: 1.19
+    letterSpacing: -1.0px
+  headline:
+    fontFamily: hashicorpSans
+    fontSize: 28px
+    fontWeight: 600
+    lineHeight: 1.21
+    letterSpacing: -0.6px
+  card-title:
+    fontFamily: hashicorpSans
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 1.18
+    letterSpacing: -0.4px
+  subhead:
+    fontFamily: hashicorpSans
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 1.35
+    letterSpacing: -0.2px
+  body-lg:
+    fontFamily: hashicorpSans
+    fontSize: 18px
+    fontWeight: 500
+    lineHeight: 1.69
+    letterSpacing: 0
+  body:
+    fontFamily: hashicorpSans
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 1.50
+    letterSpacing: 0
+  body-sm:
+    fontFamily: hashicorpSans
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.71
+    letterSpacing: 0
+  caption:
+    fontFamily: hashicorpSans
+    fontSize: 13px
+    fontWeight: 500
+    lineHeight: 1.38
+    letterSpacing: 0.2px
+  button:
+    fontFamily: hashicorpSans
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1.29
+    letterSpacing: 0
+  eyebrow:
+    fontFamily: hashicorpSans
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 1.23
+    letterSpacing: 0.6px
 
 rounded:
- xs: 4px
- sm: 6px
- md: 8px
- lg: 12px
- xl: 16px
- xxl: 24px
- pill: 9999px
- full: 9999px
+  xs: 4px
+  sm: 6px
+  md: 8px
+  lg: 12px
+  xl: 16px
+  xxl: 24px
+  pill: 9999px
+  full: 9999px
 
 spacing:
- hair: 1px
- xxs: 4px
- xs: 8px
- sm: 12px
- md: 16px
- lg: 24px
- xl: 32px
- xxl: 48px
- section: 96px
+  hair: 1px
+  xxs: 4px
+  xs: 8px
+  sm: 12px
+  md: 16px
+  lg: 24px
+  xl: 32px
+  xxl: 48px
+  section: 96px
 
 components:
- button-primary:
- backgroundColor: "{colors.inverse-canvas}"
- textColor: "{colors.inverse-ink}"
- typography: "{typography.button}"
- rounded: "{rounded.md}"
- padding: 10px 18px
- button-primary-pressed:
- backgroundColor: "{colors.inverse-canvas}"
- textColor: "{colors.inverse-ink}"
- typography: "{typography.button}"
- rounded: "{rounded.md}"
- button-secondary:
- backgroundColor: "{colors.surface-2}"
- textColor: "{colors.ink}"
- typography: "{typography.button}"
- rounded: "{rounded.md}"
- padding: 10px 18px
- button-tertiary:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.button}"
- rounded: "{rounded.md}"
- padding: 10px 18px
- button-product-terraform:
- backgroundColor: "{colors.product-terraform}"
- textColor: "{colors.ink}"
- typography: "{typography.button}"
- rounded: "{rounded.md}"
- padding: 10px 18px
- button-product-vault:
- backgroundColor: "{colors.product-vault}"
- textColor: "{colors.inverse-ink}"
- typography: "{typography.button}"
- rounded: "{rounded.md}"
- padding: 10px 18px
- button-product-waypoint:
- backgroundColor: "{colors.product-waypoint}"
- textColor: "{colors.inverse-ink}"
- typography: "{typography.button}"
- rounded: "{rounded.md}"
- padding: 10px 18px
- product-card:
- backgroundColor: "{colors.surface-1}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.lg}"
- padding: 24px
- product-card-terraform:
- backgroundColor: "{colors.product-terraform}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.lg}"
- padding: 24px
- product-card-vault:
- backgroundColor: "{colors.product-vault}"
- textColor: "{colors.inverse-ink}"
- typography: "{typography.body}"
- rounded: "{rounded.lg}"
- padding: 24px
- product-card-waypoint:
- backgroundColor: "{colors.product-waypoint}"
- textColor: "{colors.inverse-ink}"
- typography: "{typography.body}"
- rounded: "{rounded.lg}"
- padding: 24px
- feature-card:
- backgroundColor: "{colors.surface-1}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.lg}"
- padding: 24px
- pricing-card:
- backgroundColor: "{colors.surface-1}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.lg}"
- padding: 32px
- pricing-card-featured:
- backgroundColor: "{colors.surface-2}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.lg}"
- padding: 32px
- resource-card:
- backgroundColor: "{colors.surface-1}"
- textColor: "{colors.ink}"
- typography: "{typography.body-sm}"
- rounded: "{rounded.lg}"
- padding: 16px
- text-input:
- backgroundColor: "{colors.surface-1}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.md}"
- padding: 10px 14px
- text-input-focused:
- backgroundColor: "{colors.surface-1}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.md}"
- padding: 10px 14px
- product-pill:
- backgroundColor: "{colors.surface-1}"
- textColor: "{colors.ink-muted}"
- typography: "{typography.caption}"
- rounded: "{rounded.pill}"
- padding: 4px 10px
- top-nav:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.body-sm}"
- rounded: "{rounded.xs}"
- height: 64px
- comparison-row:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink-muted}"
- typography: "{typography.body-sm}"
- rounded: "{rounded.xs}"
- cta-banner:
- backgroundColor: "{colors.surface-1}"
- textColor: "{colors.ink}"
- typography: "{typography.subhead}"
- rounded: "{rounded.xxl}"
- padding: 48px
- footer:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink-muted}"
- typography: "{typography.caption}"
- rounded: "{rounded.xs}"
- padding: 64px 32px
+  button-primary:
+    backgroundColor: "{colors.inverse-canvas}"
+    textColor: "{colors.inverse-ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.md}"
+    padding: 10px 18px
+  button-primary-pressed:
+    backgroundColor: "{colors.inverse-canvas}"
+    textColor: "{colors.inverse-ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.md}"
+  button-secondary:
+    backgroundColor: "{colors.surface-2}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.md}"
+    padding: 10px 18px
+  button-tertiary:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.md}"
+    padding: 10px 18px
+  button-product-terraform:
+    backgroundColor: "{colors.product-terraform}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.md}"
+    padding: 10px 18px
+  button-product-vault:
+    backgroundColor: "{colors.product-vault}"
+    textColor: "{colors.inverse-ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.md}"
+    padding: 10px 18px
+  button-product-waypoint:
+    backgroundColor: "{colors.product-waypoint}"
+    textColor: "{colors.inverse-ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.md}"
+    padding: 10px 18px
+  product-card:
+    backgroundColor: "{colors.surface-1}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  product-card-terraform:
+    backgroundColor: "{colors.product-terraform}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  product-card-vault:
+    backgroundColor: "{colors.product-vault}"
+    textColor: "{colors.inverse-ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  product-card-waypoint:
+    backgroundColor: "{colors.product-waypoint}"
+    textColor: "{colors.inverse-ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  feature-card:
+    backgroundColor: "{colors.surface-1}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  pricing-card:
+    backgroundColor: "{colors.surface-1}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.lg}"
+    padding: 32px
+  pricing-card-featured:
+    backgroundColor: "{colors.surface-2}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.lg}"
+    padding: 32px
+  resource-card:
+    backgroundColor: "{colors.surface-1}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.lg}"
+    padding: 16px
+  text-input:
+    backgroundColor: "{colors.surface-1}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.md}"
+    padding: 10px 14px
+  text-input-focused:
+    backgroundColor: "{colors.surface-1}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.md}"
+    padding: 10px 14px
+  product-pill:
+    backgroundColor: "{colors.surface-1}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.pill}"
+    padding: 4px 10px
+  top-nav:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.xs}"
+    height: 64px
+  comparison-row:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.xs}"
+  cta-banner:
+    backgroundColor: "{colors.surface-1}"
+    textColor: "{colors.ink}"
+    typography: "{typography.subhead}"
+    rounded: "{rounded.xxl}"
+    padding: 48px
+  footer:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.xs}"
+    padding: 64px 32px
 ---
 
 ## Overview

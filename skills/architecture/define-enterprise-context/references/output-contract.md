@@ -5,9 +5,14 @@ This contract is shared by `define-core-domains`, `define-enterprise-context`, a
 
 ## 1. Where files go
 
-All generated documents describe the user's project and live in `docs/context/` at the root of
-that project. The folder is flat: no subfolders. If the workspace holds several projects, ask
-which project root to use.
+All generated documents describe the user's project and live in the context folder of that
+project. The folder is `context.dir` in `sauron.config.yaml` when it is set, and `docs/context/`
+when it is not. In these skills `docs/context/` always means that folder. The folder is flat: no
+subfolders. If the workspace holds several projects, ask which project root to use.
+
+Run `sauron context check` after writing. It finds nested folders, files missing from the index,
+missing sources, leftover placeholder text, empty sections, and broken links. It cannot tell
+whether a statement is true, so review the content yourself.
 
 Never write project facts into a skill folder.
 
@@ -15,11 +20,11 @@ Never write project facts into a skill folder.
 
 Each skill has basis files. They install with the skill:
 
-| Skill | Installed skill | In the Sauron repository |
-| --- | --- | --- |
-| `define-core-domains` | `references/core-domains/` | `context/core-domains/` |
+| Skill                       | Installed skill                    | In the Sauron repository        |
+| --------------------------- | ---------------------------------- | ------------------------------- |
+| `define-core-domains`       | `references/core-domains/`         | `context/core-domains/`         |
 | `define-enterprise-context` | `references/software-engineering/` | `context/software-engineering/` |
-| `engineering-loop-suite` | `references/engineering-loop/` | `context/engineering-loop/` |
+| `engineering-loop-suite`    | `references/engineering-loop/`     | `context/engineering-loop/`     |
 
 Use them like this:
 
@@ -48,24 +53,24 @@ Output files:
 
 Merge map:
 
-| Output file | Basis files that feed it |
-| --- | --- |
-| `product-requirements.md` | `product-requirements.md` (core domains and engineering loop) |
-| `system-architecture.md` | `system-architecture.md` (core domains and architecture domain), `architecture-blueprint.md`, `component-topology.md` |
-| `system-design.md` | `system-design.md`, `data-flow-and-runtime.md` |
-| `database-schema.md` | `database-schema.md`, `schema-and-data-models.md` |
-| `api-contracts.md` | `api-contracts.md`, `api-design-and-contracts.md` |
-| `security-policies.md` | `security-policies.md`, `security-and-threat-model.md`, `auth-and-data-protection.md` |
-| `testing-strategy.md` | `testing-strategy.md`, `test-strategy-and-suites.md` |
-| `coding-standards.md` | `coding-standards.md` (core domains and engineering loop) |
-| `design-system.md` | `design-system.md`, `ui-and-component-architecture.md` |
-| `state-management.md` | `state-management.md`, `state-and-client-performance.md` |
-| `deployment-workflows.md` | `deployment-workflows.md`, `release-and-deployment-process.md` |
-| `infrastructure-config.md` | `infrastructure-config.md`, `infrastructure-architecture.md`, `environment-configuration.md` |
-| `dependency-governance.md` | `dependency-governance.md`, `license-and-dependency-governance.md` |
-| `observability-telemetry.md` | `observability-telemetry.md`, `telemetry-and-signals.md` |
-| `incident-response.md` | `incident-response.md`, `incident-and-health-monitoring.md` |
-| `performance-budgets.md` | `performance-budgets.md`, `load-testing-and-benchmarking.md` |
+| Output file                  | Basis files that feed it                                                                                              |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `product-requirements.md`    | `product-requirements.md` (core domains and engineering loop)                                                         |
+| `system-architecture.md`     | `system-architecture.md` (core domains and architecture domain), `architecture-blueprint.md`, `component-topology.md` |
+| `system-design.md`           | `system-design.md`, `data-flow-and-runtime.md`                                                                        |
+| `database-schema.md`         | `database-schema.md`, `schema-and-data-models.md`                                                                     |
+| `api-contracts.md`           | `api-contracts.md`, `api-design-and-contracts.md`                                                                     |
+| `security-policies.md`       | `security-policies.md`, `security-and-threat-model.md`, `auth-and-data-protection.md`                                 |
+| `testing-strategy.md`        | `testing-strategy.md`, `test-strategy-and-suites.md`                                                                  |
+| `coding-standards.md`        | `coding-standards.md` (core domains and engineering loop)                                                             |
+| `design-system.md`           | `design-system.md`, `ui-and-component-architecture.md`                                                                |
+| `state-management.md`        | `state-management.md`, `state-and-client-performance.md`                                                              |
+| `deployment-workflows.md`    | `deployment-workflows.md`, `release-and-deployment-process.md`                                                        |
+| `infrastructure-config.md`   | `infrastructure-config.md`, `infrastructure-architecture.md`, `environment-configuration.md`                          |
+| `dependency-governance.md`   | `dependency-governance.md`, `license-and-dependency-governance.md`                                                    |
+| `observability-telemetry.md` | `observability-telemetry.md`, `telemetry-and-signals.md`                                                              |
+| `incident-response.md`       | `incident-response.md`, `incident-and-health-monitoring.md`                                                           |
+| `performance-budgets.md`     | `performance-budgets.md`, `load-testing-and-benchmarking.md`                                                          |
 
 When two files could still hold the same fact, keep it in one and link to it from the other. Design
 token values belong in `design-tokens.md`, and technical debt in `technical-debt.md`.

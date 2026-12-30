@@ -102,6 +102,6 @@ describe("parseOrderPayload Fuzzing", () => {
 
 ## Related Skills
 
-- [tdd-runner.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/qa/tdd-runner.md)
-- [pippin.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/fellowship/pippin.md)
-- [security-audit.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/security/security-audit.md)
+- [tdd-runner.md](tdd-runner.md)
+- [pippin.md](../../fellowship/pippin.md)
+- [security-audit.md](../security/security-audit.md)

@@ -34,6 +34,6 @@ Use confirmed evidence, not a numeric score invented from missing facts. A proje
 
 - Domain dependencies point inward where Clean Architecture applies. Path names alone do not enforce the Dependency Rule.
 - Every proposed directory has a current responsibility, owner, and first real file. No empty placeholder directories.
-- Follow module-organization and the project's import policy. Do not introduce cycles or broad re-export barrels.
-- Use monorepo-architecture for workspace ownership, build scope, and release policy.
-- For an existing repository, preserve current conventions until an approved migration has import checks, tests, checkpoints, and rollback. Route execution to repo-reorganizer.
+- Follow module-organization-guide and the project's import policy. Do not introduce cycles or broad re-export barrels.
+- Use monorepo-guide for workspace ownership, build scope, and release policy.
+- For an existing repository, preserve current conventions until an approved migration has import checks, tests, checkpoints, and rollback. Route execution to reorganize-repository.

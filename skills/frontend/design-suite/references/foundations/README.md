@@ -4,17 +4,20 @@ Everything a UI build needs by default, in one folder. Load these for any page, 
 
 ## Start Here
 
-1. `design-tokens-sheet.md` for every token in one block.
-2. The file for the topic at hand, from the table below.
-3. `platform-adaptation.md` when the target is not a web page.
+1. `anti-slop-core-rules.md` for the five fixes that apply to every design.
+2. `design-tokens-sheet.md` for every token in one block.
+3. The file for the topic at hand, from the table below.
+4. `platform-adaptation.md` when the target is not a web page.
 
 ## Files
 
 | File                           | Covers                                                                                | Answers                                                                                          |
 | ------------------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `anti-slop-core-rules.md`      | Hierarchy, simple layout, typography, removal, and brand consistency for any design   | Which five fixes keep any design from looking generated?                                         |
 | `design-tokens-sheet.md`       | Every default token in one copy-ready block                                           | What are all the token names and default values?                                                 |
 | `layout-and-spacing-system.md` | Visual hierarchy, spacing, grid, flex and grid use, breakpoints, the six check widths | How do I build hierarchy? What spacing, grid, and breakpoints? How do I avoid hard-coded layout? |
 | `type-system.md`               | Type scale, fluid `clamp()` sizes, weights, line height, line clamping                | Which font sizes, weights, and line heights? When may I clamp lines?                             |
+| `css-units.md`                 | When to use `rem`, `%`, `px`, `vw`, and `em` on the web                               | Which CSS unit does each property use?                                                           |
 | `colour-system.md`             | Colour ramps, semantic roles, dark theme, contrast proof                              | How do I build a palette, a dark theme, and prove contrast?                                      |
 | `surface-and-depth-system.md`  | Border radius, borders, shadows, elevation, overlays, focus rings                     | Which radius, border, and shadow? How do nested corners and elevation work?                      |
 | `icon-and-image-system.md`     | Icon sizes and rules, image ratios, formats, alt text                                 | Which icon size? What image ratio and format? How do I stop images breaking layout?              |
@@ -36,10 +39,11 @@ Everything a UI build needs by default, in one folder. Load these for any page, 
 | Spacing scale                                | `layout-and-spacing-system.md`, Section 2    |
 | Flex or grid, and avoiding hard-coded layout | `layout-and-spacing-system.md`, Section 8    |
 | Breakpoints and the six check widths         | `layout-and-spacing-system.md`, Section 4    |
-| How to fix a layout that breaks at one width | `../audit/responsive-fix-playbook.md` |
+| How to fix a layout that breaks at one width | `../audit/responsive-fix-playbook.md`        |
 | Visual hierarchy                             | `layout-and-spacing-system.md`, Section 1    |
 | Font sizes and `clamp()`                     | `type-system.md`, Section 2                  |
 | Font weights                                 | `type-system.md`, Section 3                  |
+| CSS units: `rem`, `%`, `px`, `vw`, `em`      | `css-units.md`, Section 1                    |
 | Line clamping                                | `type-system.md`, Section 7                  |
 | Palette and dark theme                       | `colour-system.md`, Sections 2 to 4          |
 | Contrast minimums                            | `colour-system.md`, Section 6                |

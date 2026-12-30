@@ -6,57 +6,10 @@ import path from "node:path";
 import os from "node:os";
 import {
   buildCodebaseGraph,
-  computeGalaxyLayout,
   scanSourceFiles,
 } from "../../scripts/graph/generate-graph.mjs";
 
-/** @param {string} category @param {number} count */
-const make = (category, count) =>
-  Array.from({ length: count }, (_, i) => ({
-    id: `${category}/file${i}.ts`,
-    category,
-    inDegree: i % 5,
-    outDegree: i % 3,
-  }));
-
-describe("Graph galaxy layout", () => {
-  const nodes = [...make("backend", 360), ...make("frontend", 300), ...make("packages", 160), ...make("root", 15)];
-
-  it("gives every node a position and one galaxy per department", () => {
-    const { positions, galaxies } = computeGalaxyLayout(nodes);
-    assert.equal(positions.size, nodes.length);
-    assert.deepEqual(galaxies.map((g) => g.category), ["backend", "frontend", "packages", "root"]);
-  });
-
-  it("is deterministic", () => {
-    const a = computeGalaxyLayout(nodes);
-    const b = computeGalaxyLayout(nodes);
-    assert.deepEqual([...a.positions.entries()], [...b.positions.entries()]);
-  });
-
-  it("keeps galaxies apart instead of one round blob", () => {
-    const { galaxies } = computeGalaxyLayout(nodes);
-    for (let i = 0; i < galaxies.length; i++) {
-      for (let j = i + 1; j < galaxies.length; j++) {
-        const a = galaxies[i];
-        const b = galaxies[j];
-        const gap = Math.hypot(a.x - b.x, a.y - b.y);
-        assert.ok(gap > a.radius + b.radius, `${a.category} and ${b.category} overlap`);
-      }
-    }
-  });
-
-  it("places each node near its own galaxy", () => {
-    const { positions, galaxies } = computeGalaxyLayout(nodes);
-    const byName = new Map(galaxies.map((g) => [g.category, g]));
-    for (const node of nodes) {
-      const g = byName.get(node.category);
-      const p = positions.get(node.id);
-      assert.ok(g && p);
-      assert.ok(Math.hypot(p.x - g.x, p.y - g.y) < g.radius * 1.4, `${node.id} drifted out of its galaxy`);
-    }
-  });
-
+describe("Graph scanning", () => {
   it("skips framework build output such as .next when scanning", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sauron-graph-next-"));
     try {

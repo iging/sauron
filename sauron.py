@@ -5,7 +5,7 @@ One Harness to rule them all.
 
 The engine is the Node.js CLI. This wrapper forwards every command and flag to it:
 the bundled `bin/sauron.mjs` when run from a clone, otherwise `npx sauron-ai`.
-Node.js 18 or newer is required.
+Node.js 22 or newer is required.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     command = _node_command(args)
     if command is None:
         print(
-            "[ERROR] Sauron needs Node.js 18 or newer (node and npx in PATH).\n"
+            "[ERROR] Sauron needs Node.js 22 or newer (node and npx in PATH).\n"
             "Install it from https://nodejs.org, then run: npx sauron-ai init",
             file=sys.stderr,
         )

@@ -98,7 +98,7 @@ The Career & Job Search module follows a strict 4-phase sequential pipeline. Eac
 
 ```json
 {
-  "module": "career-and-job-search",
+  "module": "job-search-suite",
   "phase": "01-optimize-resume",
   "target_skill": "skills/career/job-search-suite/01-optimize-resume/SKILL.md",
   "handoff_next": "skills/career/job-search-suite/02-target-job-application/SKILL.md",

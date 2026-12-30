@@ -64,7 +64,7 @@ and in your codebase bind them.
 
 ## Quickstart
 
-Requires Node.js 20.12.0 or newer.
+Requires Node.js 22.0.0 or newer.
 
 You can use Sauron in two ways: **Modular Mode** (zero-install: add individual skills to any codebase without token bloat) or **Full Harness Mode** (transpile and synchronize rules across all 20 AI runtimes).
 
@@ -81,7 +81,7 @@ npx sauron-ai add clean-architecture-guide
 npx sauron-ai add tdd-workflow --to .claude/skills
 npx sauron-ai add tailwind-guide --to .cursor/rules
 
-# Browse all available skills across 9 domains
+# Browse all available skills in 15 departments
 npx sauron-ai list-skills
 ```
 
@@ -209,7 +209,7 @@ Sauron executes locally and provides full source transparency:
   ```
 - Run in a container sandbox:
   ```bash
-  docker run --rm -it -v $(pwd):/workspace node:20-alpine npx sauron-ai init
+  docker run --rm -it -v $(pwd):/workspace node:22-alpine npx sauron-ai init
   ```
 
 ---
@@ -279,9 +279,9 @@ Sauron embeds **Caveman Mode** as its flagship token conservation suite to cut f
 | `/caveman` (or `/caveman full`) | Terse fragments, no filler (default tier)                                 |
 | `/caveman lite`                 | Eliminates filler while preserving complete grammatical sentences         |
 | `/caveman ultra`                | Maximum compression with minimal words                                    |
-| `/write-short-commit`               | Generates strict Conventional Commits under 70 characters without padding |
-| `/write-short-review`               | Emits dense, one-line actionable PR review findings                       |
-| `/compress-docs`             | Compresses Markdown documentation without losing technical requirements   |
+| `/write-short-commit`           | Generates strict Conventional Commits under 70 characters without padding |
+| `/write-short-review`           | Emits dense, one-line actionable PR review findings                       |
+| `/compress-docs`                | Compresses Markdown documentation without losing technical requirements   |
 | `/caveman off`                  | Restores standard conversational mode                                     |
 
 ---
@@ -292,7 +292,7 @@ AI agents often burn thousands of tokens dumping raw source files just to unders
 
 - `.sauron/graph/graph.json` — Structured AST nodes, dependencies, and cycle metrics for programmatic agent queries.
 - `.sauron/graph/graph-report.md` — Quantitative architectural health report detailing god modules and circular dependencies.
-- `.sauron/graph/graph.html` — Interactive in-browser force-directed visualizer built with a Linear-craft design preset.
+- `.sauron/graph/graph.html` — Interactive 3D page that works offline. Each folder is a world, each file is a tower, and one button separates the colliding worlds to show which folder uses which.
 
 ```bash
 # Using NPX (Zero-install in any project)
@@ -313,15 +313,15 @@ open .sauron/graph/graph.html    # macOS
 | :------------------- | :------------------------------------------------------------------------------------ |
 | **Polyglot Support** | TypeScript, JavaScript, Python, Go, Rust, Java, Kotlin, PHP, Ruby, C/C++, C#          |
 | **Performance**      | Sub-second extraction for 100+ files via local static AST parsing                     |
-| **Visual Interface** | Physics simulation, live search, department clustering, and deep AST symbol inspector |
+| **Visual Interface** | 3D rigid-body scene, live search, imports between folders, and a symbol list per file |
 
 ---
 
-### 3. Design Engineering & Craftsmanship (`design-engineering`)
+### 3. Design Engineering & Craftsmanship (`design-suite`)
 
 Modern web applications require deliberate craft: cohesive color palettes, consistent spatial grids, fluid typography, and accessible keyboard navigation. Without explicit design constraints, automated code generation often defaults to unrefined templates—such as stark pitch-black surfaces, disconnected accent gradients, and missing interaction feedback.
 
-For developers and designers aiming for top-tier execution, Sauron provides an end-to-end **Design Engineering Suite** (`skills/frontend/design-suite/`) that bridges the gap between design vision and production-grade Web standards. It combines `ui-ux-principles`, `html-css-principles`, `javascript-principles`, and `frontend-development` into a cohesive aesthetic and accessibility pipeline:
+For developers and designers aiming for top-tier execution, Sauron provides an end-to-end **Design Engineering Suite** (`skills/frontend/design-suite/`) that bridges the gap between design vision and production-grade Web standards. It combines `ui-ux-guide`, `html-css-guide`, `javascript-guide`, and `frontend-guide` into a cohesive aesthetic and accessibility pipeline:
 
 #### The 6-Stage Design Engineering Pipeline:
 
@@ -331,7 +331,7 @@ For developers and designers aiming for top-tier execution, Sauron provides an e
 
 - **2. Aesthetic Engines & Anti-Slop Tuning (`02-styles`)**:
   - **Overview**: Replaces generic templates with signature agency-grade styles: _Ethereal Glass_ ($150k+ studio look), _Swiss Print Brutalism_, _Utilitarian Minimalist_, and _Apple Human Interface Spring Physics_.
-  - **Anti-Slop Tuning**: Regulates visual complexity via 3 dials: **Information Density**, **Visual Polish / Restraint**, and **Motion Budget**.
+  - **Anti-Slop Tuning**: Regulates visual complexity via 3 dials: **Layout Variance**, **Motion Intensity**, and **Visual Density**.
 
 - **3. Curated Brand Presets (`03-brand`)**:
   - **Overview**: Ships with 65+ production-tested brand identities.
@@ -350,7 +350,7 @@ For developers and designers aiming for top-tier execution, Sauron provides an e
 
 ---
 
-### 4. Zero-Trust Security & Static SAST Shield (`agent-guard`)
+### 4. Zero-Trust Security & Static SAST Shield (`block-dangerous-commands`)
 
 Autonomous AI agents must operate inside strict safety boundaries. Sauron embeds proactive static application security testing (SAST) and secret leak detection:
 

@@ -51,7 +51,7 @@ Before contributing, please review our foundational tenets:
 
 ### 3.1 Adding a New Skill
 
-All skills in Sauron reside under one of the 9 engineering departments in `skills/`:
+All skills in Sauron reside under one of the 15 departments in `skills/`:
 
 - `ai-engineering/`, `architecture/`, `backend/`, `business/`, `career/`, `content/`, `data/`, `database/`, `devops/`, `frontend/`, `prompting/`, `quality/`, `research/`, `security/`, `workflow/`.
 

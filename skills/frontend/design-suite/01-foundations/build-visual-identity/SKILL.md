@@ -47,7 +47,8 @@ antiPatternsPrevented:
 
 ### Step 0: Set the Target Platform
 
-- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Deliver tokens in the target's theming system: CSS custom properties, an asset catalogue with SwiftUI styles, a Material colour scheme, a Flutter `ThemeData`, or XAML theme dictionaries. Follow the pattern in `../../references/foundations/platform-code-examples.md`.
+- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Deliver tokens in the target's theming system: CSS custom properties, an asset catalogue with SwiftUI styles, a Material colour scheme, a Flutter `ThemeData`, or XAML theme dictionaries. Follow the pattern in `../../references/foundations/platform-code-examples.md`. Load `../../references/foundations/anti-slop-core-rules.md` for every target and apply its five fixes. For a web target, load `../../references/foundations/css-units.md` and give each property the unit its table names.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -121,6 +122,9 @@ tokens:
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
+- [ ] Web targets only: changed styles pass the checklist in `css-units.md`.
+- [ ] Checklist in `anti-slop-core-rules.md` run, and every failure fixed or reported.
 - [ ] YAML design token block specifies colors, typography, spacing scale, and signature.
 - [ ] Body copy text contrast passes WCAG AAA validation.
 - [ ] ASCII wireframe emitted before code generation.

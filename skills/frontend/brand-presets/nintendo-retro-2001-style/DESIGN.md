@@ -3,341 +3,341 @@ name: nintendo-retro-2001-preset
 description: An analysis of Nintendo.com's 2001 design language — a brushed-periwinkle "console chrome" interface where every panel is a beveled metal plate, navigation glows amber over a halftone-dotted carbon bar, and bold outlined display type sits on circuit-board hero fields. A Y2K hardware aesthetic that treats the web page like the faceplate of a game system.
 
 colors:
- primary: "#e60012" # Nintendo Red — racetrack logo, alert
- signal: "#f68d1f" # Signal Orange — forward cues, submit, "Play It On"
- amber: "#ecab37" # Amber — utility buttons, info-box tabs, badges
- nav-gold: "#e48600" # Nav Gold — top-nav menu links
- canvas: "#7a8aba" # Periwinkle metallic — primary interface body
- canvas-soft: "#9fbee7" # Pale Sky — secondary-nav strip, light inset panels
- sky: "#9fbee7" # Pale Sky alias
- lavender: "#acace7" # Pale Lavender — home hero field
- ice: "#c0d5e6" # Pale Ice — news hero field
- periwinkle: "#8ba1d4" # Light Periwinkle — raised mid panels
- chrome-indigo: "#3d4f97" # Chrome Indigo — beveled borders, tab edges
- muted-indigo: "#60619c" # Muted Indigo — inactive tabs, secondary chrome
- platinum: "#dedede" # Platinum Gray — list-row / inset content surface
- surface: "#ffffff" # White — content cards, list-row highlight
- carbon: "#21242e" # Carbon Navy — nav bar, dark buttons, footer, ink
- hairline: "#5a5f8c" # blended bevel divider
- ink: "#21242e" # primary text on light
- ink-soft: "#3d4f97" # secondary text / chrome labels
- on-primary: "#ffffff" # text on dark/red/orange chrome
- systems-teal: "#206479" # Systems hero circuit-board cyan
- games-red: "#a7282b" # Games F-1 racing hero
- error: "#e60012" # validation / destructive (shares brand red)
+  primary: "#e60012" # Nintendo Red — racetrack logo, alert
+  signal: "#f68d1f" # Signal Orange — forward cues, submit, "Play It On"
+  amber: "#ecab37" # Amber — utility buttons, info-box tabs, badges
+  nav-gold: "#e48600" # Nav Gold — top-nav menu links
+  canvas: "#7a8aba" # Periwinkle metallic — primary interface body
+  canvas-soft: "#9fbee7" # Pale Sky — secondary-nav strip, light inset panels
+  sky: "#9fbee7" # Pale Sky alias
+  lavender: "#acace7" # Pale Lavender — home hero field
+  ice: "#c0d5e6" # Pale Ice — news hero field
+  periwinkle: "#8ba1d4" # Light Periwinkle — raised mid panels
+  chrome-indigo: "#3d4f97" # Chrome Indigo — beveled borders, tab edges
+  muted-indigo: "#60619c" # Muted Indigo — inactive tabs, secondary chrome
+  platinum: "#dedede" # Platinum Gray — list-row / inset content surface
+  surface: "#ffffff" # White — content cards, list-row highlight
+  carbon: "#21242e" # Carbon Navy — nav bar, dark buttons, footer, ink
+  hairline: "#5a5f8c" # blended bevel divider
+  ink: "#21242e" # primary text on light
+  ink-soft: "#3d4f97" # secondary text / chrome labels
+  on-primary: "#ffffff" # text on dark/red/orange chrome
+  systems-teal: "#206479" # Systems hero circuit-board cyan
+  games-red: "#a7282b" # Games F-1 racing hero
+  error: "#e60012" # validation / destructive (shares brand red)
 
 typography:
- nav-link:
- fontFamily: Arial
- fontSize: 13px
- fontWeight: 700
- lineHeight: 1
- letterSpacing: 0.5px
- ui-label:
- fontFamily: Arial
- fontSize: 11px
- fontWeight: 700
- lineHeight: 1.1
- letterSpacing: 0.5px
- display:
- fontFamily: Arial Black
- fontSize: 44px
- fontWeight: 900
- lineHeight: 1
- letterSpacing: 0
- hero-tagline:
- fontFamily: Arial
- fontSize: 15px
- fontWeight: 700
- lineHeight: 1.3
- letterSpacing: 0
- body:
- fontFamily: Arial
- fontSize: 12px
- fontWeight: 400
- lineHeight: 1.4
- letterSpacing: 0
- link:
- fontFamily: Arial
- fontSize: 12px
- fontWeight: 700
- lineHeight: 1.4
- letterSpacing: 0
- micro:
- fontFamily: Arial
- fontSize: 10px
- fontWeight: 400
- lineHeight: 1.3
- letterSpacing: 0
+  nav-link:
+    fontFamily: Arial
+    fontSize: 13px
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: 0.5px
+  ui-label:
+    fontFamily: Arial
+    fontSize: 11px
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: 0.5px
+  display:
+    fontFamily: Arial Black
+    fontSize: 44px
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: 0
+  hero-tagline:
+    fontFamily: Arial
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: 0
+  body:
+    fontFamily: Arial
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: 0
+  link:
+    fontFamily: Arial
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: 0
+  micro:
+    fontFamily: Arial
+    fontSize: 10px
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: 0
 
 rounded:
- none: 0px
- xs: 2px
- sm: 4px
- md: 6px
- lg: 10px
- full: 9999px
+  none: 0px
+  xs: 2px
+  sm: 4px
+  md: 6px
+  lg: 10px
+  full: 9999px
 
 spacing:
- xxs: 2px
- xs: 4px
- sm: 8px
- md: 12px
- lg: 16px
- xl: 24px
- xxl: 32px
- section: 48px
+  xxs: 2px
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 24px
+  xxl: 32px
+  section: 48px
 
 components:
- nav-bar:
- backgroundColor: "{colors.carbon}"
- textColor: "{colors.nav-gold}"
- typography: "{typography.nav-link}"
- rounded: "{rounded.none}"
- padding: "{spacing.sm}"
- height: 28px
- subnav-strip:
- backgroundColor: "{colors.canvas-soft}"
- textColor: "{colors.ink}"
- typography: "{typography.ui-label}"
- rounded: "{rounded.none}"
- padding: "{spacing.xs}"
- logo-pill:
- backgroundColor: "{colors.surface}"
- textColor: "{colors.primary}"
- typography: "{typography.display}"
- rounded: "{rounded.full}"
- padding: "{spacing.xs}"
- button-primary:
- backgroundColor: "{colors.amber}"
- textColor: "{colors.carbon}"
- typography: "{typography.ui-label}"
- rounded: "{rounded.xs}"
- padding: "{spacing.md}"
- button-primary-pressed:
- backgroundColor: "{colors.nav-gold}"
- textColor: "{colors.carbon}"
- typography: "{typography.ui-label}"
- rounded: "{rounded.xs}"
- padding: "{spacing.md}"
- button-submit:
- backgroundColor: "{colors.signal}"
- textColor: "{colors.on-primary}"
- typography: "{typography.ui-label}"
- rounded: "{rounded.xs}"
- padding: "{spacing.lg}"
- button-secondary:
- backgroundColor: "{colors.carbon}"
- textColor: "{colors.on-primary}"
- typography: "{typography.ui-label}"
- rounded: "{rounded.none}"
- padding: "{spacing.md}"
- button-icon-arrow:
- backgroundColor: "{colors.signal}"
- textColor: "{colors.on-primary}"
- rounded: "{rounded.full}"
- size: 22px
- button-arrow-chip:
- backgroundColor: "{colors.signal}"
- textColor: "{colors.on-primary}"
- rounded: "{rounded.xs}"
- padding: "{spacing.xs}"
- size: 18px
- search-field:
- backgroundColor: "{colors.surface}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.xs}"
- padding: "{spacing.xs}"
- height: 20px
- text-input:
- backgroundColor: "{colors.surface}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.xs}"
- padding: "{spacing.xs}"
- height: 20px
- select-dropdown:
- backgroundColor: "{colors.surface}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.xs}"
- padding: "{spacing.xs}"
- height: 24px
- field-label:
- backgroundColor: "{colors.surface}"
- textColor: "{colors.ink}"
- typography: "{typography.link}"
- rounded: "{rounded.none}"
- padding: "{spacing.xxs}"
- form-panel:
- backgroundColor: "{colors.platinum}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.md}"
- padding: "{spacing.lg}"
- dotted-divider:
- backgroundColor: "{colors.muted-indigo}"
- textColor: "{colors.muted-indigo}"
- rounded: "{rounded.none}"
- height: 1px
- hero-panel:
- backgroundColor: "{colors.lavender}"
- textColor: "{colors.surface}"
- typography: "{typography.display}"
- rounded: "{rounded.md}"
- padding: "{spacing.lg}"
- section-label-bar:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.ui-label}"
- rounded: "{rounded.none}"
- padding: "{spacing.sm}"
- news-row:
- backgroundColor: "{colors.platinum}"
- textColor: "{colors.ink-soft}"
- typography: "{typography.link}"
- rounded: "{rounded.sm}"
- padding: "{spacing.sm}"
- featured-tile:
- backgroundColor: "{colors.carbon}"
- textColor: "{colors.on-primary}"
- typography: "{typography.micro}"
- rounded: "{rounded.sm}"
- padding: "{spacing.xxs}"
- poll-panel:
- backgroundColor: "{colors.periwinkle}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.md}"
- padding: "{spacing.md}"
- radio-option:
- backgroundColor: "{colors.surface}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.full}"
- size: 12px
- info-box:
- backgroundColor: "{colors.surface}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.sm}"
- padding: "{spacing.md}"
- promo-card:
- backgroundColor: "{colors.lavender}"
- textColor: "{colors.ink}"
- typography: "{typography.display}"
- rounded: "{rounded.sm}"
- padding: "{spacing.md}"
- system-tile:
- backgroundColor: "{colors.periwinkle}"
- textColor: "{colors.ink}"
- typography: "{typography.ui-label}"
- rounded: "{rounded.sm}"
- padding: "{spacing.sm}"
- link-row-card:
- backgroundColor: "{colors.surface}"
- textColor: "{colors.ink}"
- typography: "{typography.body}"
- rounded: "{rounded.sm}"
- padding: "{spacing.sm}"
- calendar-widget:
- backgroundColor: "{colors.surface}"
- textColor: "{colors.ink}"
- typography: "{typography.micro}"
- rounded: "{rounded.sm}"
- padding: "{spacing.sm}"
- left-rail-tab:
- backgroundColor: "{colors.carbon}"
- textColor: "{colors.canvas-soft}"
- typography: "{typography.ui-label}"
- rounded: "{rounded.none}"
- padding: "{spacing.xs}"
- footer-bar:
- backgroundColor: "{colors.carbon}"
- textColor: "{colors.canvas-soft}"
- typography: "{typography.micro}"
- rounded: "{rounded.none}"
- padding: "{spacing.lg}"
- esrb-badge:
- backgroundColor: "{colors.amber}"
- textColor: "{colors.carbon}"
- typography: "{typography.micro}"
- rounded: "{rounded.xs}"
- padding: "{spacing.xxs}"
- esrb-rating-square:
- backgroundColor: "{colors.surface}"
- textColor: "{colors.carbon}"
- typography: "{typography.ui-label}"
- rounded: "{rounded.xs}"
- size: 20px
- mascot-bubble:
- backgroundColor: "{colors.surface}"
- textColor: "{colors.carbon}"
- typography: "{typography.micro}"
- rounded: "{rounded.lg}"
- padding: "{spacing.sm}"
+  nav-bar:
+    backgroundColor: "{colors.carbon}"
+    textColor: "{colors.nav-gold}"
+    typography: "{typography.nav-link}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.sm}"
+    height: 28px
+  subnav-strip:
+    backgroundColor: "{colors.canvas-soft}"
+    textColor: "{colors.ink}"
+    typography: "{typography.ui-label}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.xs}"
+  logo-pill:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    typography: "{typography.display}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.xs}"
+  button-primary:
+    backgroundColor: "{colors.amber}"
+    textColor: "{colors.carbon}"
+    typography: "{typography.ui-label}"
+    rounded: "{rounded.xs}"
+    padding: "{spacing.md}"
+  button-primary-pressed:
+    backgroundColor: "{colors.nav-gold}"
+    textColor: "{colors.carbon}"
+    typography: "{typography.ui-label}"
+    rounded: "{rounded.xs}"
+    padding: "{spacing.md}"
+  button-submit:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.ui-label}"
+    rounded: "{rounded.xs}"
+    padding: "{spacing.lg}"
+  button-secondary:
+    backgroundColor: "{colors.carbon}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.ui-label}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.md}"
+  button-icon-arrow:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.full}"
+    size: 22px
+  button-arrow-chip:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.xs}"
+    padding: "{spacing.xs}"
+    size: 18px
+  search-field:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.xs}"
+    padding: "{spacing.xs}"
+    height: 20px
+  text-input:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.xs}"
+    padding: "{spacing.xs}"
+    height: 20px
+  select-dropdown:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.xs}"
+    padding: "{spacing.xs}"
+    height: 24px
+  field-label:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.link}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.xxs}"
+  form-panel:
+    backgroundColor: "{colors.platinum}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.lg}"
+  dotted-divider:
+    backgroundColor: "{colors.muted-indigo}"
+    textColor: "{colors.muted-indigo}"
+    rounded: "{rounded.none}"
+    height: 1px
+  hero-panel:
+    backgroundColor: "{colors.lavender}"
+    textColor: "{colors.surface}"
+    typography: "{typography.display}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.lg}"
+  section-label-bar:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.ui-label}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.sm}"
+  news-row:
+    backgroundColor: "{colors.platinum}"
+    textColor: "{colors.ink-soft}"
+    typography: "{typography.link}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.sm}"
+  featured-tile:
+    backgroundColor: "{colors.carbon}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.micro}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.xxs}"
+  poll-panel:
+    backgroundColor: "{colors.periwinkle}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
+  radio-option:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.full}"
+    size: 12px
+  info-box:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.md}"
+  promo-card:
+    backgroundColor: "{colors.lavender}"
+    textColor: "{colors.ink}"
+    typography: "{typography.display}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.md}"
+  system-tile:
+    backgroundColor: "{colors.periwinkle}"
+    textColor: "{colors.ink}"
+    typography: "{typography.ui-label}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.sm}"
+  link-row-card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.sm}"
+  calendar-widget:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.micro}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.sm}"
+  left-rail-tab:
+    backgroundColor: "{colors.carbon}"
+    textColor: "{colors.canvas-soft}"
+    typography: "{typography.ui-label}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.xs}"
+  footer-bar:
+    backgroundColor: "{colors.carbon}"
+    textColor: "{colors.canvas-soft}"
+    typography: "{typography.micro}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.lg}"
+  esrb-badge:
+    backgroundColor: "{colors.amber}"
+    textColor: "{colors.carbon}"
+    typography: "{typography.micro}"
+    rounded: "{rounded.xs}"
+    padding: "{spacing.xxs}"
+  esrb-rating-square:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.carbon}"
+    typography: "{typography.ui-label}"
+    rounded: "{rounded.xs}"
+    size: 20px
+  mascot-bubble:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.carbon}"
+    typography: "{typography.micro}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.sm}"
 
- # ─── Examples (illustrative) — kit-mirror demonstration surfaces ───
- ex-pricing-tier:
- description: "Default Pricing tier card. Re-uses feature-card chrome with brand canvas-soft surface."
- backgroundColor: "{colors.canvas-soft}"
- textColor: "{colors.ink}"
- borderColor: "{colors.hairline}"
- rounded: "{rounded.lg}"
- padding: "{spacing.md}"
- ex-pricing-tier-featured:
- description: "Featured/highlighted tier — polarity-flipped surface (dark fill + light text in light mode, light fill + dark text in dark mode)."
- backgroundColor: "{colors.ink}"
- textColor: "{colors.on-primary}"
- rounded: "{rounded.lg}"
- padding: "{spacing.md}"
- ex-product-selector:
- description: "What's Included summary card — re-purposed for SaaS / B2B verticals (NOT a literal product gallery)."
- backgroundColor: "{colors.surface}"
- rounded: "{rounded.lg}"
- padding: "{spacing.md}"
- ex-cart-drawer:
- description: "Subscription summary — re-purposed for SaaS / B2B (line items per add-on, not literal cart)."
- backgroundColor: "{colors.surface}"
- rounded: "{rounded.lg}"
- padding: "{spacing.md}"
- item-divider: "{colors.hairline}"
- ex-app-shell-row:
- description: "Sidebar nav row inside the App Shell example. Active state uses brand primary as the indicator."
- backgroundColor: "{colors.canvas}"
- activeIndicator: "{colors.primary}"
- rounded: "{rounded.sm}"
- padding: "{spacing.sm} {spacing.md}"
- ex-data-table-cell:
- description: "Default data-table th + td chrome. Header uses mono-caps eyebrow typography; body uses body-sm."
- headerBackground: "{colors.canvas-soft}"
- headerTypography: "{typography.ui-label}"
- bodyTypography: "{typography.body}"
- cellPadding: "{spacing.xs} {spacing.sm}"
- rowBorder: "{colors.hairline}"
- ex-auth-form-card:
- description: "Sign-in / sign-up card. Re-uses feature-card chrome with text-input primitives inside."
- backgroundColor: "{colors.surface}"
- rounded: "{rounded.lg}"
- padding: "{spacing.md}"
- ex-modal-card:
- description: "Modal dialog surface — same chrome as feature-card with elevated shadow."
- backgroundColor: "{colors.surface}"
- rounded: "{rounded.lg}"
- padding: "{spacing.md}"
- ex-empty-state-card:
- description: "Empty-state illustration frame."
- backgroundColor: "{colors.canvas-soft}"
- rounded: "{rounded.lg}"
- padding: "{spacing.xl}"
- captionTypography: "{typography.body}"
- ex-toast:
- description: "Toast notification surface — feature-card shape + medium shadow."
- backgroundColor: "{colors.surface}"
- rounded: "{rounded.md}"
- padding: "{spacing.sm} {spacing.md}"
- typography: "{typography.body}"
+    # ─── Examples (illustrative) — kit-mirror demonstration surfaces ───
+  ex-pricing-tier:
+    description: "Default Pricing tier card. Re-uses feature-card chrome with brand canvas-soft surface."
+    backgroundColor: "{colors.canvas-soft}"
+    textColor: "{colors.ink}"
+    borderColor: "{colors.hairline}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.md}"
+  ex-pricing-tier-featured:
+    description: "Featured/highlighted tier — polarity-flipped surface (dark fill + light text in light mode, light fill + dark text in dark mode)."
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.md}"
+  ex-product-selector:
+    description: "What's Included summary card — re-purposed for SaaS / B2B verticals (NOT a literal product gallery)."
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.md}"
+  ex-cart-drawer:
+    description: "Subscription summary — re-purposed for SaaS / B2B (line items per add-on, not literal cart)."
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.md}"
+    item-divider: "{colors.hairline}"
+  ex-app-shell-row:
+    description: "Sidebar nav row inside the App Shell example. Active state uses brand primary as the indicator."
+    backgroundColor: "{colors.canvas}"
+    activeIndicator: "{colors.primary}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.sm} {spacing.md}"
+  ex-data-table-cell:
+    description: "Default data-table th + td chrome. Header uses mono-caps eyebrow typography; body uses body-sm."
+    headerBackground: "{colors.canvas-soft}"
+    headerTypography: "{typography.ui-label}"
+    bodyTypography: "{typography.body}"
+    cellPadding: "{spacing.xs} {spacing.sm}"
+    rowBorder: "{colors.hairline}"
+  ex-auth-form-card:
+    description: "Sign-in / sign-up card. Re-uses feature-card chrome with text-input primitives inside."
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.md}"
+  ex-modal-card:
+    description: "Modal dialog surface — same chrome as feature-card with elevated shadow."
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.md}"
+  ex-empty-state-card:
+    description: "Empty-state illustration frame."
+    backgroundColor: "{colors.canvas-soft}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xl}"
+    captionTypography: "{typography.body}"
+  ex-toast:
+    description: "Toast notification surface — feature-card shape + medium shadow."
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.sm} {spacing.md}"
+    typography: "{typography.body}"
 
 ---
 

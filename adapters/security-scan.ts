@@ -6,11 +6,11 @@ import { analyzeAgentFile, type ScanIssue } from "./scan-rules.js";
 import { toSarif, type SinkFinding } from "./slopsquat.js";
 
 export const SCAN_LIMITS = Object.freeze({
-  files: 2000,
+  files: 4000,
   entries: 8000,
   depth: 8,
   fileBytes: 1024 * 1024,
-  totalBytes: 16 * 1024 * 1024,
+  totalBytes: 32 * 1024 * 1024,
 });
 
 export const SCAN_FILES: readonly string[] = [

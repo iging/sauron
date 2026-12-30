@@ -58,7 +58,7 @@ Greenfield first implementation slice, or brownfield migration steps:
 | ---------- | ------------- | ------------- | -------------------------- | -------- |
 |            |               |               |                            |          |
 
-No migration runs here. After human approval, hand actual moves to repo-reorganizer.
+No migration runs here. After human approval, hand actual moves to reorganize-repository.
 
 ## Validation and open decisions
 

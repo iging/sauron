@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d0f">
+<title>{{title}}: codebase graph</title>
+<style>
+{{style}}
+</style>
+</head>
+<body>
+<main>
+  <canvas id="scene" tabindex="0" role="img" aria-label="Codebase graph as colliding worlds. Each world is a folder and each glass tower is a file. The panel lists the same files."></canvas>
+  <div id="names" aria-hidden="true"></div>
+  <p id="tip" role="presentation" hidden></p>
+  <p id="notice" role="alert" hidden></p>
+  <div id="controls">
+    <button type="button" id="mode" class="pill lead">Separate the worlds</button>
+    <button type="button" id="reset" class="pill">Reset view</button>
+  </div>
+</main>
+<aside id="panel" aria-label="Graph details">
+  <header>
+    <h1>{{heading}}</h1>
+    <p id="summary"></p>
+  </header>
+  <search>
+    <label for="query">Find a file, function, or class</label>
+    <input id="query" type="search" autocomplete="off" spellcheck="false">
+  </search>
+  <p id="status" class="quiet" role="status"></p>
+  <div id="content"></div>
+</aside>
+<script type="application/json" id="graph-data">{{data}}</script>
+<script type="module">
+{{script}}
+</script>
+</body>
+</html>

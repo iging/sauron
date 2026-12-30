@@ -1,6 +1,6 @@
 # Open Items
 
-Updated: 2026-11-30. Current evidence: [[status]], [[phase-1-11-review]].
+Updated: 2026-12-31. Current evidence: [[status]], [[phase-1-11-review]].
 Release procedure: [[release-and-publish]].
 
 ## Local delivery
@@ -38,11 +38,13 @@ Release procedure: [[release-and-publish]].
 
 ## Landing and launch
 
+- 2026-12-31 landing redesign: not tested on a real phone, Safari, Firefox, or a screen reader.
+  Merged as https://github.com/iging/sauron-landing-page/pull/4. The tool picker ids and setup output match 5.0.0, so recheck them for 6.0.
 - Advisor 1.2.0 is synced. Compiler now indexes 248 installable owners, not supporting files.
 - Catalog regression tests, typecheck, lint and static export pass locally.
 - Landing browser/UI review and deployment remain unverified. No landing commit/push.
 - Prior landing launch audit remains historical:
-  ../sauron-landing/launch-audit-2026-11-02.md.
+  ../sauron-backup-2026-12-04/landing-notes-2026-12-31/launch-audit-2026-11-02.md.
 - Trademark/license/legal review and GitHub private vulnerability reporting need the owner.
 - Optional plugin icon remains a follow-up, not evidence of a verified plugin install.
 - Separate launch gaps: breach runbook, error alerts, CSP, X-Content-Type-Options and
@@ -56,7 +58,7 @@ Release procedure: [[release-and-publish]].
 - Visual Fellowship agent instructions now add approved project rules outside Sauron-managed blocks. The planned stack and undefined app commands are explicit. The code-style snippet waits for app source.
 - Landing advisor drift and recursive catalog overcount.
 - Docker project/image naming and matching public documentation.
-- Graph library CDN version is pinned. Fonts and library still load over the network.
+- The graph page is one offline file with its own WebGL2 scene. It has no CDN library or web font.
 - PowerShell installer tests fall back to powershell.exe when pwsh is unavailable.
 - Public startup docs and current vault plans now follow the approved 4.0.0 scope.
 - Chalk/commander removal and Clack 1.8.1 pin are complete.
@@ -128,6 +130,18 @@ Release procedure: [[release-and-publish]].
 
 - define-core-domains was walked through once on a sample idea by its own author. An independent
   run, and runs of the enterprise and engineering loop skills, are still open.
-- `sauron add` does not save the skill to the config, so a later `sync` does not update it.
+- FIXED on feature/sauron-6-0: `sauron add` saves the skill to the config, so `sync` updates it.
 - Follow-up: set-up-skills-for-project, scripts/agents/scaffold-agents.mjs, and the business and
   content suites still use context/ or projects/<name>/ layouts.
+
+## Sauron 6.0 (2026-12-06)
+
+- Published 5.0.0 still has three bugs that are fixed on this branch: `graph` on a subfolder ignores
+  aliases from the `tsconfig.json` above it, `scan` reports a full install as incomplete, and
+  `build-excel-spreadsheet` names a missing script.
+- The new LibreOffice formula check in `build-excel-spreadsheet` has not run on a real workbook.
+- The Excel guide in `build-excel-spreadsheet` declared a proprietary license. It is rewritten from
+  scratch on this branch. Published versions up to 5.0.0 and the Git history still hold the old text.
+- Not released. Needs: merge of the 6.0 pull request, CHANGELOG `[6.0.0]`, version bump files, tarball test, owner publish.
+- `upgrade` only lists leftover guide text and old documents. The path fixes for the Visual Fellowship docs were applied on 2026-12-06.
+- Real-project trials of `upgrade --prune` beyond the Visual Fellowship copy are still open.

@@ -123,7 +123,7 @@ describe("Install lifecycle", () => {
     new ConflictManager(dir).safeWrite("AGENTS.md", "core", "agents-md");
     assert.deepEqual(
       doctorFindings(inspectInstall(dir), {
-        nodeVersion: "20.12.0",
+        nodeVersion: "22.0.0",
         configVersion: "2.0.0",
       }),
       [],
@@ -205,8 +205,8 @@ describe("Install lifecycle", () => {
   });
 
   it("compares versions numerically", () => {
-    assert.ok(compareVersions("20.12.0", "20.9.9") > 0);
-    assert.ok(compareVersions("v18.20.4", "20.12.0") < 0);
+    assert.ok(compareVersions("22.0.0", "20.9.9") > 0);
+    assert.ok(compareVersions("v18.20.4", "22.0.0") < 0);
     assert.equal(compareVersions("22.0", "22.0.0"), 0);
   });
 });

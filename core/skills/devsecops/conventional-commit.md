@@ -106,6 +106,6 @@ Fixes #142
 
 ## Related Skills
 
-- [ci-generator.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/devsecops/ci-generator.md)
-- [samwise.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/fellowship/samwise.md)
-- [tdd-runner.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/qa/tdd-runner.md)
+- [ci-generator.md](ci-generator.md)
+- [samwise.md](../../fellowship/samwise.md)
+- [tdd-runner.md](../qa/tdd-runner.md)

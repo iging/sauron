@@ -6,7 +6,7 @@
 
 Sauron is a universal AI agent harness managing 20 AI coding runtimes.
 
-- Tech Stack: Node.js 20+, TypeScript 5.5+, ESM.
+- Tech Stack: Node.js 22+, TypeScript 7+, ESM.
 - Test Runner: Native Node.js test runner.
 
 ## Verification Commands
@@ -18,7 +18,7 @@ Sauron is a universal AI agent harness managing 20 AI coding runtimes.
 
 ## Engineering Rules
 
-- TypeScript 5.5+ in strict mode using ECMAScript Modules (`"type": "module"`).
+- TypeScript 7+ in strict mode using ECMAScript Modules (`"type": "module"`).
 - Always specify `.js` extensions for relative TypeScript module imports.
 - Zero barrel files (`index.ts` prohibited).
 - Route all file modifications through `ConflictManager` to prevent unbacked overwrites.

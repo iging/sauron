@@ -310,7 +310,7 @@ src/
 ```
 
 Dependencies point inward. Adapters depend on ports, never the reverse. See
-[clean-architecture](../../clean-architecture-guide/SKILL.md).
+[clean-architecture-guide](../../clean-architecture-guide/SKILL.md).
 
 ### Domain-driven design with bounded contexts (community)
 

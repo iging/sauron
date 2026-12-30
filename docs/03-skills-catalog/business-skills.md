@@ -4,7 +4,7 @@ Skills for business work.
 
 | Skill | Command | Purpose |
 | --- | --- | --- |
-| **build-excel-spreadsheet** | `/build-excel-spreadsheet` | Use this skill any time a spreadsheet file is the primary input or output (for example, adding columns, computing formulas, formatting, charting, cleaning messy data). |
+| **build-excel-spreadsheet** | `/build-excel-spreadsheet` | Use when the task reads, builds, or changes an Excel workbook or CSV file, such as adding columns or formulas, cleaning rows, making a chart, or building a financial model. Also applies when the user only names or points to a spreadsheet file. |
 | **business-lifecycle-suite** | `/business-lifecycle-suite` | Root router and software engineering lifecycle dispatcher for Tier-5 Enterprise AI Agent Skills. |
 | **format-spreadsheet** | `/format-spreadsheet` | The configured personal spreadsheet style for Excel trackers and dashboards. |
 | **plan-negotiation** | `/plan-negotiation` | Generate a multi-framework negotiation strategy playbook. |

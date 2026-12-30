@@ -881,7 +881,7 @@ function main() {
   }
 
   console.log(
-    `\n[COMPLETE] Successfully ingested ${allResults.length} organized skills across 8 departments.`,
+    `\n[COMPLETE] Successfully ingested ${allResults.length} organized skills.`,
   );
 }
 

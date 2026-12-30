@@ -4,7 +4,7 @@ Default rules for visual hierarchy, spacing, grids, breakpoints, and responsive 
 
 > **Platforms.** The rules here hold for web, mobile, and desktop. The code samples show the web expression in CSS. For iOS, Android, desktop apps, and business systems, translate units, sizes, and conventions with `platform-adaptation.md`.
 
-Type sizing lives in `type-system.md`. Colour lives in `colour-system.md`. Radius, borders, and shadows live in `surface-and-depth-system.md`.
+Type sizing lives in `type-system.md`. The unit for each CSS property lives in `css-units.md`. Colour lives in `colour-system.md`. Radius, borders, and shadows live in `surface-and-depth-system.md`.
 
 ## 1. Visual Hierarchy
 
@@ -38,7 +38,7 @@ Base unit 4 px. Use only these steps.
 | `--space-2`  | 8 px   | Between related controls, chip padding             |
 | `--space-3`  | 12 px  | Input padding, small card gaps                     |
 | `--space-4`  | 16 px  | Default gap, mobile gutter, card padding (compact) |
-| `--space-5`  | 20 px  | Button inline padding                              |
+| `--space-5`  | 20 px  | Field gaps. Button padding uses `em`, see `css-units.md` |
 | `--space-6`  | 24 px  | Card padding, gap between cards                    |
 | `--space-8`  | 32 px  | Between groups inside a section                    |
 | `--space-10` | 40 px  | Heading block to content                           |

@@ -12,255 +12,255 @@ description: |
  type, code, and atmospheric depth.
 
 colors:
- primary: "#fcfdff"
- primary-on: "#000000"
- ink: "#fcfdff"
- body: "rgba(252,253,255,0.86)"
- charcoal: "rgba(252,253,255,0.7)"
- mute: "#a1a4a5"
- ash: "#888e90"
- stone: "#464a4d"
- on-light: "#000000"
- on-light-mute: "rgba(0,0,51,0.7)"
- canvas: "#000000"
- surface-card: "#0a0a0c"
- surface-elevated: "#101012"
- surface-deep: "#06060a"
- hairline: "rgba(255,255,255,0.06)"
- hairline-strong: "rgba(255,255,255,0.14)"
- divider-soft: "rgba(255,255,255,0.04)"
- accent-orange: "#ff801f"
- accent-orange-glow: "rgba(255,89,0,0.22)"
- accent-yellow: "#ffc53d"
- accent-blue: "#3b9eff"
- accent-blue-glow: "rgba(0,117,255,0.34)"
- accent-green: "#11ff99"
- accent-green-glow: "rgba(34,255,153,0.18)"
- accent-red: "#ff2047"
- accent-red-glow: "rgba(255,32,71,0.34)"
- link: "#3b9eff"
- surface-light: "#f1f7fe"
+  primary: "#fcfdff"
+  primary-on: "#000000"
+  ink: "#fcfdff"
+  body: "rgba(252,253,255,0.86)"
+  charcoal: "rgba(252,253,255,0.7)"
+  mute: "#a1a4a5"
+  ash: "#888e90"
+  stone: "#464a4d"
+  on-light: "#000000"
+  on-light-mute: "rgba(0,0,51,0.7)"
+  canvas: "#000000"
+  surface-card: "#0a0a0c"
+  surface-elevated: "#101012"
+  surface-deep: "#06060a"
+  hairline: "rgba(255,255,255,0.06)"
+  hairline-strong: "rgba(255,255,255,0.14)"
+  divider-soft: "rgba(255,255,255,0.04)"
+  accent-orange: "#ff801f"
+  accent-orange-glow: "rgba(255,89,0,0.22)"
+  accent-yellow: "#ffc53d"
+  accent-blue: "#3b9eff"
+  accent-blue-glow: "rgba(0,117,255,0.34)"
+  accent-green: "#11ff99"
+  accent-green-glow: "rgba(34,255,153,0.18)"
+  accent-red: "#ff2047"
+  accent-red-glow: "rgba(255,32,71,0.34)"
+  link: "#3b9eff"
+  surface-light: "#f1f7fe"
 
 typography:
- display-xxl:
- fontFamily: Domaine Display
- fontSize: 96px
- fontWeight: 400
- lineHeight: 1.0
- letterSpacing: -0.96px
- fontFeature: "ss01, ss04, ss11"
- display-xl:
- fontFamily: Domaine Display
- fontSize: 76.8px
- fontWeight: 400
- lineHeight: 1.0
- letterSpacing: -0.768px
- fontFeature: "ss01, ss04, ss11"
- display-lg:
- fontFamily: ABC Favorit
- fontSize: 56px
- fontWeight: 400
- lineHeight: 1.2
- letterSpacing: -2.8px
- fontFeature: "ss01, ss04, ss11"
- heading-md:
- fontFamily: Inter
- fontSize: 24px
- fontWeight: 500
- lineHeight: 1.5
- letterSpacing: -0.4px
- heading-sm:
- fontFamily: Inter
- fontSize: 20px
- fontWeight: 500
- lineHeight: 1.3
- letterSpacing: -0.3px
- subtitle:
- fontFamily: ABC Favorit
- fontSize: 20px
- fontWeight: 400
- lineHeight: 1.3
- fontFeature: "ss01, ss04, ss11"
- body-lg:
- fontFamily: Inter
- fontSize: 18px
- fontWeight: 400
- lineHeight: 1.5
- body-md:
- fontFamily: ABC Favorit
- fontSize: 16px
- fontWeight: 400
- lineHeight: 1.5
- letterSpacing: -0.8px
- fontFeature: "ss01, ss04, ss11"
- body-sm:
- fontFamily: Inter
- fontSize: 14px
- fontWeight: 400
- lineHeight: 1.43
- button-md:
- fontFamily: Inter
- fontSize: 14px
- fontWeight: 500
- lineHeight: 1.43
- button-sm:
- fontFamily: ABC Favorit
- fontSize: 14px
- fontWeight: 500
- lineHeight: 1.43
- letterSpacing: 0.35px
- fontFeature: "ss01, ss03, ss04"
- caption:
- fontFamily: Inter
- fontSize: 12px
- fontWeight: 400
- lineHeight: 1.5
- caption-emph:
- fontFamily: Helvetica
- fontSize: 14px
- fontWeight: 600
- lineHeight: 1.0
- code-md:
- fontFamily: Geist Mono
- fontSize: 13px
- fontWeight: 400
- lineHeight: 1.6
+  display-xxl:
+    fontFamily: Domaine Display
+    fontSize: 96px
+    fontWeight: 400
+    lineHeight: 1.0
+    letterSpacing: -0.96px
+    fontFeature: "ss01, ss04, ss11"
+  display-xl:
+    fontFamily: Domaine Display
+    fontSize: 76.8px
+    fontWeight: 400
+    lineHeight: 1.0
+    letterSpacing: -0.768px
+    fontFeature: "ss01, ss04, ss11"
+  display-lg:
+    fontFamily: ABC Favorit
+    fontSize: 56px
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: -2.8px
+    fontFeature: "ss01, ss04, ss11"
+  heading-md:
+    fontFamily: Inter
+    fontSize: 24px
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: -0.4px
+  heading-sm:
+    fontFamily: Inter
+    fontSize: 20px
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: -0.3px
+  subtitle:
+    fontFamily: ABC Favorit
+    fontSize: 20px
+    fontWeight: 400
+    lineHeight: 1.3
+    fontFeature: "ss01, ss04, ss11"
+  body-lg:
+    fontFamily: Inter
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.5
+  body-md:
+    fontFamily: ABC Favorit
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: -0.8px
+    fontFeature: "ss01, ss04, ss11"
+  body-sm:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.43
+  button-md:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.43
+  button-sm:
+    fontFamily: ABC Favorit
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.43
+    letterSpacing: 0.35px
+    fontFeature: "ss01, ss03, ss04"
+  caption:
+    fontFamily: Inter
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.5
+  caption-emph:
+    fontFamily: Helvetica
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1.0
+  code-md:
+    fontFamily: Geist Mono
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.6
 
 rounded:
- none: 0px
- xs: 4px
- sm: 6px
- md: 8px
- lg: 12px
- xl: 16px
- full: 9999px
+  none: 0px
+  xs: 4px
+  sm: 6px
+  md: 8px
+  lg: 12px
+  xl: 16px
+  full: 9999px
 
 spacing:
- xxs: 2px
- xs: 4px
- sm: 8px
- md: 12px
- lg: 16px
- xl: 24px
- xxl: 32px
- xxxl: 48px
- section: 96px
- band: 128px
+  xxs: 2px
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 24px
+  xxl: 32px
+  xxxl: 48px
+  section: 96px
+  band: 128px
 
 components:
- button-primary:
- backgroundColor: "{colors.primary}"
- textColor: "{colors.primary-on}"
- typography: "{typography.button-md}"
- rounded: "{rounded.md}"
- padding: 8px 16px
- height: 36px
- button-primary-pressed:
- backgroundColor: "{colors.surface-light}"
- textColor: "{colors.primary-on}"
- typography: "{typography.button-md}"
- rounded: "{rounded.md}"
- button-ghost:
- backgroundColor: "{colors.surface-elevated}"
- textColor: "{colors.ink}"
- typography: "{typography.button-md}"
- rounded: "{rounded.md}"
- padding: 8px 16px
- height: 36px
- button-outline:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.button-md}"
- rounded: "{rounded.md}"
- padding: 7px 15px
- height: 36px
- text-input:
- backgroundColor: "{colors.surface-card}"
- textColor: "{colors.ink}"
- typography: "{typography.body-sm}"
- rounded: "{rounded.md}"
- padding: 10px 14px
- height: 40px
- hero-stripe:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.ink}"
- typography: "{typography.display-xxl}"
- rounded: "{rounded.none}"
- padding: 96px 32px
- feature-card:
- backgroundColor: "{colors.surface-card}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.lg}"
- padding: 32px
- feature-card-bordered:
- backgroundColor: "{colors.surface-card}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.lg}"
- padding: 32px
- pricing-tier:
- backgroundColor: "{colors.surface-card}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.lg}"
- padding: 32px
- pricing-tier-featured:
- backgroundColor: "{colors.surface-elevated}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.lg}"
- padding: 32px
- code-window:
- backgroundColor: "{colors.surface-deep}"
- textColor: "{colors.body}"
- typography: "{typography.code-md}"
- rounded: "{rounded.lg}"
- padding: 24px
- code-tab:
- backgroundColor: "{colors.surface-card}"
- textColor: "{colors.charcoal}"
- typography: "{typography.code-md}"
- rounded: "{rounded.sm}"
- padding: 6px 12px
- email-mockup:
- backgroundColor: "{colors.surface-card}"
- textColor: "{colors.ink}"
- typography: "{typography.body-md}"
- rounded: "{rounded.lg}"
- padding: 0
- badge-pill:
- backgroundColor: "{colors.surface-elevated}"
- textColor: "{colors.body}"
- typography: "{typography.caption}"
- rounded: "{rounded.full}"
- padding: 4px 10px
- status-dot:
- backgroundColor: "{colors.accent-green}"
- rounded: "{rounded.full}"
- size: 8px
- nav-bar:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.body}"
- typography: "{typography.button-sm}"
- rounded: "{rounded.none}"
- height: 64px
- sub-nav-pill:
- backgroundColor: "{colors.surface-elevated}"
- textColor: "{colors.body}"
- typography: "{typography.button-sm}"
- rounded: "{rounded.full}"
- padding: 6px 14px
- contributor-avatar:
- backgroundColor: "{colors.surface-card}"
- rounded: "{rounded.full}"
- size: 32px
- footer:
- backgroundColor: "{colors.canvas}"
- textColor: "{colors.charcoal}"
- typography: "{typography.body-sm}"
- rounded: "{rounded.none}"
- padding: 64px 32px
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-on}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: 8px 16px
+    height: 36px
+  button-primary-pressed:
+    backgroundColor: "{colors.surface-light}"
+    textColor: "{colors.primary-on}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+  button-ghost:
+    backgroundColor: "{colors.surface-elevated}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: 8px 16px
+    height: 36px
+  button-outline:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: 7px 15px
+    height: 36px
+  text-input:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.md}"
+    padding: 10px 14px
+    height: 40px
+  hero-stripe:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.display-xxl}"
+    rounded: "{rounded.none}"
+    padding: 96px 32px
+  feature-card:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 32px
+  feature-card-bordered:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 32px
+  pricing-tier:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 32px
+  pricing-tier-featured:
+    backgroundColor: "{colors.surface-elevated}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 32px
+  code-window:
+    backgroundColor: "{colors.surface-deep}"
+    textColor: "{colors.body}"
+    typography: "{typography.code-md}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  code-tab:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.charcoal}"
+    typography: "{typography.code-md}"
+    rounded: "{rounded.sm}"
+    padding: 6px 12px
+  email-mockup:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 0
+  badge-pill:
+    backgroundColor: "{colors.surface-elevated}"
+    textColor: "{colors.body}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.full}"
+    padding: 4px 10px
+  status-dot:
+    backgroundColor: "{colors.accent-green}"
+    rounded: "{rounded.full}"
+    size: 8px
+  nav-bar:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.body}"
+    typography: "{typography.button-sm}"
+    rounded: "{rounded.none}"
+    height: 64px
+  sub-nav-pill:
+    backgroundColor: "{colors.surface-elevated}"
+    textColor: "{colors.body}"
+    typography: "{typography.button-sm}"
+    rounded: "{rounded.full}"
+    padding: 6px 14px
+  contributor-avatar:
+    backgroundColor: "{colors.surface-card}"
+    rounded: "{rounded.full}"
+    size: 32px
+  footer:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.charcoal}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.none}"
+    padding: 64px 32px
 ---
 
 ## Overview

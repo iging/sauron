@@ -51,6 +51,7 @@ antiPatternsPrevented:
 ### Step 0: Set the Target Platform
 
 - **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Rewrite in the same toolkit as the input. Map easing and springs with `../../references/motion/motion-across-platforms.md`.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -96,6 +97,7 @@ antiPatternsPrevented:
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
 - [ ] Scans `../../references/motion/high-craft-principles.md` for specific thresholds.
 - [ ] Outputs findings in a single 3-column `| Before | After | Why |` table.
 - [ ] Zero `ease-in` easings on UI element entrances.

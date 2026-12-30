@@ -31,6 +31,9 @@ Orientation, not a full source listing. See [[task-file-map]].
 - `rules/`, `references/`: shared constraints and reference material.
 - `adapters/skill-finder.ts`: offline weighted BM25 over metadata.
 - `scripts/graph/generate-graph.mjs`: imports and HTML, JSON, Markdown reports.
+- `scripts/graph/incursion/`: the graph page. `worlds.mjs`, `physics.mjs`, and
+  `guardians.mjs` run in Node for tests. All files join into one script, so top-level names must be unique.
+  The generator joins the modules into one script.
 - Registry, MCP, fitness, tracing, and worktree helpers live in adapters.
   File existence does not prove full integration. Check the caller first.
 

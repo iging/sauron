@@ -8,6 +8,7 @@ Line-level compliance (labels, focus, forms, hydration) is not repeated here. It
 
 The foundation files hold the house defaults. Load `../foundations/README.md` first; it lists every file and where each rule lives. This file adds the judgement on top.
 
+- `../foundations/anti-slop-core-rules.md`
 - `../foundations/design-tokens-sheet.md`
 - `../foundations/layout-and-spacing-system.md`
 - `../foundations/type-system.md`
@@ -25,15 +26,15 @@ The foundation files hold the house defaults. Load `../foundations/README.md` fi
 
 Read seven signals before choosing anything visual.
 
-| Signal           | Look for                                               | It decides                                  |
-| ---------------- | ------------------------------------------------------ | ------------------------------------------- |
-| Page job         | Sell, explain, onboard, operate, document              | Section order and density                   |
-| Audience         | Trade customer, developer, executive buyer, consumer   | Vocabulary, type size, proof style          |
-| Brand maturity   | Existing logo, palette, tone, or nothing yet           | Whether to extend a system or found one     |
-| Content on hand  | Real copy, real photos, real numbers, or none          | Imagery strategy and how much copy to write |
-| Named reference  | A site, brand, or style the user points at             | Starting preset or token pack               |
-| Target platform | Web, iOS, Android, desktop app, or business system | Units, navigation, sizes: see `../foundations/platform-adaptation.md` |
-| Stack and limits | Framework, plain HTML, motion library allowed, hosting | What motion and components are possible     |
+| Signal           | Look for                                               | It decides                                                            |
+| ---------------- | ------------------------------------------------------ | --------------------------------------------------------------------- |
+| Page job         | Sell, explain, onboard, operate, document              | Section order and density                                             |
+| Audience         | Trade customer, developer, executive buyer, consumer   | Vocabulary, type size, proof style                                    |
+| Brand maturity   | Existing logo, palette, tone, or nothing yet           | Whether to extend a system or found one                               |
+| Content on hand  | Real copy, real photos, real numbers, or none          | Imagery strategy and how much copy to write                           |
+| Named reference  | A site, brand, or style the user points at             | Starting preset or token pack                                         |
+| Target platform  | Web, iOS, Android, desktop app, or business system     | Units, navigation, sizes: see `../foundations/platform-adaptation.md` |
+| Stack and limits | Framework, plain HTML, motion library allowed, hosting | What motion and components are possible                               |
 
 Emit one sentence before any code, in this shape:
 
@@ -95,6 +96,7 @@ Move a dial by at most 2 from the preset without a reason from the brief. State 
 
 Sizing, weights, line height, tracking, and line clamping follow `../foundations/type-system.md`. Load it with this file. The points below cover choice and character.
 
+- Keep the font the brand or project already uses and fix its setting first. The next point applies only when there is no font yet or the user asks for a new one.
 - Pick the display face for the subject, then say why in one clause. A slab for a builder, a high-contrast serif for a law firm, a grotesque for a logistics tool. "It is the default" is not a reason.
 - Two families at most, plus a mono only when code or figures need it.
 - Use a modular scale and stay on it. Ratio 1.2 for dense interfaces, 1.25 for marketing pages, 1.333 for editorial and display-led pages.
@@ -209,12 +211,12 @@ Each tell has a replacement. Remove the tell and apply the replacement; do not j
 
 ### Typography
 
-| Tell                                                       | Replace with                                      |
-| ---------------------------------------------------------- | ------------------------------------------------- |
-| The same neutral sans for display and body with no reason  | A display face chosen for the subject             |
-| Tiny uppercase eyebrow above every heading                 | Eyebrows only where they add information          |
-| Centred paragraph text wider than 70 characters            | Left-aligned copy on a 60 to 72 character measure |
-| Headline that wraps to five short lines in a narrow column | A wider container or a shorter headline           |
+| Tell                                                       | Replace with                                                                 |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| The same neutral sans for display and body with no reason  | A display face chosen for the subject, unless the brand already set the font |
+| Tiny uppercase eyebrow above every heading                 | Eyebrows only where they add information                                     |
+| Centred paragraph text wider than 70 characters            | Left-aligned copy on a 60 to 72 character measure                            |
+| Headline that wraps to five short lines in a narrow column | A wider container or a shorter headline                                      |
 
 ### Layout
 
@@ -282,28 +284,28 @@ Shared names so a brief and an implementation mean the same thing.
 
 Sections 1 to 15 use web vocabulary. The judgement transfers; these are the substitutions.
 
-| Web concept                 | App equivalent                                                              |
-| --------------------------- | --------------------------------------------------------------------------- |
-| First viewport and hero     | The first screen: one purpose, one primary action, in the top third and thumb zone |
-| Section rhythm              | Screen-to-screen variety: list, detail, form, and media screens differ      |
-| Header navigation           | Tab bar, navigation rail, or sidebar per `../foundations/platform-adaptation.md` |
-| Breakpoint checks           | The size set for the target, at the largest system text size                |
-| Fluid `clamp()` type        | Platform text styles that follow the system text setting                    |
-| Hover effects               | Pressed states on touch; hover only on pointer devices                      |
-| Scroll-linked sequences     | Platform navigation transitions and shared-element moves                    |
-| Core Web Vitals             | Launch time, frame rate while scrolling, input latency                      |
+| Web concept             | App equivalent                                                                     |
+| ----------------------- | ---------------------------------------------------------------------------------- |
+| First viewport and hero | The first screen: one purpose, one primary action, in the top third and thumb zone |
+| Section rhythm          | Screen-to-screen variety: list, detail, form, and media screens differ             |
+| Header navigation       | Tab bar, navigation rail, or sidebar per `../foundations/platform-adaptation.md`   |
+| Breakpoint checks       | The size set for the target, at the largest system text size                       |
+| Fluid `clamp()` type    | Platform text styles that follow the system text setting                           |
+| Hover effects           | Pressed states on touch; hover only on pointer devices                             |
+| Scroll-linked sequences | Platform navigation transitions and shared-element moves                           |
+| Core Web Vitals         | Launch time, frame rate while scrolling, input latency                             |
 
 Machine-default tells in apps:
 
-| Tell                                                        | Replace with                                                   |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| A web page layout squeezed into a phone frame               | Native navigation and list patterns                            |
-| Four stat cards in a grid on the home screen                | The one thing the user came to do, first                       |
-| Custom-drawn controls that mimic another platform           | The platform's own components, themed                          |
-| A hamburger menu as the only navigation on a phone          | A tab bar or navigation bar with three to five destinations    |
-| Gradient cards and glow on every surface                    | The platform's elevation or material language                  |
-| Fixed font sizes that ignore the system setting             | Text styles that scale                                         |
-| A desktop app that is one centred column with huge margins  | Panes, a sidebar, and density suited to a pointer              |
-| "Welcome back, User" with invented data                     | Realistic content, or a designed empty state                   |
+| Tell                                                       | Replace with                                                |
+| ---------------------------------------------------------- | ----------------------------------------------------------- |
+| A web page layout squeezed into a phone frame              | Native navigation and list patterns                         |
+| Four stat cards in a grid on the home screen               | The one thing the user came to do, first                    |
+| Custom-drawn controls that mimic another platform          | The platform's own components, themed                       |
+| A hamburger menu as the only navigation on a phone         | A tab bar or navigation bar with three to five destinations |
+| Gradient cards and glow on every surface                   | The platform's elevation or material language               |
+| Fixed font sizes that ignore the system setting            | Text styles that scale                                      |
+| A desktop app that is one centred column with huge margins | Panes, a sidebar, and density suited to a pointer           |
+| "Welcome back, User" with invented data                    | Realistic content, or a designed empty state                |
 
 The dials still apply. Density runs higher on desktop and in business systems; motion runs lower.

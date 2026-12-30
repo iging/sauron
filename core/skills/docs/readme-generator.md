@@ -108,6 +108,6 @@ Distributed under the [License Name] license. See [LICENSE](LICENSE) for details
 
 ## Related Skills
 
-- [api-doc-gen.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/docs/api-doc-gen.md)
-- [gandalf.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/fellowship/gandalf.md)
-- [plan-feature.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/architecture/plan-feature.md)
+- [api-doc-gen.md](api-doc-gen.md)
+- [gandalf.md](../../fellowship/gandalf.md)
+- [plan-feature.md](../architecture/plan-feature.md)

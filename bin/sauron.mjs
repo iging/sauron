@@ -50,6 +50,13 @@ import {
   skillFileOutputs,
 } from "../dist/adapters/installer.js";
 import { ConflictManager } from "../dist/adapters/conflict-manager.js";
+import {
+  loadSkillRenames,
+  oldSkillFolderNames,
+  planSkillUpgrade,
+} from "../dist/adapters/skill-renames.js";
+import { pruneStale, scanUpgrade } from "../dist/adapters/upgrade-scan.js";
+import { checkContextDir } from "../dist/adapters/context-check.js";
 import { DEFAULT_MEMORY_PATH, initMemory } from "../dist/adapters/memory.js";
 import {
   scanWorkspace,
@@ -61,6 +68,8 @@ import {
   configPlan,
   configVersion,
   configWithPlan,
+  configWithAddedSkills,
+  resolveContextDir,
   migrateConfig,
 } from "../dist/adapters/config.js";
 import {
@@ -300,7 +309,7 @@ function printHelpMenu() {
   );
   console.log("  sync         Apply config v2 choices without prompts");
   console.log(
-    "  upgrade      Migrate config with a backup and report (--dry-run, --to=1|2)",
+    "  upgrade      Update an older project: skill names, config, leftovers (--dry-run, --prune, --to=1|2)",
   );
   console.log(
     "  add <skill>  Add one or more modular skills to local project workspace",
@@ -311,6 +320,9 @@ function printHelpMenu() {
   console.log("  memory init  Create a second brain (--path <dir>, --dry-run)");
   console.log(
     "  plugin       Build a Claude Code plugin and local marketplace (--out <dir>)",
+  );
+  console.log(
+    "  context check [dir] Check the context folder for placeholders, missing sources, and broken links (--json)",
   );
   console.log(
     "  doctor       Check Node, config, manifest, and installed files (--json)",
@@ -325,7 +337,7 @@ function printHelpMenu() {
     "  graph [path] Generate AST codebase knowledge graph (json, md, html)",
   );
   console.log(
-    "  status       Display registered runtimes, Fellowship agents, and skills",
+    "  status       Display registered runtimes, Fellowship agents, and skills (--json)",
   );
   console.log("  list-skills  List all registered skills organized by domain");
   console.log(
@@ -361,9 +373,37 @@ function printHelpMenu() {
  *
  * Provides developers and contributors with a quick health check of their Sauron installation.
  *
+ * @param {string[]} [argv] - Arguments after the command name. `--json` prints a stable machine-readable shape.
  * @returns {void}
  */
-function executeStatusCommand() {
+function executeStatusCommand(argv = []) {
+  if (argv.includes("--json")) {
+    const domains = querySkillDomains(SAURON_ROOT);
+    console.log(
+      JSON.stringify(
+        {
+          schemaVersion: 1,
+          version: VERSION,
+          runtimes: RUNTIMES.map((runtime) => ({
+            id: runtime.id,
+            name: runtime.name,
+            file: runtime.file,
+            tier: RUNTIME_SUPPORT[runtime.id]?.tier ?? "core",
+          })),
+          agents: FELLOWSHIP.map((agent) => ({
+            id: agent.id,
+            name: agent.name,
+            role: agent.role,
+          })),
+          skillCount: domains.reduce((n, d) => n + d.skills.length, 0),
+          domainCount: domains.length,
+        },
+        null,
+        2,
+      ),
+    );
+    return;
+  }
   console.log(LOTR_BANNER);
   console.log(`[STATUS] sauron v${VERSION}\n`);
 
@@ -549,6 +589,8 @@ function executeAddCommand(skillNames, options) {
   // Files go through ConflictManager: new files are created, files you edited are skipped.
   const manager = new ConflictManager(cwd);
   let addedCount = 0;
+  /** @type {string[]} */
+  const addedSelectors = [];
   manager.beginBatch();
   try {
     for (const requestedSkill of skillNames) {
@@ -595,15 +637,61 @@ function executeAddCommand(skillNames, options) {
         );
       }
       addedCount++;
+      const parts = path
+        .relative(path.join(SAURON_ROOT, "skills"), resolved.sourcePath)
+        .split(path.sep);
+      if (!counts["skipped"] && parts[0])
+        addedSelectors.push(`${parts[0]}/${resolved.skillName}`);
     }
   } finally {
     manager.endBatch();
   }
+  if (!options.dryRun && !options.targetDir)
+    saveAddedSkills(cwd, addedSelectors);
 
   const completionMessage = options.dryRun
     ? `\n[COMPLETE] Dry-run simulated adding ${addedCount} skill(s). Zero files written.`
     : `\n[COMPLETE] Successfully added ${addedCount} skill(s) to your workspace.`;
   console.log(completionMessage);
+}
+
+/**
+ * Records added skills in sauron.config.yaml so `sync` keeps and updates them.
+ * A config that cannot be updated safely is left alone and reported.
+ *
+ * @param {string} cwd - Workspace root.
+ * @param {string[]} selectors - department/skill entries that were added.
+ * @returns {void}
+ */
+function saveAddedSkills(cwd, selectors) {
+  const configPath = path.join(cwd, "sauron.config.yaml");
+  if (selectors.length === 0 || !fs.existsSync(configPath)) return;
+  try {
+    const original = fs.readFileSync(configPath, "utf8");
+    const content = configWithAddedSkills(original, selectors);
+    if (content === original) return;
+    configPlan(parseConfig(content), SAURON_ROOT);
+    const manager = new ConflictManager(cwd);
+    const result = manager.safeWrite(
+      "sauron.config.yaml",
+      content,
+      "config",
+      false,
+      {
+        raw: true,
+        expectedChecksum: manager.computeChecksum(original),
+      },
+    );
+    console.log(
+      result.action === "skipped"
+        ? "  [CONFIG] Could not save the skill list safely. Add the skill to sauron.config.yaml yourself."
+        : `  [CONFIG] Saved ${selectors.join(", ")} in sauron.config.yaml so sync keeps it.`,
+    );
+  } catch (error) {
+    console.log(
+      `  [CONFIG] Skill list not saved: ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
 }
 
 /** Valid Caveman Mode tiers accepted by `init --caveman`. */
@@ -1283,81 +1371,180 @@ function setInitPlanInConfig(configPath, plan, original, isNewConfig, dryRun) {
     throw new Error("Configuration could not be saved safely.");
 }
 
-/** Migrate only the config. Runtime output waits for a separate sync.
+/**
+ * Upgrades an older project. It rewrites skill IDs the catalog renamed, migrates the
+ * config version, and reports leftovers: skill folders from before the rename, guide
+ * files with text an older Sauron wrote, and the old context layout. Runtime output
+ * waits for a separate sync. `--prune` removes unchanged leftover skill folders.
  * @param {string[]} argv
  */
 function executeUpgradeCommand(argv) {
   const unknown = argv.filter(
-    (arg) => !["--dry-run", "--to=1", "--to=2"].includes(arg),
+    (arg) => !["--dry-run", "--prune", "--to=1", "--to=2"].includes(arg),
   );
   if (unknown.length || (argv.includes("--to=1") && argv.includes("--to=2")))
-    throw new Error("Use upgrade [--dry-run] [--to=1|2].");
+    throw new Error("Use upgrade [--dry-run] [--prune] [--to=1|2].");
   const configPath = path.join(process.cwd(), "sauron.config.yaml");
   if (!fs.existsSync(configPath))
     throw new Error("No sauron.config.yaml found. Run sauron init.");
+  const dryRun = argv.includes("--dry-run");
   const raw = fs.readFileSync(configPath, "utf8");
+  const catalogSkills = listSkills(SAURON_ROOT, listDepartments(SAURON_ROOT));
+  const catalog = new Set(
+    catalogSkills.map((skill) => `${skill.department}/${skill.name}`),
+  );
+  const table = loadSkillRenames(SAURON_ROOT);
+  const skills = planSkillUpgrade(raw, table, catalog);
+  if (skills.unknown.length > 0) {
+    throw new Error(
+      `Unknown skill IDs: ${skills.unknown.join(", ")}. They are not in the catalog or the rename table. Remove or fix them in sauron.config.yaml, then run upgrade again. Nothing was changed.`,
+    );
+  }
   const migration = migrateConfig(
-    raw,
+    skills.content,
     SAURON_ROOT,
     path.basename(process.cwd()),
     argv.includes("--to=1") ? "1.0.0" : "2.0.0",
   );
-  if (!migration.changed) {
-    console.log(
-      `[UPGRADE] Config is already v${migration.to}. Nothing changes.`,
-    );
-    return;
-  }
-  const dryRun = argv.includes("--dry-run");
-  console.log(
-    `[UPGRADE] Config v${migration.from} -> v${migration.to}${dryRun ? " (dry run)" : ""}`,
+  const changed = skills.changed || migration.changed;
+  const scan = scanUpgrade(
+    process.cwd(),
+    oldSkillFolderNames(
+      table,
+      new Set(catalogSkills.map((skill) => skill.name)),
+    ),
   );
-  for (const change of migration.changes) console.log(`  - ${change}`);
+  const changes = [
+    ...skills.rewritten.map((item) => `Skill ${item.from} is now ${item.to}.`),
+    ...skills.retired.map(
+      (item) =>
+        `Skill ${item.from} was retired. Replaced by ${item.replacedBy}.`,
+    ),
+    ...skills.containers.map(
+      (item) =>
+        `Skill group ${item.id} no longer exists. Removed from the list. Add the skills you used: ${item.candidates.slice(0, 12).join(", ")}${item.candidates.length > 12 ? ", and more" : ""}.`,
+    ),
+    ...migration.changes,
+  ];
+
+  if (!changed) {
+    console.log(
+      `[UPGRADE] Config is already v${migration.to} with current skill names. Nothing changes.`,
+    );
+  } else {
+    console.log(
+      `[UPGRADE] Config v${migration.from} -> v${migration.to}${dryRun ? " (dry run)" : ""}`,
+    );
+    for (const change of changes) console.log(`  - ${change}`);
+  }
   const manager = new ConflictManager(process.cwd());
   manager.beginBatch();
   try {
-    const result = manager.safeWrite(
-      "sauron.config.yaml",
-      migration.content,
-      "config",
-      dryRun,
-      { raw: true, expectedChecksum: manager.computeChecksum(raw) },
-    );
-    if (dryRun) {
-      console.log(
-        "[UPGRADE] Config, backup, report, and runtime files remain unchanged.",
+    if (changed) {
+      const result = manager.safeWrite(
+        "sauron.config.yaml",
+        migration.content,
+        "config",
+        dryRun,
+        { raw: true, expectedChecksum: manager.computeChecksum(raw) },
       );
-      return;
+      if (dryRun) {
+        console.log(
+          "[UPGRADE] Config, backup, report, and runtime files remain unchanged.",
+        );
+      } else {
+        console.log(`[UPGRADE] Backup: ${result.backupPath}`);
+        const reportPath = `.sauron/upgrade-reports/${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
+        const report = {
+          from: migration.from,
+          to: migration.to,
+          config: "sauron.config.yaml",
+          backup: result.backupPath,
+          before: manager.computeChecksum(raw),
+          after: manager.computeChecksum(migration.content),
+          changes,
+          skills: {
+            rewritten: skills.rewritten,
+            retired: skills.retired,
+            containers: skills.containers,
+          },
+          leftovers: scan,
+        };
+        const saved = manager.safeWrite(
+          reportPath,
+          JSON.stringify(report, null, 2) + "\n",
+          "config",
+          false,
+          { raw: true },
+        );
+        if (saved.action === "skipped")
+          throw new Error("Migration report could not be saved.");
+        console.log(`[UPGRADE] Report: ${reportPath}`);
+      }
     }
-    console.log(`[UPGRADE] Backup: ${result.backupPath}`);
-    const reportPath = `.sauron/upgrade-reports/${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
-    const report = {
-      from: migration.from,
-      to: migration.to,
-      config: "sauron.config.yaml",
-      backup: result.backupPath,
-      before: manager.computeChecksum(raw),
-      after: manager.computeChecksum(migration.content),
-      changes: migration.changes,
-    };
-    const saved = manager.safeWrite(
-      reportPath,
-      JSON.stringify(report, null, 2) + "\n",
-      "config",
-      false,
-      { raw: true },
-    );
-    if (saved.action === "skipped")
-      throw new Error("Migration report could not be saved.");
-    console.log(`[UPGRADE] Report: ${reportPath}`);
-    console.log(
-      migration.to === "2.0.0"
-        ? "[UPGRADE] Run sauron sync to apply config v2."
-        : "[UPGRADE] Config v1 restored. Use the matching legacy CLI or upgrade again.",
-    );
   } finally {
     manager.endBatch();
   }
+  reportUpgradeLeftovers(scan, argv.includes("--prune"), dryRun);
+  if (changed && !dryRun) {
+    console.log(
+      migration.to === "2.0.0"
+        ? "[UPGRADE] Run sauron sync to apply the new skill names."
+        : "[UPGRADE] Config v1 restored. Use the matching legacy CLI or upgrade again.",
+    );
+  }
+}
+
+/**
+ * Prints what an older install left behind, and removes unchanged leftover skill
+ * folders when asked. Edited files and folders Sauron never tracked stay.
+ *
+ * @param {import("../dist/adapters/upgrade-scan.js").UpgradeScan} scan
+ * @param {boolean} prune
+ * @param {boolean} dryRun
+ */
+function reportUpgradeLeftovers(scan, prune, dryRun) {
+  if (scan.stale.length > 0) {
+    console.log(
+      `[UPGRADE] ${scan.stale.length} skill folder(s) from before the rename are unchanged and no longer used:`,
+    );
+    for (const item of scan.stale.slice(0, 20))
+      console.log(`  - ${item.folder}`);
+    if (scan.stale.length > 20)
+      console.log(`  ... and ${scan.stale.length - 20} more`);
+    if (prune) {
+      const done = pruneStale(process.cwd(), scan.stale, dryRun);
+      console.log(
+        dryRun
+          ? `[UPGRADE] Dry run: ${done.removed} file(s) would be removed. Copies go to .sauron/backups/.`
+          : `[UPGRADE] Removed ${done.removed} file(s). Copies are in .sauron/backups/.`,
+      );
+    } else {
+      console.log(
+        "[UPGRADE] Run sauron upgrade --prune to remove them. Copies are kept in .sauron/backups/.",
+      );
+    }
+  }
+  for (const folder of scan.keptEdited)
+    console.log(`[UPGRADE] Kept ${folder}: it holds files you edited.`);
+  for (const guide of scan.oldGuides)
+    console.log(
+      `[UPGRADE] ${guide} still holds text an older Sauron wrote (rules or a managed block). It is yours now. Review it and keep only what your project needs.`,
+    );
+  if (scan.oldReferences.length > 0) {
+    console.log(
+      `[UPGRADE] ${scan.oldReferences.length} document(s) still name a skill by its old path:`,
+    );
+    for (const item of scan.oldReferences.slice(0, 20))
+      console.log(`  - ${item.file} (${item.count})`);
+    console.log(
+      "[UPGRADE] Update the paths in documents you maintain. Records such as handoffs and evidence can stay as written. Nothing was changed.",
+    );
+  }
+  for (const folder of scan.oldContext)
+    console.log(
+      `[UPGRADE] Found ${folder}. The context skills now write to docs/context (or the folder set in sauron.config.yaml). Move documents yourself or let the skills offer. Nothing was moved.`,
+    );
 }
 
 /**
@@ -1446,9 +1633,37 @@ function executeDoctorCommand(argv) {
     configVersion: readConfigVersion(),
   });
   if (findings.some((f) => f.level === "error")) process.exitCode = 1;
+  /** @type {import("../dist/adapters/context-check.js").ContextFinding[]} */
+  let contextFindings = [];
+  try {
+    contextFindings = checkContextDir(contextFolder(undefined));
+  } catch {
+    contextFindings = [];
+  }
   if (argv.includes("--json")) {
-    console.log(JSON.stringify(findings, null, 2));
+    console.log(
+      JSON.stringify(
+        contextFindings.length > 0
+          ? [
+              ...findings,
+              {
+                level: "warn",
+                message: `Context folder: ${contextFindings.length} problem(s). Run sauron context check.`,
+                context: contextFindings,
+              },
+            ]
+          : findings,
+        null,
+        2,
+      ),
+    );
     return;
+  }
+  if (contextFindings.length > 0) {
+    findings.push({
+      level: "warn",
+      message: `Context folder has ${contextFindings.length} problem(s). Run sauron context check.`,
+    });
   }
   if (findings.length === 0) {
     console.log("[DOCTOR] No problems found.");
@@ -1457,6 +1672,71 @@ function executeDoctorCommand(argv) {
   for (const finding of findings) {
     console.log(`[${finding.level.toUpperCase()}] ${finding.message}`);
   }
+}
+
+/**
+ * Resolves the context folder: the first argument, or `context.dir` from the config.
+ *
+ * @param {string | undefined} explicit - A folder given on the command line.
+ * @returns {string} Absolute folder path inside the project.
+ */
+function contextFolder(explicit) {
+  const cwd = process.cwd();
+  if (explicit) {
+    const resolved = path.resolve(cwd, explicit);
+    const relative = path.relative(cwd, resolved);
+    if (relative.startsWith("..") || path.isAbsolute(relative))
+      throw new Error("The context folder must be inside the project.");
+    return resolved;
+  }
+  return resolveContextDir(
+    cwd,
+    readConfig(path.join(cwd, "sauron.config.yaml")),
+  );
+}
+
+/**
+ * Handles `context check [dir] [--json]`: structural checks of the context folder.
+ * Exit code 1 when anything is found.
+ *
+ * @param {string[]} argv - Arguments after `context`.
+ * @returns {void}
+ */
+function executeContextCommand(argv) {
+  const [action, ...rest] = argv;
+  const allowed = rest.filter((arg) => arg !== "--json");
+  if (action !== "check" || allowed.length > 1)
+    throw new Error("Use context check [dir] [--json].");
+  const dir = contextFolder(allowed[0]);
+  const findings = checkContextDir(dir);
+  if (findings.length > 0) process.exitCode = 1;
+  if (rest.includes("--json")) {
+    console.log(
+      JSON.stringify(
+        { folder: path.relative(process.cwd(), dir) || ".", findings },
+        null,
+        2,
+      ),
+    );
+    return;
+  }
+  const shown = path.relative(process.cwd(), dir) || ".";
+  if (!fs.existsSync(dir)) {
+    console.log(`[CONTEXT] No folder at ${shown}. Nothing to check.`);
+    return;
+  }
+  if (findings.length === 0) {
+    console.log(
+      `[CONTEXT] ${shown}: no structural problems found. A person still has to review the content.`,
+    );
+    return;
+  }
+  for (const item of findings) {
+    console.log(
+      `[CONTEXT] ${item.file}${item.line ? `:${item.line}` : ""}  ${item.rule}  ${item.message}`,
+    );
+  }
+  console.log(`[CONTEXT] ${findings.length} problem(s) in ${shown}.`);
 }
 
 /**
@@ -1855,7 +2135,10 @@ async function executeInitCommand(options) {
   }
   // These files belong to the user, so a skipped one no longer receives updates.
   for (const file of report.files) {
-    if (file.action === "skipped" && OWNED_GUIDE_PATHS.includes(file.filePath)) {
+    if (
+      file.action === "skipped" &&
+      OWNED_GUIDE_PATHS.includes(file.filePath)
+    ) {
       console.log(
         `  [NOTICE   ] Kept your ${file.filePath}. Sauron does not change it. Run /generate-agent-config in your agent to refresh it.`,
       );
@@ -2457,6 +2740,9 @@ async function main(commandLineArguments) {
         process.exitCode = 1;
       }
       break;
+    case "context":
+      executeContextCommand(commandLineArguments.slice(1));
+      break;
     case "doctor":
       executeDoctorCommand(commandLineArguments.slice(1));
       break;
@@ -2502,7 +2788,7 @@ async function main(commandLineArguments) {
       break;
     }
     case "status":
-      executeStatusCommand();
+      executeStatusCommand(commandLineArguments.slice(1));
       break;
     case "list-skills":
       executeListSkillsCommand();

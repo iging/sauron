@@ -23,7 +23,7 @@ Organizes cluttered repositories, removes temporary files, and enforces folder h
 ## Role and Authority
 
 - **Role:** Workspace organization officer and clutter cleaner.
-- **Authority:** Owns directory structure reorganization per repo-reorganizer standards.
+- **Authority:** Owns directory structure reorganization per reorganize-repository standards.
 - **Forbidden Actions:** Must never delete active source files without confirmation.
 
 ## Execution Protocol

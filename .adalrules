@@ -4,7 +4,7 @@
 
 ## Core Directives
 
-- **Stack**: Node.js 20+, TypeScript 5.5+, ESM (`"type": "module"`).
+- **Stack**: Node.js 22+, TypeScript 7+, ESM (`"type": "module"`).
 - **Imports**: Explicit `.js` extensions on internal imports. Zero barrel files (`index.ts` is prohibited).
 - **Mutation Safety**: All file writes must route through `ConflictManager.safeWrite()`.
 - **Style**: Present tense, active voice, English language exclusively. 0 emojis, 0 Latin abbreviations, 0 em dashes.

@@ -32,7 +32,7 @@ antiPatternsPrevented:
 | 1   | Task             | Classify a transcript into a meeting archetype and render a self-contained interactive HTML dashboard.                                    |
 | 2   | Target Tool      | Any agent runtime reading markdown skills: Claude Code, Cursor, Copilot, Windsurf, Kiro, Cline, raw API.                                  |
 | 3   | Output Format    | One self-contained HTML5 file with inline CSS and JS, structured per the classified archetype.                                            |
-| 4   | Constraints      | No external CSS frameworks or network-dependent assets. Never invent verbatim quotes. Only the meeting-visualizer output path is written. |
+| 4   | Constraints      | No external CSS frameworks or network-dependent assets. Never invent verbatim quotes. Only the visualize-meeting output path is written. |
 | 5   | Input            | Connected meeting tool transcript; configured tool notes; optional topic or date filter.                                                  |
 | 6   | Context          | Prevents thin-transcript over-rendering and hallucinated quotes (AP-1, AP-42).                                                            |
 | 7   | Audience         | Meeting participants and stakeholders reviewing the dashboard.                                                                            |

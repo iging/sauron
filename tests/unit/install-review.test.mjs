@@ -7,17 +7,17 @@ import { spawnSync } from "node:child_process";
 import { parse as parseYaml } from "yaml";
 
 const versions = [
-  ["18.20.8", 1], ["20.11.9", 1], ["20.12.0", 0],
-  ["20.12.1", 0], ["21.0.0", 0], ["22.0.0", 0], ["24.15.0", 0],
+  ["18.20.8", 1], ["20.12.0", 1], ["21.9.0", 1],
+  ["22.0.0", 0], ["22.1.0", 0], ["24.15.0", 0],
 ];
 
 describe("Install review regressions", () => {
-  it("both POSIX installers enforce the Node floor at the minor-version boundary", () => {
+  it("both POSIX installers enforce the Node floor at the major-version boundary", () => {
     for (const file of ["bin/install.sh", "scripts/install/install.sh"]) {
       const source = fs.readFileSync(file, "utf8");
       const check = /node -e '([^']+)'/.exec(source)?.[1];
       assert.ok(check, file);
-      assert.match(source, /Sauron requires Node\.js 20\.12\.0 or newer\./);
+      assert.match(source, /Sauron requires Node\.js 22.0.0 or newer\./);
       assert.doesNotMatch(source, /version 18|Node\.js 18/);
       for (const [version, expected] of versions) {
         let actual;
@@ -27,7 +27,7 @@ describe("Install review regressions", () => {
     }
   });
 
-  it("both PowerShell installers accept 20.12.0 and reject older minor versions before writes", (t) => {
+  it("both PowerShell installers accept 22.0.0 and reject older versions before writes", (t) => {
     const shell = ["pwsh", "powershell.exe"].find((name) =>
       spawnSync(name, ["-NoProfile", "-NonInteractive", "-Command", "exit 0"], { timeout: 20000 }).status === 0);
     if (!shell) {
@@ -38,7 +38,7 @@ describe("Install review regressions", () => {
       const source = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
       const prefix = source.split("# Step 2:")[0];
       assert.ok(prefix && prefix.length < source.length, file);
-      assert.match(prefix, /Sauron requires Node\.js 20\.12\.0 or newer\./);
+      assert.match(prefix, /Sauron requires Node\.js 22.0.0 or newer\./);
       assert.doesNotMatch(prefix, /version 18|Node\.js 18/);
       for (const [version, expected] of versions) {
         const script = 'function global:node { "v' + version + '" }; & {\n' + prefix + '\n}';

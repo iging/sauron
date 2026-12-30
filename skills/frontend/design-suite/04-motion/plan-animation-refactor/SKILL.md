@@ -51,6 +51,7 @@ antiPatternsPrevented:
 ### Step 0: Set the Target Platform
 
 - **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. Audit against the target toolkit's animation API, durations, and reduce-motion setting, from `../../references/motion/motion-across-platforms.md`.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -109,6 +110,7 @@ Replace `ease-in` with `cubic-bezier(0.23, 1, 0.32, 1)`.
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
 - [ ] Extracted easing curves and durations directly from `../../references/motion/animation-audit.md`.
 - [ ] Audit output formatted as prioritized markdown table.
 - [ ] Plans written cleanly into `plans/` directory following `../../references/motion/animation-plan-template.md`.

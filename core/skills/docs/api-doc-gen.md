@@ -153,6 +153,6 @@ Creates a single-purpose task item attached to a workspace.
 
 ## Related Skills
 
-- [schema-design.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/architecture/schema-design.md)
-- [readme-generator.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/skills/docs/readme-generator.md)
-- [aragorn.md](file:///C:/Users/IGING/Documents/GitHub/agent-spec/sauron/core/fellowship/aragorn.md)
+- [schema-design.md](../architecture/schema-design.md)
+- [readme-generator.md](readme-generator.md)
+- [aragorn.md](../../fellowship/aragorn.md)

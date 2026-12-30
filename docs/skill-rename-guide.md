@@ -3,7 +3,9 @@
 The next major version renames skills and moves some to new departments. There are no
 aliases. `sauron init` stops with an error on a saved old ID. `sauron add` with an old name
 prints NOT FOUND and adds nothing, but still exits with code 0. Replace the old ID with the
-new one. Installed folders with old names stay on disk until you delete them.
+new one. Installed folders with old names stay on disk until you delete them or run
+`sauron upgrade --prune`. `sauron upgrade` rewrites the IDs in your config for you. See
+[upgrading an older project](01-getting-started/upgrading.md).
 
 IDs use the form `department/name`. Rows for skills inside a suite show the folder path.
 

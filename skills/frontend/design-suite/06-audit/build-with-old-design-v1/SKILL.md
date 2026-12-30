@@ -40,14 +40,15 @@ antiPatternsPrevented:
 | --------------------------------------------------- | ----- | ------------------------- |
 | Explicit request for v1 taste-skill behavior        | YES   | Core trigger.             |
 | Legacy project configured with taste-skill v1 rules | YES   | Core trigger.             |
-| New anti-slop landing page requiring 3-dial tuning  | NO    | Use `anti-slop-frontend`. |
+| New anti-slop landing page requiring 3-dial tuning  | NO    | Use `build-distinctive-ui`. |
 | Backend database optimization                       | NO    | Out of scope.             |
 
 ## 3. Execution Workflow
 
 ### Step 0: Set the Target Platform
 
-- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. The v1 workflow is web only and is kept for compatibility. For apps, route to `build-distinctive-ui`.
+- **Action:** Name the target (web, iOS, Android, cross-platform mobile, desktop app, or business system) and its toolkit. For any target other than a web page, load `../../references/foundations/platform-adaptation.md` and express every unit, size, component, and navigation choice in that platform's terms. The v1 workflow is web only and is kept for compatibility. For apps, route to `build-distinctive-ui`. Load `../../references/foundations/anti-slop-core-rules.md` for every target and apply its five fixes. For a web target, load `../../references/foundations/css-units.md` and give each property the unit its table names.
+- **References:** Find this skill's row in `../../references/README.md`. Read every required file, then the extra files whose situation applies.
 - **Input:** User request and the project's files.
 - **Stop Condition:** Ask one question when the target cannot be inferred from the request or the codebase.
 - **Validation:** Target platform and toolkit recorded before Step 1.
@@ -56,7 +57,7 @@ antiPatternsPrevented:
 
 - **Action:** Load original v1 core rules (Geist/Outfit font selection, dark charcoal background `#0a0a0a`, single accent color, loose line heights).
 - **Input:** User prompt and legacy parameters.
-- **Stop Condition:** Halt if project requires v2 3-dial tuning, redirect to `anti-slop-frontend`.
+- **Stop Condition:** Halt if project requires v2 3-dial tuning, redirect to `build-distinctive-ui`.
 - **Validation:** V1 rule configuration confirmed.
 
 ### Step 2: Component Code Generation
@@ -86,6 +87,9 @@ export function LegacyV1Hero() {
 ## 5. Validation Gate
 
 - [ ] Target platform and toolkit recorded (Step 0).
+- [ ] The reply names this skill and lists only the references that were opened.
+- [ ] Web targets only: changed styles pass the checklist in `css-units.md`.
+- [ ] Checklist in `anti-slop-core-rules.md` run, and every failure fixed or reported.
 - [ ] V1 rules (off-black background, wide hero width, character typography) satisfied.
 - [ ] No generic Inter font applied.
 - [ ] Code output is fully written with zero missing sections.
