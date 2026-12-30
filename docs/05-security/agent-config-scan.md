@@ -25,7 +25,7 @@ There is no automatic home/global or other-worktree discovery. Within selected t
 .sauron, worktrees, dependencies, .env files, and known credential files are excluded. Unknown file extensions are skipped except in hook directories. Symlinks
 and junctions are refused. A selected special file is not opened.
 
-Limits: 2000 files, 8000 directory entries, eight nested levels, 1 MiB per file, and 16 MiB total.
+Limits: 4000 files, 8000 directory entries, eight nested levels, 1 MiB per file, and 32 MiB total.
 JSON/JSONC and YAML are parsed with bounded traversal and YAML aliases. Unknown YAML tags,
 malformed config/frontmatter, unsupported text, unreadable paths, and limits produce diagnostics.
 TOML is explicitly listed as heuristic coverage and is not syntax or schema validated.
