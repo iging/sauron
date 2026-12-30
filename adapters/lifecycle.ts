@@ -11,7 +11,7 @@ import { ConflictManager } from "./conflict-manager.js";
 import type { ManagedFileRecord, WriteFileResult } from "./types.js";
 
 /** Lowest Node.js version Sauron supports, matching `engines.node`. */
-export const MIN_NODE_VERSION = "20.12.0";
+export const MIN_NODE_VERSION = "22.0.0";
 
 /**
  * State of one manifest record on disk:

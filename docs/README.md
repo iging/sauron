@@ -19,10 +19,12 @@ Browse the documentation by topic:
 
 - [Config v2 and Migration](01-getting-started/config-v2.md): Preview, backup, migrate and sync.
 - [Install Lifecycle](01-getting-started/install-lifecycle.md): Inspect, diagnose, repair and uninstall.
+- [Upgrading an Older Project](01-getting-started/upgrading.md): Renamed skills, leftovers, and the context folder.
 - [Skill Picker](01-getting-started/skill-picker.md): Department and individual skill selection.
 - [Profiles and Plugin](01-getting-started/profiles-and-plugin.md): Named installs and local marketplace.
 - [Memory Init](01-getting-started/memory-init.md): Create-only second brain starter.
 - [Eye](01-getting-started/eye.md): Bounded static inspection and explicit partial coverage.
+- [Building on Core](01-getting-started/building-on-core.md): Schemas and `--json` outputs a separate tool can rely on.
 
 ### [02. The Fellowship of 9 Sub-Agents](02-fellowship-agents/overview.md)
 

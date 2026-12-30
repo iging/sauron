@@ -3,7 +3,7 @@
  * @fileoverview Ranked local skill search over SKILL.md frontmatter and trigger phrases.
  * Scores skills against a task description with weighted BM25 so an agent reads
  * a few candidate files instead of the full catalog. No network or model calls.
- * Follows sauron typescript-standards. No barrel files.
+ * Follows sauron typescript-guide. No barrel files.
  */
 
 import * as fs from "node:fs";

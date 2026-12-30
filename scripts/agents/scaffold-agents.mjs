@@ -3,7 +3,7 @@
 
 /**
  * @fileoverview Sovereign Agent Scaffold Engine for Sauron.
- * Generates the complete roster of 68 specialized agents in sauron/core/agents/.
+ * Generates the complete roster of 69 specialized agents in sauron/core/agents/.
  * Strictly adheres to Sauron Fellowship authority boundaries and agent-spec writing rules.
  */
 
@@ -1377,7 +1377,7 @@ const AGENTS = [
       "Organizes cluttered repositories, removes temporary files, and enforces folder hierarchies.",
     roleSummary: "Workspace organization officer and clutter cleaner.",
     authoritySummary:
-      "Owns directory structure reorganization per repo-reorganizer standards.",
+      "Owns directory structure reorganization per reorganize-repository standards.",
     forbiddenSummary:
       "Must never delete active source files without confirmation.",
     protocol: [

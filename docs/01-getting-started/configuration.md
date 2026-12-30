@@ -130,6 +130,16 @@ fellowship:
 
 ---
 
+### 5. Context folder
+
+```yaml
+context:
+  dir: docs/context # default. A folder inside the project
+```
+
+The context skills write project documents here, and `sauron context check` and `sauron doctor` read it.
+The value cannot be absolute, contain `..`, or point into `.git` or `node_modules`.
+
 ## Applying Changes
 
 After modifying `sauron.config.yaml`, apply changes to all targets:

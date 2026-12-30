@@ -4,7 +4,7 @@ This guide applies to Sauron 5.0.0.
 
 ## Prerequisites
 
-npm and shell installations require Node.js 20.12.0 or newer. Docker includes Node.
+npm and shell installations require Node.js 22.0.0 or newer. Docker includes Node.
 
 ## Install
 

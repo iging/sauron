@@ -77,7 +77,7 @@ fellowship:
     role: "Edge Case and Chaos Prober"
     alias: ["fuzzer", "chaos"]
 
-# Active Skill Domains (9 Functional Departments)
+# Active Skill Domains (15 Functional Departments)
 departments:
   architecture: true
   ai-engineering: true

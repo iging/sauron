@@ -2,7 +2,7 @@
 /**
  * @fileoverview Conflict detection, non-destructive backup, and state manifest manager.
  * Guarantees zero unbacked overwrites during multi-runtime synchronization.
- * Follows sauron typescript-standards. No barrel files.
+ * Follows sauron typescript-guide. No barrel files.
  *
  * Designed to provide safety guarantees for developers running AI harnesses across
  * concurrent editors (e.g. Claude Code, Cursor, Copilot, Windsurf) without losing

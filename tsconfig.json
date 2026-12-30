@@ -8,7 +8,6 @@
     "erasableSyntaxOnly": true,
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
-    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "typeRoots": ["./node_modules/@types", "../node_modules/@types"],
     "types": ["node"],

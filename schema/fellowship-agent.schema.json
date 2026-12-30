@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unpkg.com/sauron-ai/schema/fellowship-agent.schema.json",
+  "title": "Sauron Fellowship agent spec frontmatter",
+  "description": "Frontmatter of a core/fellowship/*.md agent spec. Schema version 1.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "title",
+    "department",
+    "invocation",
+    "authority",
+    "anti_patterns_prevented",
+    "toolset",
+    "shell",
+    "model"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Stable agent identifier, also the file name without .md."
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "department": {
+      "type": "string",
+      "enum": ["architecture", "security", "engineering", "quality", "workflow"]
+    },
+    "invocation": {
+      "type": "object",
+      "required": ["slash_command", "tag", "intent_keywords"],
+      "additionalProperties": true,
+      "properties": {
+        "slash_command": { "type": "string", "pattern": "^/[a-z][a-z0-9-]*$" },
+        "tag": { "type": "string", "pattern": "^@[a-z][a-z0-9-]*$" },
+        "intent_keywords": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "required": ["can_modify", "must_not_modify"],
+      "additionalProperties": true,
+      "properties": {
+        "can_modify": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "must_not_modify": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "anti_patterns_prevented": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^AP-[0-9]+$" }
+    },
+    "toolset": {
+      "type": "string",
+      "enum": ["planner", "reviewer", "builder", "tester", "git"]
+    },
+    "shell": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "audit",
+          "build",
+          "git-read",
+          "git-write",
+          "lint",
+          "test",
+          "typecheck"
+        ]
+      }
+    },
+    "model": { "type": "string", "enum": ["fast", "balanced", "deep"] }
+  }
+}

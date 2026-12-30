@@ -42,11 +42,11 @@ npx sauron-ai doctor
 npx sauron-ai doctor --json
 ```
 
-| Level   | Examples                                                                        |
-| :------ | :------------------------------------------------------------------------------ |
-| `error` | Node.js below 20.12.0, a damaged manifest or config, a path outside the project |
-| `warn`  | No config, config v1, a missing file, a removed managed block                   |
-| `info`  | Files you changed. Sauron keeps them as they are                                |
+| Level   | Examples                                                                       |
+| :------ | :----------------------------------------------------------------------------- |
+| `error` | Node.js below 22.0.0, a damaged manifest or config, a path outside the project |
+| `warn`  | No config, config v1, a missing file, a removed managed block                  |
+| `info`  | Files you changed. Sauron keeps them as they are                               |
 
 ## `repair`
 
